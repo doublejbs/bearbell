@@ -451,7 +451,7 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 
 - 판매자: **마그마** — Apple Developer 팀 `SUZ336H4W3`, Google Play도 같은 판매자 계정
 - 식별자: iOS 번들 ID / Android 패키지 `com.doublejbs.bearbell`, 위젯 확장 `com.doublejbs.bearbell.widgets`, App Group `group.com.doublejbs.bearbell` (`app.json`)
-- 버전: `version` 1.0.1 (`app.json`, 2026-10-13 추 물리·실시간 합성 반영). 빌드 번호(iOS `buildNumber` / Android `versionCode`)는 `eas.json`의 `cli.appVersionSource: "remote"`로 EAS가 원격 관리하고 `production` 프로필의 `autoIncrement`로 올린다 — `app.json`에 두지 않는다(원격 모드에서는 무시됨)
+- 버전: `version` 1.0.3 (`app.json`, 2026-10-26 무료 체험·평생 이용권 §14). 빌드 번호(iOS `buildNumber` / Android `versionCode`)는 `eas.json`의 `cli.appVersionSource: "remote"`로 EAS가 원격 관리하고 `production` 프로필의 `autoIncrement`로 올린다 — `app.json`에 두지 않는다(원격 모드에서는 무시됨)
 - App Store Connect 앱 Apple ID `6819491691` → `eas.json` `submit.production.ios.ascAppId`
 - iOS는 **iPhone 전용**(`supportsTablet: false`) — 주머니에 넣고 걷는 앱이라 iPad 지원 실익이 없고, iPad 스크린샷 요구를 피한다
 - iOS 수출 규정: 표준 암호화만 사용 → `ITSAppUsesNonExemptEncryption: false` (업로드마다 수출 규정 질문을 건너뜀)
@@ -461,3 +461,135 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
   - Play 앱 서명(Play App Signing)을 쓰므로 이 키는 업로드 키다
   - 변환은 순수 함수 `transformAppBuildGradle(contents)`로 export하고, 여러 번 적용해도 같은 결과(멱등), 템플릿 구조가 다르면 명확한 에러
 - 스토어 자산: iOS 6.9" 스크린샷, Android 휴대전화 스크린샷(가로:세로 ≤ 1:2), Play 그래픽 이미지 1024×500 — 한·영·일
+
+## 14. 무료 체험 + 평생 이용권 (1.0.3)
+
+유료 앱(₩1,100)은 둘러보기 노출 1,120회에 다운로드 0회였다(2026-10-12~17). 처음 보는 앱에 먼저 돈을 내게 하는 장벽을 없애기 위해 **앱은 무료로 받고, 흔들어 보며 진짜 방울처럼 울리는지 확인한 뒤 평생 이용권을 사게** 한다(2026-10-26 결정).
+
+### 14.1 상품과 가격
+
+| 항목 | iOS | Android |
+|---|---|---|
+| 앱 가격 | 무료 (1.0.3 승인 후 전환, §14.9) | 무료 (첫 출시부터) |
+| 상품 | 비소모성 `com.doublejbs.bearbell.unlock` | 일회성 상품 `unlock` |
+| 표시 이름 | 평생 이용권 | 평생 이용권 |
+| 가격 | ₩1,100 (해외는 기존 수동 가격과 같게: ¥160 · $0.99 · £0.99 · €0.99 · CA$1.39 · A$1.49) | 같음 |
+
+- 구독·광고·소모성 상품은 없다. 상품은 이것 하나뿐이다
+- 구매 구현은 **로컬 네이티브 모듈에서 직접** 한다(외부 IAP 라이브러리·서버 없음). iOS StoreKit 2, Android Play Billing Library(최신 안정판, `billing-ktx`). 이용권 판정을 네이티브가 알아야 Live Activity·알림 버튼으로 켤 때도 막을 수 있기 때문이다
+
+### 14.2 이용 상태
+
+`Entitlement` string enum(`modules/bearbell-engine/src/Entitlement.ts`): `Unlocked = 'unlocked'`, `Trial = 'trial'`.
+
+- `Unlocked` — 지금(1.0.2)과 똑같이 동작한다. 화면 꺼짐·주머니 속·Live Activity·알림 버튼 모두 제한 없음
+- `Trial` — §14.3의 체험 규칙을 따른다
+- 다음 중 하나면 `Unlocked`
+  1. 평생 이용권 구매 내역이 있다 (iOS `Transaction.currentEntitlements`에 상품이 있고 `revocationDate`가 없음 / Android `queryPurchasesAsync(INAPP)`에 `PURCHASED` 상태의 `unlock`)
+  2. **iOS 기존 구매자**: `AppTransaction.shared`의 `originalAppVersion`(최초로 받은 빌드의 `CFBundleVersion`)을 정수로 읽어 **14 이하**면 유료 시절 구매자(프로모션 코드 사용자 포함)로 본다. 1.0.3은 빌드 15 이상이다. 정수로 못 읽으면 기존 구매자로 보지 않는다. 샌드박스·TestFlight는 항상 `"1.0"`을 돌려주므로 이 규칙으로 판정하지 않는다(`environment != .production`이면 건너뜀)
+- **판정 결과는 기기에 캐시한다**(iOS `UserDefaults` 키 `bearbell.entitlement`, Android `SharedPreferences` `bearbell_engine` 키 `entitlement`). 산에서는 오프라인이므로 캐시가 `unlocked`면 스토어 확인 없이 바로 `Unlocked`로 동작한다
+- 앱 실행 때마다 백그라운드에서 스토어와 다시 확인해 캐시를 갱신한다. 단, **스토어 확인이 실패(오프라인·오류)하면 캐시를 내리지 않는다.** 확인이 성공했고 구매 내역이 없으며 기존 구매자도 아닐 때만 `trial`로 내린다(환불 반영)
+- iOS는 `Transaction.updates`를 앱 수명 동안 구독해 다른 기기 구매·환불·가족 공유를 반영하고 `finish()`한다. Android는 `PurchasesUpdatedListener`로 받은 구매를 `acknowledgePurchase`한다(3일 안에 승인하지 않으면 자동 환불되므로 필수). `PENDING` 상태는 아직 `Trial`로 둔다
+
+### 14.3 체험 규칙 (`Trial`)
+
+- 켜기 → 체험 실행. 앱이 **화면에 보이는 동안만**, **한 번에 최대 120초** 울린다
+- 120초가 지나면 네이티브가 엔진을 끄고 `onRunningChange(isRunning: false, source: trialLimit)`를 보낸다. 시간은 네이티브 단조 시계로 잰다(JS 타이머 아님)
+- 앱이 백그라운드로 가면(iOS `UIApplication.didEnterBackgroundNotification` — 화면 잠금·홈·앱 전환 / Android 액티비티 `onStop`에 해당하는 Expo 모듈 생명주기 `OnActivityEntersBackground`) 네이티브가 즉시 끄고 `source: trialBackground`를 보낸다. 제어 센터·알림 센터를 잠깐 내리는 것(`willResignActive`만 오는 경우)은 끄지 않는다
+- 체험은 횟수 제한이 없다. 다시 켜면 120초가 새로 시작된다
+- 체험 중에는
+  - iOS Live Activity를 만들지 않는다
+  - Android는 같은 포그라운드 서비스를 쓰되 **알림 권한 안내·요청(§2)을 건너뛴다**(체험 전에 권한부터 묻지 않기 위해). 권한이 없어도 서비스는 돈다. 체험이 끝날 때는 꺼짐 알림을 남기지 않는다
+- 곰 탭(`ringOnce`)·방울 소리 고르기는 이용 상태와 상관없이 항상 된다
+- 네이티브 `start`가 앱 밖(Live Activity `bearbell-start`, Android 알림 `켜기`)에서 불렸는데 `Trial`이면 시작하지 않는다(유료 시절에 남은 표시·알림 대비). Live Activity는 꺼짐 표시로 두고, Android는 꺼짐 알림을 지운다
+- 체험 → 구매가 체험 도중에 이루어지면 실행 중인 엔진을 끄지 않고 그대로 `Unlocked`로 넘어간다(타이머·백그라운드 정지 해제). 이때 Live Activity는 JS가 새로 시작한다
+
+### 14.4 JS ↔ 네이티브 계약 추가
+
+§2의 메서드 4개에 아래를 더한다. 이벤트는 `onRunningChange`에 `onEntitlementChange`를 더한다.
+
+| 메서드 | 시그니처 | 동작 |
+|---|---|---|
+| `getEntitlement` | `() => Entitlement` | 캐시된 이용 상태를 동기로 반환 (첫 렌더 깜빡임 방지) |
+| `refreshEntitlement` | `() => Promise<Entitlement>` | 스토어와 다시 확인(§14.2) 후 결과 반환. 실패하면 캐시 값을 반환 |
+| `getUnlockProduct` | `() => Promise<UnlockProduct \| null>` | `{ displayPrice: string }` — 스토어가 현지 통화로 만든 가격 문자열. 못 불러오면 `null` |
+| `purchaseUnlock` | `() => Promise<PurchaseResult>` | 구매 시트를 띄운다 |
+| `restorePurchases` | `() => Promise<Entitlement>` | iOS `AppStore.sync()` 후 재확인 / Android 재조회 |
+
+- `PurchaseResult` string enum(`modules/bearbell-engine/src/PurchaseResult.ts`): `Purchased = 'purchased'`, `Cancelled = 'cancelled'`, `Pending = 'pending'`, `Failed = 'failed'`
+- `RunningChangeSource`에 `TrialLimit = 'trialLimit'`, `TrialBackground = 'trialBackground'` 추가 (Swift·Kotlin enum도 같이)
+- 이벤트 `onEntitlementChange` — payload `{ entitlement: Entitlement }`. 실제로 값이 바뀔 때만 보낸다. 구독 시작 시(`OnStartObserving`) 현재 값을 1회 보낸다
+- `start(sensitivity)` 시그니처는 그대로다. 네이티브가 현재 이용 상태를 보고 체험으로 돌릴지 정한다
+- 웹 스텁: `getEntitlement` → `unlocked`, 나머지는 no-op
+
+### 14.5 화면
+
+**체험 표시 (미구매, 메인 화면)**
+
+| 상태 | 제목 | 부제 |
+|---|---|---|
+| 꺼짐 (처음 실행 포함) | 폰을 흔들어 보세요 | 켜고 흔들면 진짜 방울처럼 울려요 · 2분 무료 체험 |
+| 체험 중 | 흔들면 울려요 | 체험 중 · {m:ss} 남음 (1초마다 갱신, JS 표시용 카운트다운. 실제 정지는 네이티브) |
+
+- 하단 켜기 버튼 아래에 텍스트 버튼 `평생 이용권 {가격}` (가격을 못 불러오면 `평생 이용권`) — 누르면 구매 시트
+- 구매 후에는 체험 문구·이용권 버튼이 사라지고 §1.3 문구로 돌아간다
+
+**구매 안내 시트** (`UnlockSheetView.tsx`, RN `Modal`, 아래에서 올라오는 시트, 배경 `#F2EDE1`)
+
+- 띄우는 때: `trialLimit` 이벤트를 받았을 때, `trialBackground` 뒤 앱으로 돌아왔을 때(1회), 이용권 버튼을 눌렀을 때
+- 내용
+  - 제목 `산에서 계속 쓰려면`
+  - 항목 3줄: `화면을 꺼도, 주머니 속에서도 울려요` / `잠금화면에서 바로 끄고 켜요` / `한 번 구매로 계속 사용해요`
+  - 주 버튼 `평생 이용권 {가격}` → `purchaseUnlock`
+  - 보조 버튼 `구매 복원` → `restorePurchases` (Apple 필수)
+  - 닫기 `나중에`
+- 구매 처리 중에는 버튼 비활성화 + 중복 탭 무시
+- 결과: `purchased` → 시트 닫기 / `cancelled` → 시트 유지, 안내 없음 / `pending` → `결제가 승인되면 이용권이 적용돼요` / `failed` → `구매하지 못했어요. 잠시 후 다시 시도해 주세요`. 복원 후 여전히 `trial`이면 `복원할 구매 내역이 없어요`
+- 상태 훅은 `useUnlockState.ts`로 분리(이용 상태 구독, 가격 로드, 구매·복원 처리), 메인 상태 훅과 조합은 `MainScreen`에서
+
+### 14.6 다국어
+
+새 문구(§14.5)를 §10·§10.1의 10개 언어 모두에 추가한다(`Translation`에 `trial`, `unlock` 키). 빈 문자열 금지·같은 키 규칙(§10) 그대로. 상품 표시 이름 `평생 이용권`은 스토어 콘솔에도 언어별로 넣는다.
+
+| 키 | 한국어 | English | 日本語 |
+|---|---|---|---|
+| 꺼짐 제목/부제 (체험) | 폰을 흔들어 보세요 / 켜고 흔들면 진짜 방울처럼 울려요 · 2분 무료 체험 | Give it a shake / Turn it on and shake, it rings like a real bell · 2-minute free trial | 振ってみてください / オンにして振ると本物の鈴のように鳴ります · 2分間無料体験 |
+| 체험 중 부제 | 체험 중 · {time} 남음 | Trial · {time} left | 体験中 · 残り{time} |
+| 이용권 버튼 | 평생 이용권 {price} | Lifetime unlock {price} | 買い切り版 {price} |
+| 시트 제목 | 산에서 계속 쓰려면 | Keep it ringing on the trail | 山で使い続けるには |
+| 시트 항목 | 화면을 꺼도, 주머니 속에서도 울려요 / 잠금화면에서 바로 끄고 켜요 / 한 번 구매로 계속 사용해요 | Rings with the screen off, right in your pocket / Turn it on or off from the Lock Screen / Pay once, use it for good | 画面を消しても、ポケットの中でも鳴ります / ロック画面からすぐオン・オフ / 一度の購入でずっと使えます |
+| 구매 복원 / 나중에 | 구매 복원 / 나중에 | Restore purchase / Not now | 購入を復元 / あとで |
+| 대기 / 실패 / 복원 없음 | 결제가 승인되면 이용권이 적용돼요 / 구매하지 못했어요. 잠시 후 다시 시도해 주세요 / 복원할 구매 내역이 없어요 | Your unlock will apply once payment is approved / Couldn't complete the purchase. Please try again later / No purchase to restore | 支払いが承認されると適用されます / 購入できませんでした。しばらくしてからもう一度お試しください / 復元できる購入履歴がありません |
+
+- Android 알림의 `잠금화면에서` 대신 `알림에서`(Android는 Live Activity가 없음, §4.1.1) — 시트 두 번째 항목은 플랫폼별 문구를 쓴다: Android `알림에서 바로 끄고 켜요` / `Turn it on or off from the notification` / `通知からすぐオン・オフ`
+- 나머지 7개 언어는 같은 뜻으로 옮기고 원어민 검수 대상에 넣는다
+
+### 14.7 파일
+
+```
+modules/bearbell-engine/src/Entitlement.ts, PurchaseResult.ts      # string enum
+modules/bearbell-engine/ios/UnlockStore.swift                        # StoreKit 2, 기존 구매자 판정, 캐시
+modules/bearbell-engine/ios/TrialGate.swift                          # 120초·백그라운드 정지 판정 (순수 로직)
+modules/bearbell-engine/ios/LegacyPurchase.swift                     # originalAppVersion → 기존 구매자 여부 (순수 함수)
+modules/bearbell-engine/android/.../UnlockStore.kt                   # Play Billing, 캐시
+modules/bearbell-engine/android/.../TrialGate.kt                     # TrialGate.swift와 같은 로직
+src/screens/main/UnlockSheetView.tsx, UnlockButtonView.tsx, useUnlockState.ts
+src/engine/BearbellEngine.ts                                         # 파사드에 §14.4 함수 추가
+```
+
+### 14.8 검증
+
+- JS(jest): `useUnlockState`(구매 결과별 상태·문구, 중복 탭 무시, 이벤트로 상태 갱신), `useMainScreenState`(`trialLimit`·`trialBackground` 이벤트 → 꺼짐 + 시트 요청, `Trial`이면 알림 권한 안내 건너뜀, `Trial`이면 Live Activity 시작 안 함), 번역 키 완전성·빈 문자열 없음, 남은 시간 표시 형식(`1:59`, `0:05`)
+- Swift(`test:swift`)·Kotlin(`test:android`) 같은 시나리오
+  - `LegacyPurchase`: `"14"`·`"3"` → 기존 구매자, `"15"`·`"1.0"`·`""`·`"abc"` → 아님, production 아니면 아님
+  - `TrialGate`: 시작 후 119.9초 → 계속, 120초 → 정지(trialLimit) / 백그라운드 진입 → 정지(trialBackground) / resign active만 → 계속 / `Unlocked`로 바뀌면 타이머·백그라운드 정지 해제 / 앱 밖 start + Trial → 거부
+  - 캐시: 스토어 확인 실패 시 `unlocked` 캐시 유지, 성공·구매 없음이면 `trial`로 내림
+- 실기기: 샌드박스 계정으로 구매·복원·환불(StoreKit 테스트) / Play 라이선스 테스터로 구매·대기 결제·환불, 비행기 모드에서 구매 캐시로 화면 꺼짐 동작
+
+### 14.9 출시 순서 (가격 전환 사고 방지)
+
+1. App Store Connect에 비소모성 상품 생성(가격·10개 언어 표시 이름·심사용 스크린샷=구매 시트) → **1.0.3 버전에 상품을 함께 붙여 제출**(첫 인앱 상품은 새 버전과 함께 심사받아야 함). 출시 방식은 **수동 출시**
+2. 1.0.3 승인 → **앱 가격을 무료로 바꾼 직후 1.0.3 출시**. 가격을 먼저 무료로 바꾸면 체험 제한이 없는 1.0.2가 무료로 풀린다
+3. Android: 관리형 게시를 켜 둔 상태(2026-10-26)라 1.0.2 (1)이 승인돼도 공개되지 않는다. 승인 뒤 앱 가격을 무료로 바꾸고(유료→무료는 되돌릴 수 없음), 인앱 상품 `unlock` 생성, 1.0.3 AAB를 프로덕션에 올려 검토 → 승인되면 게시. 1.0.2 (1)은 공개하지 않는다
+4. 스토어 설명·프로모션 텍스트에 "무료로 흔들어 보고, 산에 가져갈 때 평생 이용권" 문구 반영(`docs/StoreListing.md`). App Store 설명에 Android 언급 금지 규칙(§9) 유지
+5. 심사 노트: 체험 규칙(앱이 화면에 보일 때 120초)과 구매 시트 위치, 구매 복원 버튼 위치를 적는다
