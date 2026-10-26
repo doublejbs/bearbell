@@ -476,7 +476,7 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 | 가격 | ₩1,100 (해외는 기존 수동 가격과 같게: ¥160 · $0.99 · £0.99 · €0.99 · CA$1.39 · A$1.49) | 같음 |
 
 - 구독·광고·소모성 상품은 없다. 상품은 이것 하나뿐이다
-- 구매 구현은 **로컬 네이티브 모듈에서 직접** 한다(외부 IAP 라이브러리·서버 없음). iOS StoreKit 2, Android Play Billing Library(최신 안정판, `billing-ktx`). 이용권 판정을 네이티브가 알아야 Live Activity·알림 버튼으로 켤 때도 막을 수 있기 때문이다
+- 구매 구현은 **로컬 네이티브 모듈에서 직접** 한다(외부 IAP 라이브러리·서버 없음). iOS StoreKit 2, Android Play Billing Library(최신 안정판 `billing` — `billing-ktx`는 프로젝트 Kotlin 버전과 맞지 않아 쓰지 않음). 이용권 판정을 네이티브가 알아야 Live Activity·알림 버튼으로 켤 때도 막을 수 있기 때문이다
 
 ### 14.2 이용 상태
 
@@ -495,7 +495,7 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 
 - 켜기 → 체험 실행. 앱이 **화면에 보이는 동안만**, **한 번에 최대 120초** 울린다
 - 120초가 지나면 네이티브가 엔진을 끄고 `onRunningChange(isRunning: false, source: trialLimit)`를 보낸다. 시간은 네이티브 단조 시계로 잰다(JS 타이머 아님)
-- 앱이 백그라운드로 가면(iOS `UIApplication.didEnterBackgroundNotification` — 화면 잠금·홈·앱 전환 / Android 액티비티 `onStop`에 해당하는 Expo 모듈 생명주기 `OnActivityEntersBackground`) 네이티브가 즉시 끄고 `source: trialBackground`를 보낸다. 제어 센터·알림 센터를 잠깐 내리는 것(`willResignActive`만 오는 경우)은 끄지 않는다
+- 앱이 백그라운드로 가면(iOS `UIApplication.didEnterBackgroundNotification` — 화면 잠금·홈·앱 전환 / Android `Application.ActivityLifecycleCallbacks.onActivityStopped`(RN 호스트 액티비티, 구성 변경 제외 — Expo `OnActivityEntersBackground`는 onPause에 불려 구매 시트만 떠도 꺼지므로 쓰지 않음)) 네이티브가 즉시 끄고 `source: trialBackground`를 보낸다. 제어 센터·알림 센터를 잠깐 내리는 것(`willResignActive`만 오는 경우)은 끄지 않는다
 - 체험은 횟수 제한이 없다. 다시 켜면 120초가 새로 시작된다
 - 체험 중에는
   - iOS Live Activity를 만들지 않는다

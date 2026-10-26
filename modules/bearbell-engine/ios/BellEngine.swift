@@ -15,6 +15,10 @@ enum RunningChangeSource: String {
   case liveActivity
   /// Current state re-sent when JS starts observing (not an actual transition).
   case restore
+  /// Trial run reached its 120 s limit (Spec §14.3).
+  case trialLimit
+  /// Trial run stopped because the app entered the background (Spec §14.3).
+  case trialBackground
 }
 
 typealias RunningChangeHandler = (
@@ -60,6 +64,8 @@ final class BellEngine: @unchecked Sendable {
   private static let liveActivityStopBackgroundTaskDuration: TimeInterval = 5
   private static let sensitivityDefaultsKey = "bearbell.sensitivity"
   private static let nativeHeartbeatInterval: TimeInterval = 60
+  /// Extra delay after the trial deadline so the limit check never fires a hair early.
+  private static let trialTimerLeeway: TimeInterval = 0.05
 
   private let logger = Logger(subsystem: "bearbell", category: "BellEngine")
   private let motionManager = CMMotionManager()
@@ -84,6 +90,9 @@ final class BellEngine: @unchecked Sendable {
   private var nativeHeartbeatTimer: DispatchSourceTimer?
   /// Tail of the serialized native Live Activity updates, so they apply in the order they were made.
   private var liveActivityUpdateTask: Task<Void, Never>?
+  /// Free-trial limits of the current run (Spec §14.3), on the monotonic `systemUptime` clock.
+  private var trialGate = TrialGate()
+  private var trialLimitTimer: DispatchSourceTimer?
 
   // motionQueue-only state
   private let clapper = ClapperModel()
@@ -98,6 +107,8 @@ final class BellEngine: @unchecked Sendable {
   private let handlerLock = NSLock()
   private var runningChangeHandler: RunningChangeHandler?
   private var runningChangeHandlerOwner: ObjectIdentifier?
+  private var entitlementChangeHandler: EntitlementChangeHandler?
+  private var entitlementChangeHandlerOwner: ObjectIdentifier?
 
   private init() {
     let storedSensitivity = UserDefaults.standard.string(forKey: Self.sensitivityDefaultsKey) ?? ""
@@ -138,6 +149,21 @@ final class BellEngine: @unchecked Sendable {
       name: UIApplication.willTerminateNotification,
       object: nil
     )
+    // Trial stops on didEnterBackground only; willResignActive (Control Center) must not stop it.
+    center.addObserver(
+      self,
+      selector: #selector(handleDidEnterBackground(_:)),
+      name: UIApplication.didEnterBackgroundNotification,
+      object: nil
+    )
+
+    // Created at launch (AppDelegate subscriber), so Transaction.updates is observed for the app's lifetime.
+    UnlockStore.shared.setChangeHandler { [weak self] entitlement in
+      DispatchQueue.main.async {
+        self?.applyEntitlement(entitlement)
+      }
+    }
+    UnlockStore.shared.startObservingTransactions()
   }
 
   // MARK: - Running-change handler (any thread)
@@ -191,14 +217,71 @@ final class BellEngine: @unchecked Sendable {
     notifyRunningChange(source: source)
   }
 
+  // MARK: - Entitlement-change handler (any thread)
+
+  /// Registers the handler called on main after every actual entitlement change (Spec §14.4).
+  /// Replaces any previous handler; `owner` lets a stale owner's clear call be ignored.
+  func setEntitlementChangeHandler(owner: AnyObject, _ handler: @escaping EntitlementChangeHandler) {
+    let ownerID = ObjectIdentifier(owner)
+
+    handlerLock.withLock {
+      entitlementChangeHandler = handler
+      entitlementChangeHandlerOwner = ownerID
+    }
+  }
+
+  func clearEntitlementChangeHandler(owner: AnyObject) {
+    handlerLock.lock()
+    defer { handlerLock.unlock() }
+
+    guard entitlementChangeHandlerOwner == ObjectIdentifier(owner) else {
+      return
+    }
+
+    entitlementChangeHandler = nil
+    entitlementChangeHandlerOwner = nil
+  }
+
+  /// Upgrading mid-trial keeps the engine running and releases the trial limits (Spec §14.3).
+  private func applyEntitlement(_ entitlement: Entitlement) {
+    dispatchPrecondition(condition: .onQueue(.main))
+
+    trialGate.updateEntitlement(entitlement)
+
+    if !trialGate.isTrialActive {
+      cancelTrialLimitTimer()
+    }
+
+    let handler = handlerLock.withLock { entitlementChangeHandler }
+
+    handler?(entitlement)
+  }
+
   // MARK: - Public API (main thread)
 
-  func start(sensitivity rawSensitivity: String, source: RunningChangeSource = .app) throws {
+  /// Starts the engine. While `Trial`, an in-app start runs a trial (120 s, foreground only) and an
+  /// out-of-app start (Live Activity) does nothing and returns false (Spec §14.3).
+  /// Returns whether the engine is running afterwards.
+  @discardableResult
+  func start(sensitivity rawSensitivity: String, source: RunningChangeSource = .app) throws -> Bool {
     dispatchPrecondition(condition: .onQueue(.main))
     setSensitivity(rawSensitivity)
 
     if isRunning {
-      return
+      return true
+    }
+
+    var gate = trialGate
+    let decision = gate.start(
+      entitlement: UnlockStore.shared.entitlement,
+      origin: source == .app ? .app : .external,
+      at: ProcessInfo.processInfo.systemUptime
+    )
+
+    if decision == .rejected {
+      logger.info("Start from \(source.rawValue, privacy: .public) rejected during the trial")
+
+      return false
     }
 
     try activateSession()
@@ -213,8 +296,27 @@ final class BellEngine: @unchecked Sendable {
     }
 
     isRunning = true
+    trialGate = gate
     startMotionUpdates()
     notifyRunningChange(source: source)
+
+    guard decision == .trial else {
+      return true
+    }
+
+    scheduleTrialLimitTimer()
+
+    // A start that lands after the app already went to the background (tap, then lock right away)
+    // must not run a trial in the background.
+    let isInBackground = MainActor.assumeIsolated {
+      UIApplication.shared.applicationState == .background
+    }
+
+    if isInBackground {
+      applyTrialEvent(.enterBackground)
+    }
+
+    return isRunning
   }
 
   func stop(source: RunningChangeSource = .app) {
@@ -225,6 +327,8 @@ final class BellEngine: @unchecked Sendable {
     }
 
     isRunning = false
+    trialGate.reset()
+    cancelTrialLimitTimer()
     stopNativeHeartbeat()
     stopMotionUpdates()
     // A bell that is still ringing finishes first; the idle check then releases the session.
@@ -401,6 +505,68 @@ final class BellEngine: @unchecked Sendable {
     silentSinceUptime = nil
   }
 
+  // MARK: - Trial (main thread)
+
+  /// One-shot timer at the trial deadline. DispatchTime is monotonic like `systemUptime`.
+  private func scheduleTrialLimitTimer() {
+    dispatchPrecondition(condition: .onQueue(.main))
+    cancelTrialLimitTimer()
+
+    guard let remaining = trialGate.remaining(at: ProcessInfo.processInfo.systemUptime) else {
+      return
+    }
+
+    let timer = DispatchSource.makeTimerSource(queue: .main)
+
+    timer.schedule(deadline: .now() + remaining + Self.trialTimerLeeway)
+    timer.setEventHandler { [weak self] in
+      self?.handleTrialLimitTimer()
+    }
+    timer.resume()
+    trialLimitTimer = timer
+  }
+
+  private func cancelTrialLimitTimer() {
+    trialLimitTimer?.cancel()
+    trialLimitTimer = nil
+  }
+
+  private func handleTrialLimitTimer() {
+    dispatchPrecondition(condition: .onQueue(.main))
+
+    let reason = trialGate.evaluate(at: ProcessInfo.processInfo.systemUptime)
+
+    guard let reason else {
+      // Fired early or the trial was released; re-arm only if a trial run is still active.
+      if trialGate.isTrialActive {
+        scheduleTrialLimitTimer()
+      } else {
+        cancelTrialLimitTimer()
+      }
+
+      return
+    }
+
+    stopTrial(reason: reason)
+  }
+
+  private func applyTrialEvent(_ event: TrialGate.LifecycleEvent) {
+    dispatchPrecondition(condition: .onQueue(.main))
+
+    guard isRunning, let reason = trialGate.handle(event, at: ProcessInfo.processInfo.systemUptime) else {
+      return
+    }
+
+    stopTrial(reason: reason)
+  }
+
+  private func stopTrial(reason: TrialGate.StopReason) {
+    let source: RunningChangeSource = reason == .trialLimit ? .trialLimit : .trialBackground
+
+    logger.info("Trial run stopped: \(reason.rawValue, privacy: .public)")
+    stop(source: source)
+  }
+
   // MARK: - Motion
 
   private func startMotionUpdates() {
@@ -536,6 +702,19 @@ final class BellEngine: @unchecked Sendable {
     }
   }
 
+  /// Posted on main. Stops a trial run right away (Spec §14.3); unlocked runs keep going.
+  @objc private func handleDidEnterBackground(_ notification: Notification) {
+    if Thread.isMainThread {
+      applyTrialEvent(.enterBackground)
+
+      return
+    }
+
+    DispatchQueue.main.async { [weak self] in
+      self?.applyTrialEvent(.enterBackground)
+    }
+  }
+
   @objc private func handleDidBecomeActive(_ notification: Notification) {
     DispatchQueue.main.async { [weak self] in
       self?.resumeAfterInterruption()
@@ -622,15 +801,27 @@ final class BellEngine: @unchecked Sendable {
   }
 
   /// A background cold launch stays alive once started: the engine activates audio and keeps the synth output running.
+  /// While `Trial` the start is rejected (an activity left over from the paid era) and the display is
+  /// kept "off" natively, since no transition (and so no JS update) follows (Spec §14.3).
   private func handleLiveActivityStart(hasHandler: Bool) {
     guard !isRunning else {
       return
     }
 
+    let didStart: Bool
+
     do {
-      try start(sensitivity: sensitivity.rawValue, source: .liveActivity)
+      didStart = try start(sensitivity: sensitivity.rawValue, source: .liveActivity)
     } catch {
       logger.error("Live Activity start failed: \(String(describing: error), privacy: .public)")
+
+      return
+    }
+
+    guard didStart else {
+      enqueueLiveActivityUpdate {
+        await LiveActivityUpdater.applyArmedState(isArmed: false, startedAtMs: nil, staleDate: nil)
+      }
 
       return
     }

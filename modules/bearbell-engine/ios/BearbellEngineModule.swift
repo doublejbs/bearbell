@@ -16,7 +16,7 @@ public class BearbellEngineModule: Module {
   public func definition() -> ModuleDefinition {
     Name("BearbellEngine")
 
-    Events("onRunningChange")
+    Events("onRunningChange", "onEntitlementChange")
 
     OnCreate { [weak self] in
       guard let self else {
@@ -31,6 +31,11 @@ public class BearbellEngineModule: Module {
           "sensitivity": sensitivity.rawValue,
         ])
       }
+
+      // Called on main only when the entitlement actually changes (purchase, refund, store re-check).
+      BellEngine.shared.setEntitlementChangeHandler(owner: self) { [weak self] entitlement in
+        self?.sendEvent("onEntitlementChange", ["entitlement": entitlement.rawValue])
+      }
     }
 
     // Runs off-main (module queue) when JS adds its first listener; report the current state once
@@ -38,6 +43,14 @@ public class BearbellEngineModule: Module {
     OnStartObserving("onRunningChange") {
       DispatchQueue.main.async {
         BellEngine.shared.notifyCurrentState(source: .restore)
+      }
+    }
+
+    // Current entitlement once per subscription, so a UI that mounted with a stale value catches up.
+    // Dispatched like the restore event above, after the listener registration completes.
+    OnStartObserving("onEntitlementChange") { [weak self] in
+      DispatchQueue.main.async {
+        self?.sendEvent("onEntitlementChange", ["entitlement": UnlockStore.shared.entitlement.rawValue])
       }
     }
 
@@ -49,11 +62,13 @@ public class BearbellEngineModule: Module {
       }
 
       BellEngine.shared.clearRunningChangeHandler(owner: self)
+      BellEngine.shared.clearEntitlementChangeHandler(owner: self)
     }
 
+    // Unchanged signature: the engine decides from the entitlement whether this runs a trial (Spec §14.4).
     AsyncFunction("start") { (sensitivity: String) in
       do {
-        try BellEngine.shared.start(sensitivity: sensitivity, source: .app)
+        _ = try BellEngine.shared.start(sensitivity: sensitivity, source: .app)
       } catch BellEngineError.audioSessionActivationFailed(let underlying) {
         throw AudioSessionActivationException(underlying.localizedDescription)
       } catch BellEngineError.audioOutputStartFailed(let underlying) {
@@ -78,6 +93,34 @@ public class BearbellEngineModule: Module {
       DispatchQueue.main.async {
         BellEngine.shared.ringOnce()
       }
+    }
+
+    // MARK: - Lifetime unlock (docs/Spec.md §14.4)
+
+    // Cached value, synchronous so the first render shows the right state without a flash.
+    Function("getEntitlement") { () -> String in
+      UnlockStore.shared.entitlement.rawValue
+    }
+
+    AsyncFunction("refreshEntitlement") { () async -> String in
+      await UnlockStore.shared.refresh().rawValue
+    }
+
+    // `{ displayPrice }` or null when the store cannot be reached.
+    AsyncFunction("getUnlockProduct") { () async -> [String: String]? in
+      guard let displayPrice = await UnlockStore.shared.displayPrice() else {
+        return nil
+      }
+
+      return ["displayPrice": displayPrice]
+    }
+
+    AsyncFunction("purchaseUnlock") { () async -> String in
+      await UnlockStore.shared.purchase().rawValue
+    }
+
+    AsyncFunction("restorePurchases") { () async -> String in
+      await UnlockStore.shared.restore().rawValue
     }
   }
 }

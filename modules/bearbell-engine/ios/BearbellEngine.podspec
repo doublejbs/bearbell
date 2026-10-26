@@ -13,7 +13,7 @@ Pod::Spec.new do |s|
 
   s.dependency 'ExpoModulesCore'
 
-  s.frameworks = 'AVFoundation', 'CoreMotion'
+  s.frameworks = 'AVFoundation', 'CoreMotion', 'StoreKit'
 
   # Swift/Objective-C compatibility
   s.pod_target_xcconfig = {

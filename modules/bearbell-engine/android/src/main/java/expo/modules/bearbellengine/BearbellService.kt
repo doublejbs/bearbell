@@ -62,7 +62,13 @@ class BearbellService : Service(), SensorEventListener {
 
       if (isFromNotification && EngineState.isRunning) {
         stopSource = RunningChangeSource.NOTIFICATION
-        postOffNotification()
+
+        // 체험 중에는 꺼짐 알림('켜기'가 거부될 알림)을 남기지 않는다 (Spec §14.3)
+        if (TrialSession.isActive) {
+          cancelOffNotification(this)
+        } else {
+          postOffNotification()
+        }
       } else {
         stopSource = RunningChangeSource.APP
         cancelOffNotification(this)
@@ -74,6 +80,13 @@ class BearbellService : Service(), SensorEventListener {
     }
 
     val isStartFromNotification = action == ACTION_START_FROM_NOTIFICATION
+
+    // 앱 밖 '켜기' + 체험이면 시작하지 않고 꺼짐 알림을 지운다 (Spec §14.3)
+    if (isStartFromNotification && !TrialSession.canStart(RunningChangeSource.NOTIFICATION, UnlockStore.current(this))) {
+      rejectStartFromNotification()
+
+      return START_NOT_STICKY
+    }
 
     // 알림 '켜기'는 모듈을 거치지 않으므로 여기서 표시해 승격 전 앱의 stop()이 무시되지 않게 한다
     if (isStartFromNotification) {
@@ -100,9 +113,37 @@ class BearbellService : Service(), SensorEventListener {
     cancelOffNotification(this)
     registerSensor()
     acquireWakeLock()
-    EngineState.updateRunning(true, startSource)
+
+    // 체험이면 120초·백그라운드 정지를 건다 (Spec §14.3). 실제로 꺼짐→켜짐일 때만 판정한다 —
+    // 실행 중 감도 갱신 같은 재시작에서 다시 판정하면, 제한 없이 켠 실행이 도중에 trial 로 내려간 뒤 체험 창이 새로 열린다 (iOS 와 같음)
+    if (EngineState.updateRunning(true, startSource)) {
+      TrialSession.onEngineStarted(UnlockStore.current(this)) { source -> stopForTrial(source) }
+    }
 
     return START_NOT_STICKY
+  }
+
+  /** getForegroundService 로 불렸으므로 한 번은 startForeground 한 뒤 바로 정지한다. 상태 이벤트는 없다. */
+  private fun rejectStartFromNotification() {
+    cancelOffNotification(this)
+
+    // 이미 켜져 있거나 앱이 켜는 중이면 그대로 둔다
+    if (EngineState.isRunning || EngineState.isStartRequested) {
+      return
+    }
+
+    if (!isForeground) {
+      enterForeground()
+    }
+
+    stopSelf()
+  }
+
+  /** 체험 정지(120초·백그라운드). 꺼짐 알림을 남기지 않는다 (Spec §14.3). */
+  private fun stopForTrial(source: RunningChangeSource) {
+    stopSource = source
+    cancelOffNotification(this)
+    stopSelf()
   }
 
   override fun onDestroy() {
@@ -119,6 +160,7 @@ class BearbellService : Service(), SensorEventListener {
     }
 
     wakeLock = null
+    TrialSession.onEngineStopped()
     EngineState.isStartRequested = false
     EngineState.updateRunning(false, stopSource)
 
