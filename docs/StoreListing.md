@@ -1,6 +1,6 @@
 # 스토어 등록 정보
 
-App Store Connect · Google Play Console에 입력할 값. 가격은 한국 기준 ₩1,100(유료 앱, 인앱 결제 없음).
+App Store Connect · Google Play Console에 입력할 값. 1.0.3부터 앱은 무료이고, 2분 무료 체험 뒤 비소모성 인앱 결제 '평생 이용권'(한국 ₩1,100)으로 제한을 푼다(docs/Spec.md §14).
 
 > **플랫폼 언급 금지** — App Store 메타데이터(설명·부제·프로모션 텍스트·키워드)에 Android 등 타 플랫폼을 언급하면 App Review 가이드라인 2.3.10(Accurate Metadata)으로 반려된다(2026-10-08, 1.0.0 (3) 심사에서 실제 반려). 설명은 두 스토어에 같은 문안을 쓰므로 iPhone/Android 같은 플랫폼 이름 없이 작성한다.
 
@@ -363,6 +363,26 @@ Niente account, pubblicità o analisi. Nessun dato viene inviato.
 Nota: bearbell è un aiuto che può ridurre gli incontri con la fauna selvatica. Non garantisce la tua sicurezza. Segui sempre le indicazioni locali e le regole di sicurezza sul sentiero.
 Nota: Tenere bearbell acceso consuma più batteria.
 ```
+
+## 1.0.3 무료 체험 안내 단락
+
+App Store 가이드라인 2.3.2(인앱 결제가 필요한 기능 명시)에 맞춰 1.0.3부터 각 언어 설명의 면책 문구(※) 바로 앞에 아래 단락을 넣었다. 업데이트 문구(What's New)와 Play 출시 노트도 같은 내용이다.
+
+- **App Store** — 잠금화면 끄고 켜기를 이용권 기능으로 적고, 유료 시절 구매자 안내 문장을 붙인다.
+- **Google Play** — '잠금화면에서 끄고 켜기'를 '알림에서 끄고 켜기'로 바꾸고, Play에서는 유료로 판 적이 없으므로 기존 구매자 문장은 넣지 않는다.
+
+| 언어 | 제목 | App Store 본문 |
+|---|---|---|
+| ko | ■ 무료 체험과 평생 이용권 | 앱 화면을 켜 둔 동안 한 번에 2분까지 무료로 울려 볼 수 있어요. 화면을 끄거나 주머니에 넣어도 계속 울리는 기능과 잠금화면에서 끄고 켜기는 평생 이용권(한 번 구매)으로 쓸 수 있어요. 이전에 앱을 구매하신 분은 추가 결제 없이 모두 쓸 수 있어요. |
+| en-US | ■ Free trial and Lifetime unlock | Try the bell free for up to 2 minutes at a time while the app is on screen. Ringing with the screen off or in your pocket, plus turning it on and off from the Lock Screen, comes with the one-time Lifetime unlock. If you bought the app before, everything stays unlocked at no extra cost. |
+| ja | ■ 無料体験と買い切り版 | アプリの画面を表示している間、1回につき2分まで無料で鳴らせます。画面を消しても、ポケットの中でも鳴り続ける機能と、ロック画面からのオン・オフは買い切り版（1回の購入）で使えます。以前にアプリを購入した方は、追加料金なしですべて使えます。 |
+| zh-Hant | ■ 免費試用與永久使用權 | 開著 App 畫面時，每次可免費響鈴最多 2 分鐘。關掉螢幕或放進口袋也持續響鈴，以及在鎖定畫面開關，需購買永久使用權（一次購買）。先前已購買 App 的使用者，無需額外付費即可使用全部功能。 |
+| sk | ■ Bezplatná skúška a doživotný prístup | Kým je aplikácia na obrazovke, môžete zvonček skúšať zadarmo až 2 minúty naraz. Zvonenie pri vypnutej obrazovke alebo vo vrecku a zapínanie či vypínanie zo zamknutej obrazovky získate s jednorazovým doživotným prístupom. Ak ste si aplikáciu kúpili predtým, všetko máte odomknuté bez príplatku. |
+| pl | ■ Darmowa wersja próbna i dostęp dożywotni | Gdy aplikacja jest na ekranie, możesz za darmo używać dzwonka do 2 minut naraz. Dzwonienie przy wyłączonym ekranie lub w kieszeni oraz włączanie i wyłączanie z ekranu blokady daje jednorazowy zakup dostępu dożywotniego. Jeśli kupiłeś aplikację wcześniej, wszystko masz odblokowane bez dopłat. |
+| ro | ■ Probă gratuită și acces pe viață | Cât timp aplicația este pe ecran, poți folosi clopoțelul gratuit până la 2 minute o dată. Sunetul cu ecranul stins sau în buzunar și pornirea/oprirea de pe ecranul de blocare vin cu achiziția unică Acces pe viață. Dacă ai cumpărat aplicația înainte, ai totul deblocat fără costuri suplimentare. |
+| sl-SI | ■ Brezplačni preizkus in trajni dostop | Ko je aplikacija na zaslonu, lahko zvonček brezplačno uporabljate do 2 minuti naenkrat. Zvonjenje z ugasnjenim zaslonom ali v žepu ter vklop in izklop z zaklenjenega zaslona dobite z enkratnim nakupom trajnega dostopa. Če ste aplikacijo kupili že prej, imate vse odklenjeno brez doplačila. |
+| hr | ■ Besplatna proba i doživotni pristup | Dok je aplikacija na zaslonu, zvonce možete besplatno koristiti do 2 minute odjednom. Zvonjenje s ugašenim zaslonom ili u džepu te uključivanje i isključivanje sa zaključanog zaslona dobivate jednokratnom kupnjom doživotnog pristupa. Ako ste aplikaciju kupili ranije, sve vam je otključano bez doplate. |
+| it | ■ Prova gratuita e accesso a vita | Mentre l'app è sullo schermo puoi usare il campanello gratis fino a 2 minuti alla volta. Il suono a schermo spento o in tasca e l'accensione e lo spegnimento dalla schermata di blocco sono inclusi nell'acquisto unico Accesso a vita. Se hai già acquistato l'app, hai tutto sbloccato senza costi aggiuntivi. |
 
 ## Google Play
 
