@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ClapperModel·ModalBellSynth Swift 단위 테스트 (docs/Spec.md §8)
+# ClapperModel·ModalBellSynth·LegacyPurchase·TrialGate Swift 단위 테스트 (docs/Spec.md §8, §14.8)
 # swift-tests/*.swift 와 ios/ 의 순수 로직 소스를 swiftc로 묶어 실행한다.
 set -euo pipefail
 
@@ -10,7 +10,7 @@ TEST_DIR="$ENGINE_DIR/swift-tests"
 
 SOURCES=()
 
-for name in ShakeSensitivity.swift ClapperModel.swift ModalBellSynth.swift; do
+for name in ShakeSensitivity.swift ClapperModel.swift ModalBellSynth.swift Entitlement.swift LegacyPurchase.swift TrialGate.swift; do
   if [[ -f "$IOS_DIR/$name" ]]; then
     SOURCES+=("$IOS_DIR/$name")
   else

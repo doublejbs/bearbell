@@ -18,5 +18,8 @@ android {
 }
 
 dependencies {
+  // 평생 이용권 일회성 상품 (Spec §14.1). 코루틴 확장을 쓰지 않으므로 billing-ktx 대신 billing 본체만 쓴다 —
+  // billing-ktx 9.x는 Kotlin 2.3 메타데이터라 RN 0.86 의 Kotlin 2.1 컴파일러가 읽지 못한다
+  implementation 'com.android.billingclient:billing:9.1.0'
   testImplementation 'junit:junit:4.13.2'
 }

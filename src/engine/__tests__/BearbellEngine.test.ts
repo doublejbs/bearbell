@@ -9,6 +9,11 @@ jest.mock('../../../modules/bearbell-engine/src/BearbellEngineModule', () => ({
     stop: jest.fn(() => Promise.resolve()),
     setSensitivity: jest.fn(),
     ringOnce: jest.fn(),
+    getEntitlement: jest.fn(() => 'unlocked'),
+    refreshEntitlement: jest.fn(() => Promise.resolve('unlocked')),
+    getUnlockProduct: jest.fn(() => Promise.resolve({ displayPrice: '₩1,100' })),
+    purchaseUnlock: jest.fn(() => Promise.resolve('purchased')),
+    restorePurchases: jest.fn(() => Promise.resolve('trial')),
     addListener: jest.fn(() => ({ remove: jest.fn() })),
   },
 }));
@@ -25,6 +30,11 @@ type NativeModuleMock = {
   stop: jest.Mock;
   setSensitivity: jest.Mock;
   ringOnce: jest.Mock;
+  getEntitlement: jest.Mock;
+  refreshEntitlement: jest.Mock;
+  getUnlockProduct: jest.Mock;
+  purchaseUnlock: jest.Mock;
+  restorePurchases: jest.Mock;
   addListener: jest.Mock;
 };
 
@@ -204,6 +214,39 @@ describe('BearbellEngine 파사드', () => {
     expect(nativeEngine.start).toHaveBeenCalledWith('high');
   });
 
+  // 체험 전에 권한부터 묻지 않는다 — 권한이 없어도 서비스는 돈다 (docs/Spec.md §14.3)
+  it('체험(Trial) 중에는 Android 13+ 에서도 안내·권한 요청 없이 바로 start 한다', async () => {
+    setPlatform('android', 34);
+    const checkSpy = jest.spyOn(PermissionsAndroid, 'check').mockResolvedValue(false);
+    const alertSpy = jest.spyOn(Alert, 'alert');
+    const requestSpy = jest.spyOn(PermissionsAndroid, 'request');
+    const { facade, nativeEngine } = loadEngine();
+
+    nativeEngine.getEntitlement.mockReturnValue('trial');
+
+    await facade.startEngine(Sensitivity.Mid);
+
+    expect(checkSpy).not.toHaveBeenCalled();
+    expect(alertSpy).not.toHaveBeenCalled();
+    expect(requestSpy).not.toHaveBeenCalled();
+    expect(nativeEngine.start).toHaveBeenCalledWith('mid');
+  });
+
+  it('체험에서 건너뛴 안내는 이용권 구매 후 처음 켤 때 띄운다', async () => {
+    setPlatform('android', 34);
+    jest.spyOn(PermissionsAndroid, 'check').mockResolvedValue(false);
+    const alertSpy = mockAlertPressContinue();
+    jest.spyOn(PermissionsAndroid, 'request').mockResolvedValue(PermissionsAndroid.RESULTS.GRANTED);
+    const { facade, nativeEngine } = loadEngine();
+
+    nativeEngine.getEntitlement.mockReturnValue('trial');
+    await facade.startEngine(Sensitivity.Mid);
+    nativeEngine.getEntitlement.mockReturnValue('unlocked');
+    await facade.startEngine(Sensitivity.Mid);
+
+    expect(alertSpy).toHaveBeenCalledTimes(1);
+  });
+
   it('Android 12 이하에서는 안내·권한 요청을 하지 않는다', async () => {
     setPlatform('android', 32);
     const alertSpy = jest.spyOn(Alert, 'alert');
@@ -225,6 +268,31 @@ describe('BearbellEngine 파사드', () => {
 
     expect(nativeEngine.addListener).toHaveBeenCalledWith('onRunningChange', listener);
     expect(subscription).toHaveProperty('remove');
+  });
+
+  it('addEntitlementChangeListener 는 네이티브 onEntitlementChange 이벤트를 구독한다', () => {
+    const { facade, nativeEngine } = loadEngine();
+    const listener = jest.fn();
+
+    const subscription = facade.addEntitlementChangeListener(listener);
+
+    expect(nativeEngine.addListener).toHaveBeenCalledWith('onEntitlementChange', listener);
+    expect(subscription).toHaveProperty('remove');
+  });
+
+  it('이용권 함수는 네이티브로 위임하고 결과를 그대로 돌려준다', async () => {
+    const { facade, nativeEngine } = loadEngine();
+
+    expect(facade.getEntitlement()).toBe('unlocked');
+    await expect(facade.refreshEntitlement()).resolves.toBe('unlocked');
+    await expect(facade.getUnlockProduct()).resolves.toEqual({ displayPrice: '₩1,100' });
+    await expect(facade.purchaseUnlock()).resolves.toBe('purchased');
+    await expect(facade.restorePurchases()).resolves.toBe('trial');
+    expect(nativeEngine.getEntitlement).toHaveBeenCalledTimes(1);
+    expect(nativeEngine.refreshEntitlement).toHaveBeenCalledTimes(1);
+    expect(nativeEngine.getUnlockProduct).toHaveBeenCalledTimes(1);
+    expect(nativeEngine.purchaseUnlock).toHaveBeenCalledTimes(1);
+    expect(nativeEngine.restorePurchases).toHaveBeenCalledTimes(1);
   });
 
   it('stopEngine / setEngineSensitivity / ringBell 은 네이티브로 위임한다', async () => {

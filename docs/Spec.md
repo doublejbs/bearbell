@@ -345,7 +345,7 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 - Android: `mediaPlayback` FGS 타입 선언 심사 — 종소리 재생이 서비스의 본질 기능임을 소명, 반려 시 `specialUse`로 전환 검토
 - iOS 1.0.0 (3) 심사 결과(2026-10-08): 2.3.10(설명에 Android 언급) 반려 → 설명을 플랫폼 중립 문안으로 수정(`docs/StoreListing.md`). 2.1(위젯 확장을 추가할 수 없음) 질의 → 위젯 확장은 Live Activity 호스팅용이며 홈 화면 위젯은 없음(`widgets: []`)을 답변. 심사 노트에도 같은 설명을 넣어 재발 방지
 
-## 10. 다국어 (한국어 · 영어 · 일본어)
+## 10. 다국어 (한국어 · 영어 · 일본어 + §10.1 7개 언어)
 
 글로벌 출시(유료 ₩1,100 — 가격은 스토어 콘솔에서 설정, 코드 변경 없음)를 위해 사용자에게 보이는 모든 문구를 3개 언어로 제공한다.
 
@@ -389,8 +389,55 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 
 - 일본어·영어 문구는 출시 전 원어민 검수를 권장
 
+### 10.1 곰 방울 사용 국가 언어 추가 (1.0.3)
+
+등산할 때 곰 방울을 실제로 다는 지역을 겨냥해 화면 언어 7개를 추가한다. 2026-10-18 기준 판매 유입이 App Store 검색이라, 현지어 메타데이터·키워드가 필요하다.
+
+| 언어 | `AppLanguage` | 코드 | 겨냥 지역 |
+|---|---|---|---|
+| 繁體中文 | `ZhHant = 'zh-Hant'` | `zh` (간체 포함 모든 `zh`) | 대만 (위산·쉐산 등 고산, 대만흑곰) |
+| Slovenčina | `Sk = 'sk'` | `sk` | 슬로바키아 (타트라·저지 타트라) |
+| Polski | `Pl = 'pl'` | `pl` | 폴란드 (비에슈차디·타트라) |
+| Română | `Ro = 'ro'` | `ro` | 루마니아 (카르파티아, 유럽 최대 불곰 서식지) |
+| Slovenščina | `Sl = 'sl'` | `sl` | 슬로베니아 (코체브예) |
+| Hrvatski | `Hr = 'hr'` | `hr` | 크로아티아 (고르스키 코타르·벨레비트) |
+| Italiano | `It = 'it'` | `it` | 이탈리아 (트렌티노·아브루초) |
+
+- 언어 결정: `resolveLanguage`는 `languageCode`의 기본 부분만 본다. `zh`는 간체·번체 구분 없이 `ZhHant`(영어보다 번체가 간체 사용자에게도 읽기 쉽다). 나머지 규칙(그 외 → 영어)은 그대로
+- 범위: §10과 같다 — `Translations.ts` 7개 언어 추가, Android `values-zh`(간체·번체·지역 모든 `zh`)·`values-sk`·`values-pl`·`values-ro`·`values-sl`·`values-hr`·`values-it` 문자열, `app.json` `locales`(NSMotionUsageDescription)·`CFBundleLocalizations`·`supportedLocales`(iOS `zh-Hant`, Android `zh-TW`)
+- 문구 원칙: "방울" = 각 언어의 곰 방울 통칭(熊鈴, zvonček na medveďa, dzwonek na niedźwiedzie, clopoțel pentru urs, zvonček za medveda, zvonce za medvjeda, campanello antiorso)이 아닌 화면에서는 그냥 "방울/종"(鈴, zvonček, dzwonek, clopoțel, zvonček, zvonce, campanello). 감도 라벨은 의성어 대신 뜻이 통하는 짧은 말로 써도 된다. 버튼 문구는 짧게(화면 폭 기준 영어 이하 길이 권장)
+- 앱 이름은 모든 언어에서 `bearbell`
+- 원어민 검수 전이므로 출시 노트에 남기고, 첫 리뷰·문의에서 어색한 문구를 받으면 바로 고친다
+
+- 7개 언어 문구 (§10 표와 같은 뜻. 반말 명령형 통일. 감도 라벨은 Dynamic Island compact에도 보여 7자 이하, 꺼짐 알림의 버튼 이름은 각 언어 따옴표로 감싼다)
+
+| 키 | 繁體中文 | sk | pl | ro | sl | hr | it |
+|---|---|---|---|---|---|---|---|
+| 켜짐 제목 / 부제 | 搖一搖就會響 / 走路時放進口袋或背包 | Zatras a zazvoní / Pri chôdzi ho nos vo vrecku alebo v batohu | Potrząśnij, a zadzwoni / Podczas marszu trzymaj go w kieszeni lub plecaku | Scutură ca să sune / Ține-l în buzunar sau în rucsac când mergi | Stresi, da zazvoni / Med hojo ga imej v žepu ali nahrbtniku | Protresi da zazvoni / Dok hodaš, drži ga u džepu ili ruksaku | Scuoti per farlo suonare / Tienilo in tasca o nello zaino mentre cammini |
+| 꺼짐 제목 / 부제 | 暫停中 / 需要安靜時請關閉 | Pozastavené / Vypni ho, keď potrebuješ ticho | Wstrzymano / Wyłącz, gdy potrzebujesz ciszy | În pauză / Oprește-l când ai nevoie de liniște | Zaustavljeno / Izklopi ga, ko potrebuješ tišino | Pauzirano / Isključi ga kad ti treba tišina | In pausa / Spegnilo quando serve silenzio |
+| 방울 소리(감도) 제목 | 鈴聲 | Zvuk zvončeka | Dźwięk dzwonka | Sunetul clopoțelului | Zvok zvončka | Zvuk zvonca | Suono del campanello |
+| `high` / `mid` / `low` | 叮鈴叮鈴 / 叮鈴 / 安靜 | Cinkot / Cink / Ticho | Głośno / Średnio / Cicho | Tare / Mediu / Încet | Cin-cin / Cin / Tiho | Cin-cin / Cin / Tiho | Forte / Medio / Piano |
+| 켜기 / 끄기 | 開啟 / 關閉 | Zapnúť / Vypnúť | Włącz / Wyłącz | Pornește / Oprește | Vklopi / Izklopi | Uključi / Isključi | Accendi / Spegni |
+| 곰 버튼 접근성 | 搖響鈴鐺 | Zazvoniť zvončekom | Zadzwoń dzwonkiem | Sună clopoțelul | Zazvoni z zvončkom | Zazvoni zvoncem | Suona il campanello |
+| 권한 안내 제목 | 用通知顯示開啟狀態 | Uvidíš, kedy je bearbell zapnutý | Zobacz, kiedy bearbell jest włączony | Vezi când bearbell este pornit | Poglej, kdaj je bearbell vklopljen | Vidi kad je bearbell uključen | Sai sempre quando bearbell è attivo |
+| 권한 안내 본문 | 即使放在口袋裡，也能透過通知確認 bearbell 是否開啟，點一下通知就能回到 App。不允許通知，鈴鐺也照樣會響。 | Upozornenie ukáže, že bearbell je zapnutý, aj keď máš telefón vo vrecku, a ťuknutím naň sa vrátiš do aplikácie. Zvonček zvoní, aj keď upozornenia nepovolíš. | Powiadomienie pokazuje, że bearbell jest włączony, nawet gdy telefon jest w kieszeni, a dotknięcie powiadomienia przeniesie cię z powrotem do aplikacji. Dzwonek dzwoni, nawet jeśli nie zezwolisz na powiadomienia. | O notificare îți arată că bearbell este pornit, chiar și în buzunar, iar dacă o atingi revii în aplicație. Clopoțelul sună chiar dacă nu permiți notificările. | Obvestilo pokaže, da je bearbell vklopljen, tudi ko je telefon v žepu, z dotikom pa se vrneš v aplikacijo. Zvonček zvoni, tudi če obvestil ne dovoliš. | Obavijest pokazuje da je bearbell uključen, čak i u džepu, a dodirom na nju vraćaš se u aplikaciju. Zvonce zvoni i ako ne dopustiš obavijesti. | Una notifica ti mostra che bearbell è attivo, anche in tasca, e toccandola torni subito all'app. Il campanello suona anche se non consenti le notifiche. |
+| 권한 안내 버튼 | 繼續 | Pokračovať | Dalej | Continuă | Nadaljuj | Nastavi | Continua |
+| LA 켜짐 제목 / 본문 | bearbell 已開啟 / {label} · 搖一搖就會響 | bearbell zapnutý / {label} · Zatras a zazvoní | bearbell włączony / {label} · Potrząśnij, a zadzwoni | bearbell pornit / {label} · Scutură ca să sune | bearbell vklopljen / {label} · Stresi, da zazvoni | bearbell uključen / {label} · Protresi da zazvoni | bearbell attivo / {label} · Scuoti per farlo suonare |
+| LA 꺼짐 제목 / 본문 | bearbell 已關閉 / 點一下按鈕即可重新開啟 | bearbell vypnutý / Ťuknutím na tlačidlo ho znova zapneš | bearbell wyłączony / Dotknij przycisku, aby włączyć ponownie | bearbell oprit / Atinge butonul ca să-l pornești din nou | bearbell izklopljen / Dotakni se gumba, da ga znova vklopiš | bearbell isključen / Dodirni gumb da ga ponovno uključiš | bearbell spento / Tocca il pulsante per riaccenderlo |
+| LA 확인 필요 제목 / 본문 | 確認 bearbell 狀態 / 請打開 App 確認是否已開啟 | Skontroluj bearbell / Otvor aplikáciu a over, či je zapnutý | Sprawdź bearbell / Otwórz aplikację i sprawdź, czy jest włączony | Verifică bearbell / Deschide aplicația ca să confirmi că e pornit | Preveri bearbell / Odpri aplikacijo in preveri, ali je vklopljen | Provjeri bearbell / Otvori aplikaciju i provjeri je li uključen | Controlla bearbell / Apri l'app per verificare che sia attivo |
+| LA compact 꺼짐 / 확인 | 關閉 / 確認 | Vypnuté / Overiť | Wył. / Sprawdź | Oprit / Verifică | Izklop / Preveri | Ugašeno / Provjeri | Spento / Verifica |
+| LA 버튼 끄기 / 켜기 | 關閉 / 開啟 | Vypnúť / Zapnúť | Wyłącz / Włącz | Oprește / Pornește | Izklopi / Vklopi | Isključi / Uključi | Spegni / Accendi |
+| 알림 채널 | bearbell 狀態 | Stav bearbell | Stan bearbell | Starea bearbell | Stanje bearbell | Stanje bearbell | Stato di bearbell |
+| 켜짐 알림 | bearbell 已開啟 / 搖一搖鈴鐺就會響 | bearbell zapnutý / Zatras a zvonček zazvoní | bearbell włączony / Potrząśnij, a dzwonek zadzwoni | bearbell pornit / Scutură și clopoțelul va suna | bearbell vklopljen / Stresi in zvonček zazvoni | bearbell uključen / Protresi i zvonce će zazvoniti | bearbell attivo / Scuoti per far suonare il campanello |
+| 꺼짐 알림 | bearbell 已關閉 / 點一下「開啟」即可再次偵測搖晃 | bearbell vypnutý / Ťuknutím na „Zapnúť” znova zapneš snímanie otrasov | bearbell wyłączony / Dotknij „Włącz”, aby znów wykrywać wstrząsy | bearbell oprit / Atinge „Pornește” ca să detecteze din nou mișcarea | bearbell izklopljen / Dotakni se »Vklopi« za ponovno zaznavanje tresenja | bearbell isključen / Dodirni „Uključi” za ponovno praćenje pokreta | bearbell spento / Tocca «Accendi» per rilevare di nuovo i movimenti |
+| 알림 액션 끄기 / 켜기 | 關閉 / 開啟 | Vypnúť / Zapnúť | Wyłącz / Włącz | Oprește / Pornește | Izklopi / Vklopi | Isključi / Uključi | Spegni / Accendi |
+| NSMotionUsageDescription | 為了偵測口袋中的搖晃並讓鈴鐺響起，bearbell 會使用動作感測器。 | bearbell používa pohybové senzory, aby zazvonil zvončekom, keď zistí otrasy vo vrecku. | bearbell używa czujników ruchu, aby zadzwonić dzwonkiem, gdy wykryje wstrząsy w kieszeni. | bearbell folosește senzorii de mișcare pentru a suna clopoțelul când detectează scuturături în buzunar. | bearbell uporablja senzorje gibanja, da pozvoni z zvončkom, ko v žepu zazna tresenje. | bearbell koristi senzore pokreta kako bi zazvonio zvoncem kad u džepu prepozna protresanje. | bearbell usa i sensori di movimento per far suonare il campanello quando rileva movimenti in tasca. |
+
+- 설정 형식: Expo `locales` 키는 `zh-Hant`(iOS `zh-Hant.lproj` 생성, Android는 `values-b+zh+Hant`), `supportedLocales`는 BCP-47 검증. `supportedLocales.ios`가 빌드 시 `CFBundleLocalizations`를 덮어쓰므로 두 목록을 같게 유지한다
+
 ## 11. 알려진 제한
 
+- iOS: 간체(`zh-Hans`) 기기에서는 JS 화면이 번체로 보이지만, `NSMotionUsageDescription`은 `zh-Hant.lproj`가 선택되지 않아 영어로 떨어질 수 있다(§10.1)
 - iOS: 꺼 둔 뒤 오래 지나 앱이 완전히 잠든(suspend) 상태에서 종료되면 종료 알림이 오지 않아 꺼짐 Live Activity가 남을 수 있다. 켜짐 상태나 끈 직후 종료하면 사라진다(2026-09-28 실기기 확인)
 - Android: 알림으로 끈 뒤 남은 꺼짐 알림은 이후 언어가 바뀌어도 이전 언어로 남는다(서비스가 이미 종료됨). 켜짐 알림은 언어 변경을 반영한다
 
@@ -404,7 +451,7 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
 
 - 판매자: **마그마** — Apple Developer 팀 `SUZ336H4W3`, Google Play도 같은 판매자 계정
 - 식별자: iOS 번들 ID / Android 패키지 `com.doublejbs.bearbell`, 위젯 확장 `com.doublejbs.bearbell.widgets`, App Group `group.com.doublejbs.bearbell` (`app.json`)
-- 버전: `version` 1.0.1 (`app.json`, 2026-10-13 추 물리·실시간 합성 반영). 빌드 번호(iOS `buildNumber` / Android `versionCode`)는 `eas.json`의 `cli.appVersionSource: "remote"`로 EAS가 원격 관리하고 `production` 프로필의 `autoIncrement`로 올린다 — `app.json`에 두지 않는다(원격 모드에서는 무시됨)
+- 버전: `version` 1.0.3 (`app.json`, 2026-10-26 무료 체험·평생 이용권 §14). 빌드 번호(iOS `buildNumber` / Android `versionCode`)는 `eas.json`의 `cli.appVersionSource: "remote"`로 EAS가 원격 관리하고 `production` 프로필의 `autoIncrement`로 올린다 — `app.json`에 두지 않는다(원격 모드에서는 무시됨)
 - App Store Connect 앱 Apple ID `6819491691` → `eas.json` `submit.production.ios.ascAppId`
 - iOS는 **iPhone 전용**(`supportsTablet: false`) — 주머니에 넣고 걷는 앱이라 iPad 지원 실익이 없고, iPad 스크린샷 요구를 피한다
 - iOS 수출 규정: 표준 암호화만 사용 → `ITSAppUsesNonExemptEncryption: false` (업로드마다 수출 규정 질문을 건너뜀)
@@ -414,3 +461,135 @@ scripts/RunSwiftTests.sh                               # swift-tests 실행
   - Play 앱 서명(Play App Signing)을 쓰므로 이 키는 업로드 키다
   - 변환은 순수 함수 `transformAppBuildGradle(contents)`로 export하고, 여러 번 적용해도 같은 결과(멱등), 템플릿 구조가 다르면 명확한 에러
 - 스토어 자산: iOS 6.9" 스크린샷, Android 휴대전화 스크린샷(가로:세로 ≤ 1:2), Play 그래픽 이미지 1024×500 — 한·영·일
+
+## 14. 무료 체험 + 평생 이용권 (1.0.3)
+
+유료 앱(₩1,100)은 둘러보기 노출 1,120회에 다운로드 0회였다(2026-10-12~17). 처음 보는 앱에 먼저 돈을 내게 하는 장벽을 없애기 위해 **앱은 무료로 받고, 흔들어 보며 진짜 방울처럼 울리는지 확인한 뒤 평생 이용권을 사게** 한다(2026-10-26 결정).
+
+### 14.1 상품과 가격
+
+| 항목 | iOS | Android |
+|---|---|---|
+| 앱 가격 | 무료 (1.0.3 승인 후 전환, §14.9) | 무료 (첫 출시부터) |
+| 상품 | 비소모성 `com.doublejbs.bearbell.unlock` | 일회성 상품 `unlock` |
+| 표시 이름 | 평생 이용권 | 평생 이용권 |
+| 가격 | ₩3,300 (2026-12-04 ₩1,100에서 인상. App Store는 수동 가격 없이 전 국가 자동 환산: $1.99 · ¥300 · €1.99 · £1.99) | 같음 |
+
+- 구독·광고·소모성 상품은 없다. 상품은 이것 하나뿐이다
+- 구매 구현은 **로컬 네이티브 모듈에서 직접** 한다(외부 IAP 라이브러리·서버 없음). iOS StoreKit 2, Android Play Billing Library(최신 안정판 `billing` — `billing-ktx`는 프로젝트 Kotlin 버전과 맞지 않아 쓰지 않음). 이용권 판정을 네이티브가 알아야 Live Activity·알림 버튼으로 켤 때도 막을 수 있기 때문이다
+
+### 14.2 이용 상태
+
+`Entitlement` string enum(`modules/bearbell-engine/src/Entitlement.ts`): `Unlocked = 'unlocked'`, `Trial = 'trial'`.
+
+- `Unlocked` — 지금(1.0.2)과 똑같이 동작한다. 화면 꺼짐·주머니 속·Live Activity·알림 버튼 모두 제한 없음
+- `Trial` — §14.3의 체험 규칙을 따른다
+- 다음 중 하나면 `Unlocked`
+  1. 평생 이용권 구매 내역이 있다 (iOS `Transaction.currentEntitlements`에 상품이 있고 `revocationDate`가 없음 / Android `queryPurchasesAsync(INAPP)`에 `PURCHASED` 상태의 `unlock`)
+  2. **iOS 기존 구매자**: `AppTransaction.shared`의 `originalAppVersion`(최초로 받은 빌드의 `CFBundleVersion`)을 정수로 읽어 **14 이하**면 유료 시절 구매자(프로모션 코드 사용자 포함)로 본다. 1.0.3은 빌드 15 이상이다. 정수로 못 읽으면 기존 구매자로 보지 않는다. 샌드박스·TestFlight는 항상 `"1.0"`을 돌려주므로 이 규칙으로 판정하지 않는다(`environment != .production`이면 건너뜀)
+- **판정 결과는 기기에 캐시한다**(iOS `UserDefaults` 키 `bearbell.entitlement`, Android `SharedPreferences` `bearbell_engine` 키 `entitlement`). 산에서는 오프라인이므로 캐시가 `unlocked`면 스토어 확인 없이 바로 `Unlocked`로 동작한다
+- 앱 실행 때마다 백그라운드에서 스토어와 다시 확인해 캐시를 갱신한다. 단, **스토어 확인이 실패(오프라인·오류)하면 캐시를 내리지 않는다.** 확인이 성공했고 구매 내역이 없으며 기존 구매자도 아닐 때만 `trial`로 내린다(환불 반영)
+- iOS는 `Transaction.updates`를 앱 수명 동안 구독해 다른 기기 구매·환불·가족 공유를 반영하고 `finish()`한다. Android는 `PurchasesUpdatedListener`로 받은 구매를 `acknowledgePurchase`한다(3일 안에 승인하지 않으면 자동 환불되므로 필수). `PENDING` 상태는 아직 `Trial`로 둔다
+
+### 14.3 체험 규칙 (`Trial`)
+
+- 켜기 → 체험 실행. 앱이 **화면에 보이는 동안만**, **한 번에 최대 120초** 울린다
+- 120초가 지나면 네이티브가 엔진을 끄고 `onRunningChange(isRunning: false, source: trialLimit)`를 보낸다. 시간은 네이티브 단조 시계로 잰다(JS 타이머 아님)
+- 앱이 백그라운드로 가면(iOS `UIApplication.didEnterBackgroundNotification` — 화면 잠금·홈·앱 전환 / Android `Application.ActivityLifecycleCallbacks.onActivityStopped`(RN 호스트 액티비티, 구성 변경 제외 — Expo `OnActivityEntersBackground`는 onPause에 불려 구매 시트만 떠도 꺼지므로 쓰지 않음)) 네이티브가 즉시 끄고 `source: trialBackground`를 보낸다. 제어 센터·알림 센터를 잠깐 내리는 것(`willResignActive`만 오는 경우)은 끄지 않는다
+- 체험은 횟수 제한이 없다. 다시 켜면 120초가 새로 시작된다
+- 체험 중에는
+  - iOS Live Activity를 만들지 않는다
+  - Android는 같은 포그라운드 서비스를 쓰되 **알림 권한 안내·요청(§2)을 건너뛴다**(체험 전에 권한부터 묻지 않기 위해). 권한이 없어도 서비스는 돈다. 체험이 끝날 때는 꺼짐 알림을 남기지 않는다
+- 곰 탭(`ringOnce`)·방울 소리 고르기는 이용 상태와 상관없이 항상 된다
+- 네이티브 `start`가 앱 밖(Live Activity `bearbell-start`, Android 알림 `켜기`)에서 불렸는데 `Trial`이면 시작하지 않는다(유료 시절에 남은 표시·알림 대비). Live Activity는 꺼짐 표시로 두고, Android는 꺼짐 알림을 지운다
+- 체험 → 구매가 체험 도중에 이루어지면 실행 중인 엔진을 끄지 않고 그대로 `Unlocked`로 넘어간다(타이머·백그라운드 정지 해제). 이때 Live Activity는 JS가 새로 시작한다
+
+### 14.4 JS ↔ 네이티브 계약 추가
+
+§2의 메서드 4개에 아래를 더한다. 이벤트는 `onRunningChange`에 `onEntitlementChange`를 더한다.
+
+| 메서드 | 시그니처 | 동작 |
+|---|---|---|
+| `getEntitlement` | `() => Entitlement` | 캐시된 이용 상태를 동기로 반환 (첫 렌더 깜빡임 방지) |
+| `refreshEntitlement` | `() => Promise<Entitlement>` | 스토어와 다시 확인(§14.2) 후 결과 반환. 실패하면 캐시 값을 반환 |
+| `getUnlockProduct` | `() => Promise<UnlockProduct \| null>` | `{ displayPrice: string }` — 스토어가 현지 통화로 만든 가격 문자열. 못 불러오면 `null` |
+| `purchaseUnlock` | `() => Promise<PurchaseResult>` | 구매 시트를 띄운다 |
+| `restorePurchases` | `() => Promise<Entitlement>` | iOS `AppStore.sync()` 후 재확인 / Android 재조회 |
+
+- `PurchaseResult` string enum(`modules/bearbell-engine/src/PurchaseResult.ts`): `Purchased = 'purchased'`, `Cancelled = 'cancelled'`, `Pending = 'pending'`, `Failed = 'failed'`
+- `RunningChangeSource`에 `TrialLimit = 'trialLimit'`, `TrialBackground = 'trialBackground'` 추가 (Swift·Kotlin enum도 같이)
+- 이벤트 `onEntitlementChange` — payload `{ entitlement: Entitlement }`. 실제로 값이 바뀔 때만 보낸다. 구독 시작 시(`OnStartObserving`) 현재 값을 1회 보낸다
+- `start(sensitivity)` 시그니처는 그대로다. 네이티브가 현재 이용 상태를 보고 체험으로 돌릴지 정한다
+- 웹 스텁: `getEntitlement` → `unlocked`, 나머지는 no-op
+
+### 14.5 화면
+
+**체험 표시 (미구매, 메인 화면)**
+
+| 상태 | 제목 | 부제 |
+|---|---|---|
+| 꺼짐 (처음 실행 포함) | 폰을 흔들어 보세요 | 켜고 흔들면 진짜 방울처럼 울려요 · 2분 무료 체험 |
+| 체험 중 | 흔들면 울려요 | 체험 중 · {m:ss} 남음 (1초마다 갱신, JS 표시용 카운트다운. 실제 정지는 네이티브) |
+
+- 하단 켜기 버튼 아래에 텍스트 버튼 `평생 이용권 {가격}` (가격을 못 불러오면 `평생 이용권`) — 누르면 구매 시트
+- 구매 후에는 체험 문구·이용권 버튼이 사라지고 §1.3 문구로 돌아간다
+
+**구매 안내 시트** (`UnlockSheetView.tsx`, RN `Modal`, 아래에서 올라오는 시트, 배경 `#F2EDE1`)
+
+- 띄우는 때: `trialLimit` 이벤트를 받았을 때, `trialBackground` 뒤 앱으로 돌아왔을 때(1회), 이용권 버튼을 눌렀을 때
+- 내용
+  - 제목 `산에서 계속 쓰려면`
+  - 항목 3줄: `화면을 꺼도, 주머니 속에서도 울려요` / `잠금화면에서 바로 끄고 켜요` / `한 번 구매로 계속 사용해요`
+  - 주 버튼 `평생 이용권 {가격}` → `purchaseUnlock`
+  - 보조 버튼 `구매 복원` → `restorePurchases` (Apple 필수)
+  - 닫기 `나중에`
+- 구매 처리 중에는 버튼 비활성화 + 중복 탭 무시
+- 결과: `purchased` → 시트 닫기 / `cancelled` → 시트 유지, 안내 없음 / `pending` → `결제가 승인되면 이용권이 적용돼요` / `failed` → `구매하지 못했어요. 잠시 후 다시 시도해 주세요`. 복원 후 여전히 `trial`이면 `복원할 구매 내역이 없어요`
+- 상태 훅은 `useUnlockState.ts`로 분리(이용 상태 구독, 가격 로드, 구매·복원 처리), 메인 상태 훅과 조합은 `MainScreen`에서
+
+### 14.6 다국어
+
+새 문구(§14.5)를 §10·§10.1의 10개 언어 모두에 추가한다(`Translation`에 `trial`, `unlock` 키). 빈 문자열 금지·같은 키 규칙(§10) 그대로. 상품 표시 이름 `평생 이용권`은 스토어 콘솔에도 언어별로 넣는다.
+
+| 키 | 한국어 | English | 日本語 |
+|---|---|---|---|
+| 꺼짐 제목/부제 (체험) | 폰을 흔들어 보세요 / 켜고 흔들면 진짜 방울처럼 울려요 · 2분 무료 체험 | Give it a shake / Turn it on and shake, it rings like a real bell · 2-minute free trial | 振ってみてください / オンにして振ると本物の鈴のように鳴ります · 2分間無料体験 |
+| 체험 중 부제 | 체험 중 · {time} 남음 | Trial · {time} left | 体験中 · 残り{time} |
+| 이용권 버튼 | 평생 이용권 {price} | Lifetime unlock {price} | 買い切り版 {price} |
+| 시트 제목 | 산에서 계속 쓰려면 | Keep it ringing on the trail | 山で使い続けるには |
+| 시트 항목 | 화면을 꺼도, 주머니 속에서도 울려요 / 잠금화면에서 바로 끄고 켜요 / 한 번 구매로 계속 사용해요 | Rings with the screen off, right in your pocket / Turn it on or off from the Lock Screen / Pay once, use it for good | 画面を消しても、ポケットの中でも鳴ります / ロック画面からすぐオン・オフ / 一度の購入でずっと使えます |
+| 구매 복원 / 나중에 | 구매 복원 / 나중에 | Restore purchase / Not now | 購入を復元 / あとで |
+| 대기 / 실패 / 복원 없음 | 결제가 승인되면 이용권이 적용돼요 / 구매하지 못했어요. 잠시 후 다시 시도해 주세요 / 복원할 구매 내역이 없어요 | Your unlock will apply once payment is approved / Couldn't complete the purchase. Please try again later / No purchase to restore | 支払いが承認されると適用されます / 購入できませんでした。しばらくしてからもう一度お試しください / 復元できる購入履歴がありません |
+
+- Android 알림의 `잠금화면에서` 대신 `알림에서`(Android는 Live Activity가 없음, §4.1.1) — 시트 두 번째 항목은 플랫폼별 문구를 쓴다: Android `알림에서 바로 끄고 켜요` / `Turn it on or off from the notification` / `通知からすぐオン・オフ`
+- 나머지 7개 언어는 같은 뜻으로 옮기고 원어민 검수 대상에 넣는다
+
+### 14.7 파일
+
+```
+modules/bearbell-engine/src/Entitlement.ts, PurchaseResult.ts      # string enum
+modules/bearbell-engine/ios/UnlockStore.swift                        # StoreKit 2, 기존 구매자 판정, 캐시
+modules/bearbell-engine/ios/TrialGate.swift                          # 120초·백그라운드 정지 판정 (순수 로직)
+modules/bearbell-engine/ios/LegacyPurchase.swift                     # originalAppVersion → 기존 구매자 여부 (순수 함수)
+modules/bearbell-engine/android/.../UnlockStore.kt                   # Play Billing, 캐시
+modules/bearbell-engine/android/.../TrialGate.kt                     # TrialGate.swift와 같은 로직
+src/screens/main/UnlockSheetView.tsx, UnlockButtonView.tsx, useUnlockState.ts
+src/engine/BearbellEngine.ts                                         # 파사드에 §14.4 함수 추가
+```
+
+### 14.8 검증
+
+- JS(jest): `useUnlockState`(구매 결과별 상태·문구, 중복 탭 무시, 이벤트로 상태 갱신), `useMainScreenState`(`trialLimit`·`trialBackground` 이벤트 → 꺼짐 + 시트 요청, `Trial`이면 알림 권한 안내 건너뜀, `Trial`이면 Live Activity 시작 안 함), 번역 키 완전성·빈 문자열 없음, 남은 시간 표시 형식(`1:59`, `0:05`)
+- Swift(`test:swift`)·Kotlin(`test:android`) 같은 시나리오
+  - `LegacyPurchase`: `"14"`·`"3"` → 기존 구매자, `"15"`·`"1.0"`·`""`·`"abc"` → 아님, production 아니면 아님
+  - `TrialGate`: 시작 후 119.9초 → 계속, 120초 → 정지(trialLimit) / 백그라운드 진입 → 정지(trialBackground) / resign active만 → 계속 / `Unlocked`로 바뀌면 타이머·백그라운드 정지 해제 / 앱 밖 start + Trial → 거부
+  - 캐시: 스토어 확인 실패 시 `unlocked` 캐시 유지, 성공·구매 없음이면 `trial`로 내림
+- 실기기: 샌드박스 계정으로 구매·복원·환불(StoreKit 테스트) / Play 라이선스 테스터로 구매·대기 결제·환불, 비행기 모드에서 구매 캐시로 화면 꺼짐 동작
+
+### 14.9 출시 순서 (가격 전환 사고 방지)
+
+1. App Store Connect에 비소모성 상품 생성(가격·10개 언어 표시 이름·심사용 스크린샷=구매 시트) → **1.0.3 버전에 상품을 함께 붙여 제출**(첫 인앱 상품은 새 버전과 함께 심사받아야 함). 출시 방식은 **수동 출시**
+2. 1.0.3 승인 → **앱 가격을 무료로 바꾼 직후 1.0.3 출시**. 가격을 먼저 무료로 바꾸면 체험 제한이 없는 1.0.2가 무료로 풀린다
+3. Android: 관리형 게시를 켜 둔 상태(2026-10-26)라 1.0.2 (1)이 승인돼도 공개되지 않는다. 승인 뒤 앱 가격을 무료로 바꾸고(유료→무료는 되돌릴 수 없음), 인앱 상품 `unlock` 생성, 1.0.3 AAB를 프로덕션에 올려 검토 → 승인되면 게시. 1.0.2 (1)은 공개하지 않는다
+4. 스토어 설명·프로모션 텍스트에 "무료로 흔들어 보고, 산에 가져갈 때 평생 이용권" 문구 반영(`docs/StoreListing.md`). App Store 설명에 Android 언급 금지 규칙(§9) 유지
+5. 심사 노트: 체험 규칙(앱이 화면에 보일 때 120초)과 구매 시트 위치, 구매 복원 버튼 위치를 적는다
