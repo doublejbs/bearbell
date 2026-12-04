@@ -1,6 +1,6 @@
 # 스토어 등록 정보
 
-App Store Connect · Google Play Console에 입력할 값. 1.0.3부터 앱은 무료이고, 2분 무료 체험 뒤 비소모성 인앱 결제 '평생 이용권'(한국 ₩1,100)으로 제한을 푼다(docs/Spec.md §14).
+App Store Connect · Google Play Console에 입력할 값. 1.0.3부터 앱은 무료이고, 2분 무료 체험 뒤 비소모성 인앱 결제 '평생 이용권'(한국 ₩3,300)으로 제한을 푼다(docs/Spec.md §14).
 
 > **플랫폼 언급 금지** — App Store 메타데이터(설명·부제·프로모션 텍스트·키워드)에 Android 등 타 플랫폼을 언급하면 App Review 가이드라인 2.3.10(Accurate Metadata)으로 반려된다(2026-10-08, 1.0.0 (3) 심사에서 실제 반려). 설명은 두 스토어에 같은 문안을 쓰므로 iPhone/Android 같은 플랫폼 이름 없이 작성한다.
 
@@ -14,7 +14,7 @@ App Store Connect · Google Play Console에 입력할 값. 1.0.3부터 앱은 �
 | SKU (App Store) | `bearbell-ios-001` |
 | 기본 언어 | 한국어 (추가: 영어, 일본어 / 1.0.3: 繁體中文, Slovenčina, Polski, Română, Slovenščina, Hrvatski, Italiano) |
 | 카테고리 | 건강 및 피트니스 (보조: 유틸리티) |
-| 가격 | ₩1,100 (다른 국가는 스토어 자동 환산) |
+| 가격 | ₩3,300 (2026-12-04 변경). App Store 자동 환산 $1.99 · ¥300 · €1.99 · £1.99, Google Play 환율 일괄 적용 $2.49 · ¥440 · €2.79 · £2.29 (세금 포함 표시가) |
 | 개인정보처리방침 URL | https://doublejbs.github.io/bearbell/privacy/ |
 | 지원 URL | https://github.com/doublejbs/bearbell/issues |
 | 저작권 | 2026 마그마 |
