@@ -11,6 +11,8 @@ import { fileURLToPath } from 'node:url';
 const APP_NAME = 'bearbell';
 // App Store Connect 의 캠페인 링크에 나오는 pt 값. 비어 있으면 일반 링크를 쓰고, 넣으면 페이지별 ct 가 함께 붙는다.
 const APP_STORE_PT = '';
+// Search Console 소유 확인 값. 확인이 끝난 뒤에도 지우면 등록이 풀린다.
+const GOOGLE_SITE_VERIFICATION = 'B004SkHgWppILkoPpboh837JbWhfPByRypk8U227iPw';
 // 소개 페이지를 고친 날 (사이트맵). 글의 날짜는 ARTICLES 의 published·modified 에 둔다.
 const HOME_MODIFIED = '2026-12-22';
 
@@ -811,6 +813,8 @@ ${renderFooter({ lang, base })}
 const renderRoot = () => {
   const t = HOME[DEFAULT_LANG];
 
+  const verification = `<meta name="google-site-verification" content="${GOOGLE_SITE_VERIFICATION}">`;
+
   const redirect = `<script>
 (() => {
   const LANGS = ${JSON.stringify(LANGS)};
@@ -829,7 +833,7 @@ const renderRoot = () => {
 
   const choices = LANGS.map((code) => `      <li><a class="store" href="./${code}/" hreflang="${code}" lang="${code}"><b>${LANG_NAMES[code]}</b></a></li>`);
 
-  return `${renderHead({ lang: DEFAULT_LANG, base: './', title: t.title, desc: t.desc, url: homeUrl(DEFAULT_LANG), canonical: homeUrl(DEFAULT_LANG), ogType: 'website', ogAlt: t.ogAlt, extra: redirect })}
+  return `${renderHead({ lang: DEFAULT_LANG, base: './', title: t.title, desc: t.desc, url: homeUrl(DEFAULT_LANG), canonical: homeUrl(DEFAULT_LANG), ogType: 'website', ogAlt: t.ogAlt, extra: `${verification}\n${redirect}` })}
 <body>
 <main class="wrap hero">
   <h1 class="wordmark">${APP_NAME}</h1>
