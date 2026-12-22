@@ -16,6 +16,13 @@ const LEVEL_LABELS = {
   ja: ['チリンチリン', 'チリン', '静か'],
 };
 
+// 유료 기능 두 가지와 '평생 이용권' 표시가 한 문단에 함께 있어야 한다
+const PAID_WORDS = {
+  ko: ['화면이 꺼져도 울리기', '잠금화면이나 알림에서 끄기', '평생 이용권', '2분'],
+  en: ['screen off', 'Lock Screen or notification', 'lifetime unlock', '2 minutes'],
+  ja: ['画面を消しても', 'ロック画面や通知から', '買い切り版', '2分'],
+};
+
 const output = mkdtempSync(join(tmpdir(), 'bearbell-site-'));
 
 execFileSync(process.execPath, [join(ROOT, 'tools/BuildSite.mjs'), output]);
@@ -64,7 +71,10 @@ test('체험 페이지에 앱과 같은 3단계 이름, 유료 표시, 스토어
 
     LEVEL_LABELS[lang].forEach((label) => assert.ok(html.includes(label), label));
     ['high', 'mid', 'low'].forEach((level) => assert.ok(html.includes(`value="${level}"`)));
-    assert.equal(html.match(/class="paid"/g).length, 2);
+
+    const [, paidNote] = html.match(/<p class="paid-note">([^<]+)<\/p>/);
+
+    PAID_WORDS[lang].forEach((word) => assert.ok(paidNote.includes(word), word));
     assert.ok(html.includes('utm_campaign%3Dtry&quot;') || html.includes('utm_campaign%3Dtry"'));
   });
 });
@@ -80,29 +90,35 @@ test('소리를 못 내는 때의 안내가 미지원과 일시 실패로 나뉘
   });
 });
 
+const css = read('assets/Site.css');
+const getColor = (name) => css.match(new RegExp(`--${name}:#([0-9A-F]{6})`))[1];
+
+const getLuminance = (hex) => {
+  const [red, green, blue] = [0, 2, 4]
+    .map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
+    .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
+
+  return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
+};
+
+const getContrast = (first, second) => {
+  const [light, dark] = [getLuminance(getColor(first)), getLuminance(getColor(second))].sort((a, b) => b - a);
+
+  return (light + 0.05) / (dark + 0.05);
+};
+
 test('선택한 울림 정도의 배경이 주변과 3:1 이상 구별된다', () => {
-  const css = read('assets/Site.css');
-  const getColor = (name) => css.match(new RegExp(`--${name}:#([0-9A-F]{6})`))[1];
-
-  const getLuminance = (hex) => {
-    const [red, green, blue] = [0, 2, 4]
-      .map((at) => parseInt(hex.slice(at, at + 2), 16) / 255)
-      .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4));
-
-    return 0.2126 * red + 0.7152 * green + 0.0722 * blue;
-  };
-
-  const getContrast = (first, second) => {
-    const [light, dark] = [getLuminance(getColor(first)), getLuminance(getColor(second))].sort((a, b) => b - a);
-
-    return (light + 0.05) / (dark + 0.05);
-  };
-
   const [, background, text] = css.match(/\.levels input:checked \+ span\{background:var\(--(\w+)\);color:var\(--(\w+)\)/);
   const [, track] = css.match(/\.levels div\{[^}]*background:var\(--(\w+)\)/);
 
   assert.ok(getContrast(background, track) >= 3);
   assert.ok(getContrast(background, text) >= 4.5);
+});
+
+test('표지판과 종이 위의 글자가 4.5:1 이상 구별되고 색은 셋뿐이다', () => {
+  assert.ok(getContrast('black', 'yellow') >= 4.5);
+  assert.ok(getContrast('black', 'white') >= 4.5);
+  assert.deepEqual(new Set(css.match(/#[0-9A-Fa-f]{3,8}\b/g)), new Set(['#FFC800', '#000000', '#FFFFFF']));
 });
 
 test('홈과 글에서 체험 페이지로 이어진다', () => {

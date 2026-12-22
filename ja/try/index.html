@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ブラウザで鳴らせる熊鈴｜bearbell</title>
-<meta name="description" content="インストールせずに鈴を鳴らせます。鈴をタップしたり、つかんで動かしたり、スマホを振ったりすると、振り子が壁に当たる瞬間を計算して音を出します。">
+<meta name="description" content="インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。">
 <meta name="apple-itunes-app" content="app-id=6819491691">
-<meta name="theme-color" content="#F2EDE1">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://doublejbs.github.io/bearbell/ja/try/">
 <link rel="icon" type="image/png" sizes="48x48" href="../../favicon.png">
@@ -17,7 +17,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:url" content="https://doublejbs.github.io/bearbell/ja/try/">
 <meta property="og:title" content="ブラウザで鳴らせる熊鈴｜bearbell">
-<meta property="og:description" content="インストールせずに鈴を鳴らせます。鈴をタップしたり、つかんで動かしたり、スマホを振ったりすると、振り子が壁に当たる瞬間を計算して音を出します。">
+<meta property="og:description" content="インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。">
 <meta property="og:image" content="https://doublejbs.github.io/bearbell/assets/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&amp;family=Shippori+Mincho+B1:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+1p:wght@400;700;900&amp;display=swap">
 <link rel="stylesheet" href="../../assets/Site.css">
 <link rel="alternate" hreflang="ko" href="https://doublejbs.github.io/bearbell/ko/try/">
 <link rel="alternate" hreflang="en" href="https://doublejbs.github.io/bearbell/en/try/">
@@ -37,8 +37,8 @@
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
-  "name": "鈴を鳴らしてみましょう",
-  "description": "インストールせずに鈴を鳴らせます。鈴をタップしたり、つかんで動かしたり、スマホを振ったりすると、振り子が壁に当たる瞬間を計算して音を出します。",
+  "name": "振ると鳴ります",
+  "description": "インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。",
   "url": "https://doublejbs.github.io/bearbell/ja/try/",
   "inLanguage": "ja",
   "applicationCategory": "MultimediaApplication",
@@ -55,7 +55,7 @@
 <noscript><style>#controls,#guide{display:none}</style></noscript>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
   <a class="brand" href="../../ja/">bearbell</a>
   <nav aria-label="言語">
     <ul class="langs">
@@ -66,94 +66,83 @@
   </nav>
 </header>
 
-<main>
-  <section class="wrap hero try" aria-labelledby="title">
-    <h1 id="title" class="tagline">鈴を鳴らしてみましょう</h1>
-    <p class="lede" id="guide">鈴をタップするか、つかんで素早く振ってください。 <span class="touch-only">「振ってみる」をタップしてスマホを振っても鳴ります。</span></p>
-
-    <button class="bell" id="bell" type="button" disabled aria-label="鈴を鳴らす">
-      <svg viewBox="-10 60 300 200" width="300" height="200" aria-hidden="true" focusable="false">
-        <g class="waves" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round">
+<main class="roadside try">
+  <div class="signpost">
+    <div class="plate">
+      <div class="face-plate">
+        <h1 id="title" class="sign-title" style="--sign-width:6.8"><span>振ると鳴ります</span></h1>
+        <button class="bell" id="bell" type="button" disabled aria-label="鈴を鳴らす">
+      <svg viewBox="-10 40 300 236" width="300" height="236" aria-hidden="true" focusable="false">
+        <g class="waves" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round">
           <path d="M34 130 Q16 170 34 210"/>
           <path d="M14 118 Q-8 170 14 222"/>
           <path d="M246 130 Q264 170 246 210"/>
           <path d="M266 118 Q288 170 266 222"/>
         </g>
-        <g id="swing">
-          <circle cx="140" cy="80" r="11" fill="none" stroke="#3A352F" stroke-width="6"/>
-          <circle cx="140" cy="172" r="82" fill="#B8862B"/>
-          <circle cx="140" cy="172" r="64" fill="#F2EDE1"/>
-          <line id="cord" x1="140" y1="108" x2="140" y2="172" stroke="#8C7458" stroke-width="3" stroke-linecap="round"/>
-          <circle id="clapper" cx="140" cy="172" r="30" fill="#3A352F"/>
+        <g id="swing" fill="none" stroke="#000000">
+          <path d="M125 96 V78 a15 15 0 0 1 30 0 V96" stroke="#FFC800" stroke-width="26"/>
+          <path d="M140 88 C88 88 62 122 61 172 C60 214 48 232 28 244 V256 H252 V244 C232 232 220 214 219 172 C218 122 192 88 140 88 Z" stroke="#FFC800" stroke-width="16"/>
+          <path d="M125 96 V78 a15 15 0 0 1 30 0 V96" stroke-width="10"/>
+          <path d="M140 88 C88 88 62 122 61 172 C60 214 48 232 28 244 V256 H252 V244 C232 232 220 214 219 172 C218 122 192 88 140 88 Z" fill="#000000" stroke="none"/>
+          <circle cx="140" cy="172" r="64" fill="#FFC800" stroke="none"/>
+          <line id="cord" x1="140" y1="104" x2="140" y2="172" stroke-width="6"/>
+          <circle id="clapper" cx="140" cy="172" r="30" fill="#000000" stroke="none"/>
         </g>
       </svg>
-    </button>
+        </button>
+      </div>
+    </div>
+  </div>
 
-    <div id="controls">
-      <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="オフにする">振ってみる</button>
-      <fieldset class="levels">
-        <legend>鳴りやすさ</legend>
-        <div>
+  <div class="path">
+    <div class="intro">
+      <p class="lede" id="guide">鈴をタップするか、つかんで振ってみてください。 <span class="touch-only">下のボタンをオンにして、スマホごと振っても鳴ります。</span></p>
+      <div id="controls">
+        <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="オフにする">振ってみる</button>
+        <fieldset class="levels">
+          <legend>鳴りやすさ</legend>
+          <div>
           <label><input type="radio" name="level" value="high"><span>チリンチリン</span></label>
           <label><input type="radio" name="level" value="mid" checked><span>チリン</span></label>
           <label><input type="radio" name="level" value="low"><span>静か</span></label>
-        </div>
-      </fieldset>
-    </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="スマホを振ると鈴が鳴ります。" data-denied="モーションへのアクセスが許可されませんでした。鈴をタップしたり、つかんで動かしたりしても鳴らせます。" data-nosensor="モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。" data-unsupported="このブラウザでは音を出せません。" data-retry="音を準備できませんでした。もう一度押してみてください。"></p>
-  </section>
-
-  <section class="band" aria-labelledby="how-title">
-    <div class="wrap">
-      <h2 id="how-title">音が鳴るしくみ</h2>
-      <p class="plain">スマホや手の動きを加速度に変えて、鈴の中の振り子の動きを計算します。振り子は1秒に4回ほど揺れる動きをするので、鈴が急に動くと遅れてついていき、壁に当たります。</p>
-      <p class="plain">振り子は壁に当たると跳ね返ります。このときの速さで音の強さが決まります。速く当たると大きく明るい音、ゆっくり当たると小さな音になり、ごくゆっくり当たったときは鳴りません。</p>
-      <p class="plain">録音は再生していません。当たるたびに、高さの違う5つの響きを足し合わせて音を作ります。高い響きは早く消え、低い響きは長く残ります。</p>
-      <p class="plain">鳴りやすさを変えると、振り子と壁の間隔、揺れが収まる速さ、跳ね返り方が変わります。</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="app-title">
-    <div class="wrap">
-      <h2 id="app-title">アプリとの違い</h2>
-      <p class="plain">ブラウザのセンサーの更新はアプリより遅く、画面がついている間しか使えないため、アプリとは鳴り方が少し違うことがあります。</p>
-      <p class="plain">センサーの値は音の計算にだけ使い、保存したり端末の外に送ったりしません。</p>
-      <div class="plans try-paid">
-        <div><h3>画面を消しても鳴る <span class="paid">買い切り版</span></h3><p>アプリなら、画面を消してポケットやバッグに入れても、歩く動きに合わせて鳴ります。</p></div>
-        <div><h3>ロック画面や通知からオフにする <span class="paid">買い切り版</span></h3><p>iPhone はロック画面、Android は通知から、アプリを開かずにオン・オフできます。</p></div>
+          </div>
+        </fieldset>
       </div>
-      <p class="plain">このアプリはクマを追い払う道具ではありません。人がいることを知らせる補助手段であり、安全を保証するものではありません。本物の熊鈴やクマ撃退スプレーの代わりにもなりません。</p>
+      <p class="status" id="status" role="status" aria-live="polite" data-ready="オンになりました。スマホを振ってみてください。" data-denied="モーションへのアクセスが許可されていないため、振っても鳴りません。鈴をタップするか、つかんで動かしてみてください。" data-nosensor="モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。" data-unsupported="このブラウザでは音を出せません。" data-retry="音を準備できませんでした。もう一度押してみてください。"></p>
     </div>
-  </section>
 
-  <section class="cta" aria-labelledby="cta-title">
-    <div class="wrap">
-      <h2 id="cta-title">アプリで山へ</h2>
-      <p class="plain">無料でダウンロードでき、アプリの画面を表示した状態で1回2分まで試せます。画面を消して使うには買い切り版が必要です。</p>
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">録音は使っていません</h2>
+      <p>鈴を動かすと、中の振り子が少し遅れてついてきて、壁に当たります。その速さから、高さの違う5つの響きを重ねた音をその場で作っています。速く当たれば大きく明るい音に。そっと触れたくらいでは鳴りません。鳴りやすさを変えると振り子の大きさも変わるのは、壁とのすき間が違うからです。</p>
+    </section>
+
+    <section aria-labelledby="app-title">
+      <h2 id="app-title">山ではアプリをどうぞ</h2>
+      <p>ブラウザのセンサーはアプリより遅く、画面もつけておく必要があるので、アプリとは鳴り方が少し違います。センサーの値は音の計算にだけ使い、端末の外には送りません。</p>
+      <p class="paid-note">無料でダウンロードでき、アプリの画面を表示している間、1回2分まで鳴ります。画面を消しても鳴らせる機能と、ロック画面や通知からオフにする機能は、買い切り版に含まれます。</p>
+      <p>クマを追い払う道具ではありません。人がいることを知らせる補助手段なので、安全は保証できませんし、本物の熊鈴やクマ撃退スプレーの代わりにもなりません。</p>
       <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtry"><b>Google Play</b></a>
     </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" aria-labelledby="reads-title">
-    <div class="wrap">
+    <section aria-labelledby="reads-title">
       <h2 id="reads-title">あわせて読みたい</h2>
       <ul class="reads">
         <li><a href="../">熊鈴アプリ bearbell の紹介</a><p>鳴る仕組みと、無料体験・買い切り版の内容を説明しています。</p></li>
         <li><a href="../kumasuzu-app/">熊鈴アプリと本物の熊鈴の違い</a><p>熊鈴アプリと本物の熊鈴は何が違うのか。電池、圏外での動作、オン・オフのしやすさ、山小屋でのマナーに分けて、アプリの弱点も含めて整理しました。</p></li>
         <li><a href="../kumasuzu-effect/">熊鈴の効果と限界</a><p>熊鈴に効果はあるのか。携帯を勧める環境省の事務所、効果に否定的な米国の国立公園局、グリズリーの観察研究をもとに、熊鈴でできることと限界をまとめました。</p></li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div>
     <a href="../../privacy/#ja">プライバシーポリシー</a>
     <a href="https://github.com/doublejbs/bearbell/issues">サポート</a>
-    <span class="copy">© 2026 마그마</span>
+    <span>© 2026 마그마</span>
   </div>
 </footer>
 

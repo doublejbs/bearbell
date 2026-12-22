@@ -11,6 +11,8 @@ const SENSOR_WAIT_MS = 1500;
 // 방울 그림: 안쪽 벽의 반지름과, 가장 넓은 간격(조용히)이 44 가 되는 배율
 const WALL_RADIUS = 64;
 const DRAWING_SCALE = 44 / LEVELS.low.gap;
+// 끌 때 방울 그림이 판의 글씨와 테두리를 덮지 않게 줄여 그린다. 소리 계산에 쓰는 움직임은 그대로다.
+const SWING_SCALE = 0.4;
 const BELL_CENTER = { x: 140, y: 172 };
 const STILL = { position: { x: 0, y: 0 }, offset: { x: 0, y: 0 } };
 
@@ -59,7 +61,7 @@ const draw = () => {
   const x = position.x * DRAWING_SCALE;
   const y = -position.y * DRAWING_SCALE;
 
-  swing.setAttribute('transform', `translate(${offset.x.toFixed(2)} ${offset.y.toFixed(2)})`);
+  swing.setAttribute('transform', `translate(${(offset.x * SWING_SCALE).toFixed(2)} ${(offset.y * SWING_SCALE).toFixed(2)})`);
   clapper.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)})`);
   cord.setAttribute('x2', (BELL_CENTER.x + x).toFixed(2));
   cord.setAttribute('y2', (BELL_CENTER.y + y).toFixed(2));

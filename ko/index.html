@@ -6,7 +6,7 @@
 <title>곰방울 앱 bearbell | 걸으면 울리는 등산용 방울</title>
 <meta name="description" content="폰을 흔들거나 걸으면 울리는 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.">
 <meta name="apple-itunes-app" content="app-id=6819491691">
-<meta name="theme-color" content="#F2EDE1">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://doublejbs.github.io/bearbell/ko/">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;700;900&amp;display=swap">
 <link rel="stylesheet" href="../assets/Site.css">
 <link rel="alternate" hreflang="ko" href="https://doublejbs.github.io/bearbell/ko/">
 <link rel="alternate" hreflang="en" href="https://doublejbs.github.io/bearbell/en/">
@@ -69,7 +69,8 @@
 <noscript><style>.hint{display:none}</style></noscript>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
+  <span class="brand">bearbell</span>
   <nav aria-label="언어">
     <ul class="langs">
       <li><a href="../ko/" hreflang="ko" lang="ko" aria-current="page">한국어</a></li>
@@ -79,13 +80,14 @@
   </nav>
 </header>
 
-<main>
-  <section class="wrap hero" aria-labelledby="title">
-    <p class="wordmark">bearbell</p>
-
-    <button class="bell" id="bell" type="button" disabled aria-label="방울 울리기">
+<main class="roadside">
+  <div class="signpost">
+    <div class="plate">
+      <div class="face-plate">
+        <h1 id="title" class="sign-title" style="--sign-width:6.15"><span>걸으면 울리는</span> <span>곰방울 앱</span></h1>
+        <button class="bell" id="bell" type="button" disabled aria-label="방울 울리기">
       <svg viewBox="-10 60 300 200" width="300" height="200" aria-hidden="true" focusable="false">
-        <g class="waves" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round">
+        <g class="waves" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round">
           <path d="M34 130 Q16 170 34 210"/>
           <path d="M14 118 Q-8 170 14 222"/>
           <path d="M246 130 Q264 170 246 210"/>
@@ -104,111 +106,66 @@
           <path d="M140 194 L140 206" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round"/>
         </g>
       </svg>
-    </button>
-
-    <div class="hint" id="controls">
-      <span>곰을 눌러 소리를 들어보세요</span>
-      <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="끄기">흔들어 보기</button>
+        </button>
+      </div>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="폰을 흔들면 방울이 울려요." data-denied="동작 접근이 허용되지 않았어요. 곰을 눌러서도 들을 수 있어요." data-nosensor="움직임 센서 값이 들어오지 않아요. 곰을 눌러서 들어 보세요." data-unsupported="이 브라우저에서는 소리를 낼 수 없어요." data-retry="소리를 준비하지 못했어요. 다시 눌러 주세요."></p>
-    <p class="try-link"><a href="try/">방울 속 추가 움직이는 모습 보기</a></p>
+  </div>
 
-    <h1 id="title" class="tagline">걸으면 울리는 곰방울 앱 bearbell</h1>
-    <p class="lede">폰을 흔들거나 들고 걸으면 방울이 울려요. 산에서 사람이 있다는 걸 소리로 알리는 앱이에요.</p>
-
-    <div class="stores">
+  <div class="path">
+    <div class="intro">
+      <p class="lede">폰을 들고 걸으면 방울이 울려요. 산에서 사람이 있다는 걸 소리로 알리려고 만들었어요.</p>
+      <div class="hint" id="controls">
+        <p>곰을 누르면 소리가 나요. <a href="try/">방울 속 추가 부딪히는 모습 보기</a></p>
+        <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="끄기">흔들어 보기</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite" data-ready="켜졌어요. 폰을 흔들어 보세요." data-denied="동작 접근을 허용하지 않아서 흔들기는 못 써요. 곰을 누르면 들려요." data-nosensor="움직임 센서가 응답하지 않아요. 대신 곰을 눌러 보세요." data-unsupported="이 브라우저에서는 소리를 낼 수 없어요." data-retry="소리를 준비하지 못했어요. 다시 눌러 주세요."></p>
+      <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dko-home"><b>Google Play</b></a>
     </div>
-    <p class="trial">무료 다운로드 · 앱 화면을 켠 상태에서 한 번에 2분 무료 체험</p>
-  </section>
+      <p class="small">받는 건 무료예요. 광고도 구독도 없어요.</p>
+    </div>
 
-  <section class="band" aria-labelledby="how-title">
-    <div class="wrap how">
+    <section aria-labelledby="section-0">
+      <h2 id="section-0">세게 흔들면 크게 울려요</h2>
+      <p>폰이 움직이면 방울 속 추가 벽에 부딪히는 순간을 계산해서 소리를 내요. 살살 흔들면 작게 울리고요. 얼마나 잘 울릴지는 짤랑짤랑, 딸랑, 조용히 중에서 고르세요. 걸음걸이나 폰을 넣는 자리에 따라 맞는 게 다르거든요.</p>
+    </section>
+
+    <figure class="shots">
       <div>
-        <h2 id="how-title">사용 방법</h2>
-        <ol class="trail">
-          <li><h3>켜고 흔들어 보기</h3><p>앱을 열고 방울을 켠 다음 폰을 흔들어 보세요. 화면을 켠 상태에서 한 번에 2분까지 무료로 울려요.</p></li>
-          <li><h3>주머니에 넣기 <span class="paid">평생 이용권</span></h3><p>평생 이용권이 있으면 화면을 끄고 주머니나 가방에 넣어도 울려요.</p></li>
-          <li><h3>걷기</h3><p>걸으면 폰이 흔들려 방울이 울려요. 가까이에 사람이 있다는 걸 소리로 알려요.</p></li>
-        </ol>
+        <img src="../assets/shots/ko-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="꺼져 있는 bearbell 무료 체험 화면. '폰을 흔들어 보세요'라는 안내와 켜기 버튼이 있어요">
+        <img src="../assets/shots/ko-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="켜져 있는 bearbell 평생 이용권 화면. 곰 주위로 소리 물결이 퍼지고 '흔들면 울려요'라고 표시돼요">
       </div>
-      <div>
-        <div class="shots">
-          <img src="../assets/shots/ko-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="꺼져 있는 bearbell 무료 체험 화면. '폰을 흔들어 보세요'라는 안내와 켜기 버튼이 있어요">
-          <img src="../assets/shots/ko-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="켜져 있는 bearbell 평생 이용권 화면. 곰 주위로 소리 물결이 퍼지고 '흔들면 울려요'라고 표시돼요">
-        </div>
-        <p class="shots-note">왼쪽은 무료 체험, 오른쪽은 평생 이용권 화면이에요. 일부 문구는 다를 수 있어요.</p>
-      </div>
-    </div>
-  </section>
+      <figcaption class="small">왼쪽은 무료 체험, 오른쪽은 평생 이용권 화면이에요. 일부 문구는 다를 수 있어요.</figcaption>
+    </figure>
 
-  <section class="band" aria-labelledby="feat-title">
-    <div class="wrap">
-      <h2 id="feat-title">기능</h2>
-      <ul class="features">
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.5v2"/><path d="M8 19.5V13a6 6 0 0 1 12 0v6.5l2 2.5H6z"/><path d="M11.5 22a2.5 2.5 0 0 0 5 0"/></svg>
-          <h3>움직임에 맞춰 울려요</h3>
-          <p>폰의 움직임으로 추가 방울 벽에 부딪히는 순간을 계산해 소리를 내요. 세게 흔들면 크게, 살살 흔들면 작게 울려요.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20"/><circle cx="9" cy="8" r="2.4" fill="#F2EDE1"/><circle cx="17" cy="14" r="2.4" fill="#F2EDE1"/><circle cx="12" cy="20" r="2.4" fill="#F2EDE1"/></svg>
-          <h3>울림 정도 3단계</h3>
-          <p>짤랑짤랑, 딸랑, 조용히 중에서 고르세요. 걸음걸이와 폰을 넣어 두는 위치에 맞게 얼마나 쉽게 울릴지 정할 수 있어요.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2.5" width="14" height="23" rx="3"/><path d="M12 5.5h4"/><path d="M16.5 12.2a3.6 3.6 0 1 1-4.3 4.3 3 3 0 0 0 4.3-4.3z"/></svg>
-          <h3>화면을 꺼도 울려요 <span class="paid">평생 이용권</span></h3>
-          <p>폰을 잠그고 주머니에 넣어도 걸음에 맞춰 계속 울려요.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5.5" y="12" width="17" height="13" rx="2.5"/><path d="M9.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/><path d="M14 17.2v3"/></svg>
-          <h3>잠금화면이나 알림에서 끄고 켜기 <span class="paid">평생 이용권</span></h3>
-          <p>iPhone은 잠금화면, Android는 알림에서 끄고 켜요. 대피소처럼 조용해야 하는 곳에서 앱을 열지 않아도 돼요.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 5 6.5v6.8c0 5.4 3.8 9.6 9 11.7 5.2-2.1 9-6.3 9-11.7V6.5z"/><path d="m10 14 3 3 5.5-5.5"/></svg>
-          <h3>위치 권한도 계정도 필요 없어요</h3>
-          <p>광고와 구독이 없고 데이터를 수집하지 않아요.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
+    <section aria-labelledby="section-1">
+      <h2 id="section-1">무료로 써 보고, 필요하면 평생 이용권</h2>
+      <p>무료로는 앱 화면을 켜 둔 동안 한 번에 2분씩 울려요. 소리를 들어 보고 울림 정도를 맞춰 보는 용도예요.</p>
+      <p>평생 이용권은 한 번만 결제하면 돼요. 시간 제한이 없어지고, 화면을 끈 채 주머니에 넣고 걸어도 울려요. 대피소처럼 조용해야 하는 곳에서는 잠금화면(iPhone)이나 알림(Android)에서 바로 끄고, 나와서 다시 켜면 되죠.</p>
+      <p>어느 쪽이든 계정을 만들거나 위치 권한을 줄 필요가 없고, 데이터도 모으지 않아요.</p>
+    </section>
 
-  <section class="band" aria-labelledby="plans-title">
-    <div class="wrap">
-      <h2 id="plans-title">무료 체험과 평생 이용권</h2>
-      <div class="plans">
-        <div><h3>무료</h3><p>앱 화면을 켠 상태에서 한 번에 2분 동안 울려요. 흔들어 보면서 소리와 울림 정도를 확인해 보세요.</p></div>
-        <div><h3>평생 이용권</h3><p>한 번 결제하면 시간 제한 없이 쓸 수 있어요. 화면을 끄고 주머니에 넣어도 울리고, 잠금화면(iPhone)이나 알림(Android)에서 끄고 켤 수 있어요.</p></div>
-      </div>
-    </div>
-  </section>
+    <section aria-labelledby="section-2">
+      <h2 id="section-2">산에 가기 전에</h2>
+      <p>이 앱은 곰을 쫓지 못해요. 사람이 있다는 걸 알리는 보조 수단이라 안전을 보장하지 않고, 실물 방울이나 곰 스프레이를 대신할 수도 없어요.</p>
+      <p>앱 방울이 정말 효과가 있는지 확인한 연구는 아직 찾지 못했어요. 산에서는 현지 안내와 안전 수칙이 먼저예요.</p>
+    </section>
 
-  <section class="band" aria-labelledby="note-title">
-    <div class="wrap">
-      <h2 id="note-title">산에 가기 전에 알아 두세요</h2>
-      <p class="plain">이 앱은 곰을 쫓는 도구가 아니에요. 사람이 있다는 걸 알리는 보조 수단이고 안전을 보장하지 않아요. 실물 방울이나 곰 스프레이를 대신할 수도 없어요.</p>
-      <p class="plain">앱 방울의 효과를 검증한 연구는 찾지 못했어요. 산행할 때는 현지 안내와 안전 수칙을 먼저 따라 주세요.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="reads-title">
-    <div class="wrap">
+    <section aria-labelledby="reads-title">
       <h2 id="reads-title">더 읽어 보기</h2>
       <ul class="reads">
         <li><a href="bear-bell-effect/">곰방울 효과, 정말 있을까</a><p>곰방울이 정말 도움이 되는지 일본 환경성, 미국 국립공원관리청, 관찰 연구, 지리산의 곰 주의 종을 근거로 살펴봤어요. 앱 방울의 한계도 함께 적었어요.</p></li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div>
     <a href="../privacy/#ko">개인정보처리방침</a>
     <a href="https://github.com/doublejbs/bearbell/issues">문의</a>
-    <span class="copy">© 2026 마그마</span>
+    <span>© 2026 마그마</span>
   </div>
 </footer>
 

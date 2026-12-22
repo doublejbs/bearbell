@@ -6,7 +6,7 @@
 <title>Bear bell app bearbell | Rings as you walk</title>
 <meta name="description" content="A bear bell app for your phone. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.">
 <meta name="apple-itunes-app" content="app-id=6819491691">
-<meta name="theme-color" content="#F2EDE1">
+<meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="https://doublejbs.github.io/bearbell/en/">
 <link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&amp;family=IBM+Plex+Sans+KR:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;700;900&amp;display=swap">
 <link rel="stylesheet" href="../assets/Site.css">
 <link rel="alternate" hreflang="ko" href="https://doublejbs.github.io/bearbell/ko/">
 <link rel="alternate" hreflang="en" href="https://doublejbs.github.io/bearbell/en/">
@@ -69,7 +69,8 @@
 <noscript><style>.hint{display:none}</style></noscript>
 </head>
 <body>
-<header class="wrap top">
+<header class="top">
+  <span class="brand">bearbell</span>
   <nav aria-label="Language">
     <ul class="langs">
       <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
@@ -79,13 +80,14 @@
   </nav>
 </header>
 
-<main>
-  <section class="wrap hero" aria-labelledby="title">
-    <p class="wordmark">bearbell</p>
-
-    <button class="bell" id="bell" type="button" disabled aria-label="Ring the bell">
+<main class="roadside">
+  <div class="signpost">
+    <div class="plate">
+      <div class="face-plate">
+        <h1 id="title" class="sign-title" style="--sign-width:6.6"><span>A bear bell app</span> <span>for your phone</span></h1>
+        <button class="bell" id="bell" type="button" disabled aria-label="Ring the bell">
       <svg viewBox="-10 60 300 200" width="300" height="200" aria-hidden="true" focusable="false">
-        <g class="waves" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round">
+        <g class="waves" fill="none" stroke="#000000" stroke-width="7" stroke-linecap="round">
           <path d="M34 130 Q16 170 34 210"/>
           <path d="M14 118 Q-8 170 14 222"/>
           <path d="M246 130 Q264 170 246 210"/>
@@ -104,111 +106,66 @@
           <path d="M140 194 L140 206" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round"/>
         </g>
       </svg>
-    </button>
-
-    <div class="hint" id="controls">
-      <span>Tap the bear to hear it</span>
-      <button class="shake" id="shake" type="button" hidden data-off="Try shaking" data-on="Turn off">Try shaking</button>
+        </button>
+      </div>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="Shake your phone to ring the bell." data-denied="Motion access wasn’t allowed, but you can still tap the bear." data-nosensor="No motion data is coming in. Tap the bear to hear it." data-unsupported="This browser can’t play the bell." data-retry="The sound didn’t start. Please try again."></p>
-    <p class="try-link"><a href="try/">See the clapper move inside the bell</a></p>
+  </div>
 
-    <h1 id="title" class="tagline">Bear bell app bearbell: it rings as you walk</h1>
-    <p class="lede">Shake your phone or walk with it and the bell rings, so the sound tells others that a person is nearby.</p>
-
-    <div class="stores">
+  <div class="path">
+    <div class="intro">
+      <p class="lede">Carry your phone as you walk and it rings like a bell. I made it so the sound tells others on the trail that a person is nearby.</p>
+      <div class="hint" id="controls">
+        <p>Tap the bear to hear it. <a href="try/">Watch the clapper hit the bell</a></p>
+        <button class="shake" id="shake" type="button" hidden data-off="Try shaking" data-on="Turn off">Try shaking</button>
+      </div>
+      <p class="status" id="status" role="status" aria-live="polite" data-ready="It’s on. Give your phone a shake." data-denied="Shaking needs motion access, which wasn’t allowed. Tapping the bear still works." data-nosensor="No motion data is coming in. Tap the bear to hear it." data-unsupported="This browser can’t play the bell." data-retry="The sound didn’t start. Please try again."></p>
+      <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Den-home"><b>Google Play</b></a>
     </div>
-    <p class="trial">Free download · Try it free for 2 minutes at a time with the app on screen</p>
-  </section>
+      <p class="small">Free to download. No ads, no subscription.</p>
+    </div>
 
-  <section class="band" aria-labelledby="how-title">
-    <div class="wrap how">
+    <section aria-labelledby="section-0">
+      <h2 id="section-0">Shake harder, ring louder</h2>
+      <p>As your phone moves, the app works out when a clapper would hit the wall of a bell and makes the sound at that moment. Move gently and it stays soft. You choose how easily it rings: Jingle, Ding or Quiet. The right one depends on your stride and where you carry your phone.</p>
+    </section>
+
+    <figure class="shots">
       <div>
-        <h2 id="how-title">How it works</h2>
-        <ol class="trail">
-          <li><h3>Turn it on and shake</h3><p>Open the app, turn the bell on and give your phone a shake. It rings free for up to 2 minutes at a time while the app is on screen.</p></li>
-          <li><h3>Put it in your pocket <span class="paid">Lifetime unlock</span></h3><p>With the lifetime unlock, it keeps ringing in a pocket or bag with the screen off.</p></li>
-          <li><h3>Walk</h3><p>Walking moves the phone and rings the bell, a sign that someone is nearby.</p></li>
-        </ol>
+        <img src="../assets/shots/en-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="bearbell free trial, turned off, showing Shake your phone and the Turn on button">
+        <img src="../assets/shots/en-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="bearbell with the lifetime unlock, turned on, showing Shake to ring with sound waves around the bear">
       </div>
-      <div>
-        <div class="shots">
-          <img src="../assets/shots/en-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="bearbell free trial, turned off, showing Shake your phone and the Turn on button">
-          <img src="../assets/shots/en-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="bearbell with the lifetime unlock, turned on, showing Shake to ring with sound waves around the bear">
-        </div>
-        <p class="shots-note">Left: free trial. Right: lifetime unlock. Some wording may differ.</p>
-      </div>
-    </div>
-  </section>
+      <figcaption class="small">Left: free trial. Right: lifetime unlock. Some wording may differ.</figcaption>
+    </figure>
 
-  <section class="band" aria-labelledby="feat-title">
-    <div class="wrap">
-      <h2 id="feat-title">What it does</h2>
-      <ul class="features">
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.5v2"/><path d="M8 19.5V13a6 6 0 0 1 12 0v6.5l2 2.5H6z"/><path d="M11.5 22a2.5 2.5 0 0 0 5 0"/></svg>
-          <h3>Rings with your movement</h3>
-          <p>The app uses your phone’s motion to work out when a clapper would hit the wall of a bell, and plays the sound at that moment. Shake harder and it rings louder.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20"/><circle cx="9" cy="8" r="2.4" fill="#F2EDE1"/><circle cx="17" cy="14" r="2.4" fill="#F2EDE1"/><circle cx="12" cy="20" r="2.4" fill="#F2EDE1"/></svg>
-          <h3>Three ringing levels</h3>
-          <p>Choose Jingle, Ding or Quiet to set how easily the bell rings for your stride and where you carry your phone.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2.5" width="14" height="23" rx="3"/><path d="M12 5.5h4"/><path d="M16.5 12.2a3.6 3.6 0 1 1-4.3 4.3 3 3 0 0 0 4.3-4.3z"/></svg>
-          <h3>Rings with the screen off <span class="paid">Lifetime unlock</span></h3>
-          <p>Lock your phone, put it in your pocket and it keeps ringing as you move.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5.5" y="12" width="17" height="13" rx="2.5"/><path d="M9.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/><path d="M14 17.2v3"/></svg>
-          <h3>On and off without opening the app <span class="paid">Lifetime unlock</span></h3>
-          <p>Use the Lock Screen on iPhone or the notification on Android when you need quiet, such as in a mountain hut.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 5 6.5v6.8c0 5.4 3.8 9.6 9 11.7 5.2-2.1 9-6.3 9-11.7V6.5z"/><path d="m10 14 3 3 5.5-5.5"/></svg>
-          <h3>No location access, no account</h3>
-          <p>There are no ads or subscriptions, and the app collects no data.</p>
-        </li>
-      </ul>
-    </div>
-  </section>
+    <section aria-labelledby="section-1">
+      <h2 id="section-1">Free to try, one payment to keep going</h2>
+      <p>The free version rings for 2 minutes at a time while the app is on screen. Use that to hear it and pick a level.</p>
+      <p>The lifetime unlock is a single payment. The time limit goes away, and the bell keeps ringing with the screen off and the phone in your pocket. When a mountain hut calls for quiet, turn it off from the Lock Screen (iPhone) or the notification (Android), then back on when you leave.</p>
+      <p>Either way there’s no account to create, no location access to grant, and no data collected.</p>
+    </section>
 
-  <section class="band" aria-labelledby="plans-title">
-    <div class="wrap">
-      <h2 id="plans-title">Free trial and lifetime unlock</h2>
-      <div class="plans">
-        <div><h3>Free</h3><p>The bell rings for 2 minutes at a time while the app is on screen. Shake it and see how it sounds and how easily it rings.</p></div>
-        <div><h3>Lifetime unlock</h3><p>Pay once and the time limit is gone. The bell keeps ringing in your pocket with the screen off, and you can turn it on or off from the Lock Screen (iPhone) or the notification (Android).</p></div>
-      </div>
-    </div>
-  </section>
+    <section aria-labelledby="section-2">
+      <h2 id="section-2">Before you head out</h2>
+      <p>This app doesn’t repel bears. It’s an aid that lets others know a person is there. It can’t guarantee your safety, and it doesn’t replace a physical bell or bear spray.</p>
+      <p>I haven’t found a study that tested whether a bell app works. Local guidance and safety rules come first.</p>
+    </section>
 
-  <section class="band" aria-labelledby="note-title">
-    <div class="wrap">
-      <h2 id="note-title">Before you head out</h2>
-      <p class="plain">This app does not repel bears. It is an aid that lets others know a person is there, and it does not guarantee your safety. It does not replace a physical bell or bear spray.</p>
-      <p class="plain">We have not found any study that tested whether a bell app works. Follow local guidance and safety rules first.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="reads-title">
-    <div class="wrap">
+    <section aria-labelledby="reads-title">
       <h2 id="reads-title">Read more</h2>
       <ul class="reads">
         <li><a href="do-bear-bells-work/">Do bear bells work?</a><p>The U.S. National Park Service says bear bells are not an effective warning. Here is what it recommends instead, what one field study found, and where bells fall short.</p></li>
       </ul>
-    </div>
-  </section>
+    </section>
+  </div>
 </main>
 
 <footer>
-  <div class="wrap">
+  <div>
     <a href="../privacy/#en">Privacy policy</a>
     <a href="https://github.com/doublejbs/bearbell/issues">Support</a>
-    <span class="copy">© 2026 마그마</span>
+    <span>© 2026 마그마</span>
   </div>
 </footer>
 
