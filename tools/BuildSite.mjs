@@ -371,6 +371,40 @@ const ARTICLES = [
       <p>앱 방울의 효과를 검증한 연구는 찾지 못했어요. 소리가 어디까지 들리는지, 배터리가 얼마나 닳는지도 재 보지 않았어요. ${APP_NAME}은 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수 없어요.</p>`,
   },
   {
+    lang: 'ko',
+    slug: 'jirisan-bear-bell',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '지리산 갈 때 곰방울, 챙겨야 할까',
+    desc: '지리산에 간다면 곰방울을 챙기는 편이 좋아요. 방울이 하는 일과 못 하는 일, 종주 능선에 있는 곰 주의 종, 곰방울 앱을 보조로 쓰는 법을 적었어요.',
+    sources: ['env', 'yellowstone', 'jirisan'],
+    body: `
+      <p class="lead">네, 챙기세요. 배터리가 필요 없는 진짜 곰방울을 먼저 준비하고, 앱은 보조로 쓰면 돼요. 다만 곰방울은 사람이 있다는 걸 알리는 용도이지 곰을 쫓는 도구가 아니에요. 방울을 달았어도 일행과 이야기하며 걷고, 정해진 탐방로를 벗어나지 마세요.</p>
+
+      <h2>지리산에서 방울이 하는 일</h2>
+      <p>지리산에는 반달가슴곰이 살아요. 반달가슴곰은 사람을 경계해서 ${cite('jirisan', '보통 먼저 자리를 피해요')}. 그래도 서로 모르고 걷다가 가까이서 마주치면 사람도 곰도 놀라요. 방울은 그 전에 사람이 다가간다는 걸 소리로 알리려고 달아요.</p>
+      <p>${cite('env', '일본 환경성의 주부 지역 사무소')}도 같은 이유로 국립공원에서 야외 활동을 할 때 방울이나 라디오처럼 소리 나는 물건을 가지고 다니라고 권해요. 반대로 방울로는 부족하다고 보는 기관도 있어요. 기관마다 다른 의견과 관찰 연구 결과는 <a href="../bear-bell-effect/">곰방울 효과를 살펴본 글</a>에 정리했어요.</p>
+
+      <h2>종주 능선에는 곰 주의 종이 있어요</h2>
+      <p>국립공원공단은 지리산 종주 능선에 등산객이 직접 울리는 종을 설치했어요. ${cite('jirisan', '2026년 5월 보도')}에 따르면 전년도에 10곳에 두었고, 7월까지 12곳을 더 늘릴 계획이었어요. 지금 몇 곳에 있는지는 확인하지 못했어요.</p>
+      <p>종을 만나면 이른 아침이나 저녁, 앞이 잘 보이지 않을 때, 주위에 사람이 없을 때 울리세요. 이 종도 사람의 위치를 알리려고 둔 거예요. 종과 종 사이를 걸을 때는 울릴 것이 없으니 내 방울이 따로 있으면 좋아요.</p>
+
+      <h2>방울 소리가 묻히는 구간</h2>
+      <p>계곡을 따라 걸을 때는 방울 소리가 물소리에 묻히기 쉬워요. ${cite('yellowstone', '옐로스톤 국립공원의 조사 글')}은 급류 옆이나 울창한 숲, 바람이 세거나 비가 많이 올 때는 방울이 갑작스러운 만남을 막는 데 효과적이지 않다고 봐요. 이런 구간에서는 손뼉을 치거나 일행과 조금 크게 이야기하세요. 앞이 안 보이는 모퉁이를 돌기 전에도 소리를 한 번 내는 게 좋아요.</p>
+
+      <h2>대피소에서는 꺼 주세요</h2>
+      <p>종주하면서 대피소에 묵는다면 방울을 끌 방법도 미리 생각해 두세요. 소리를 막는 장치가 없는 방울은 손수건으로 감싸 배낭 안에 넣으면 돼요. 어디서 끄고 언제 다시 울리는지는 <a href="../bear-bell-manners/">곰방울을 끄는 곳과 울리는 곳</a>에 적었어요.</p>
+
+      <h2>앱은 보조로 쓰세요</h2>
+      <p>곰방울 앱 ${APP_NAME}은 폰의 움직임에 맞춰 방울 소리를 내요. 통신이 안 되는 곳에서도 울리지만 폰 배터리를 써요. 산에서는 지도를 보거나 구조를 요청할 때도 폰이 필요하니, 배터리가 줄면 앱부터 끄세요.</p>
+      <p>무료로는 앱 화면을 켜 둔 동안에만, 한 번에 2분까지 울려요. 폰을 주머니에 넣고 화면이 꺼진 채로 울리려면 평생 이용권이 필요해요. 평생 이용권이 있으면 iPhone은 잠금화면에서, Android는 알림에서 끄고 켤 수도 있어요. 앱을 내려받고 구매하는 건 통신이 되는 집에서 미리 하세요.</p>
+      <p>진짜 방울과 앱의 차이는 <a href="../bear-bell-app/">둘을 비교한 글</a>에서 볼 수 있어요.</p>
+
+      <h2>곰을 만났다면</h2>
+      <p>방울을 울려도 곰을 만날 수 있어요. 혼자 다니지 말고 여럿이 걸으세요. 곰을 만나면 먹이를 주거나 사진을 찍지 마세요. 뛰지 말고, 등을 보이지 않은 채 천천히 뒤로 물러나세요. 출발하기 전에 국립공원의 안내도 확인하세요.</p>
+      <p>앱 방울의 효과를 검증한 연구는 찾지 못했어요. 소리가 어디까지 들리는지, 배터리가 얼마나 닳는지도 재 보지 않았어요. ${APP_NAME}은 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수 없어요.</p>`,
+  },
+  {
     lang: 'ja',
     slug: 'kumasuzu-app',
     published: '2026-12-22',
@@ -556,6 +590,50 @@ const ARTICLES = [
       <p>アプリの鈴の効果を検証した研究は見つかりませんでした。${APP_NAME} は安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。</p>`,
   },
   {
+    lang: 'ja',
+    slug: 'sansai-kumasuzu',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '山菜採り・きのこ狩りで熊鈴を使うときに',
+    h1: '<span style="display:inline-block">山菜採り・</span><span style="display:inline-block">きのこ狩りで</span><span style="display:inline-block">熊鈴を使うときに</span>',
+    desc: '山菜採りやきのこ狩りでは、しゃがんで手を動かしている間、熊鈴があまり鳴りません。手で鳴らす、声を出す、ラジオを使うなど、鈴が止まっている間の補い方をまとめました。',
+    sources: ['env', 'yellowstone'],
+    body: `
+      <p class="lead">山菜採りやきのこ狩りにも熊鈴は持っていきましょう。ただし、しゃがんで採っている間は鈴が揺れず、あまり鳴りません。ときどき手で鳴らし、声も出してください。熊鈴は人がいることを知らせるもので、クマを追い払う道具ではありません。</p>
+
+      <h2>登山のときと違うところ</h2>
+      <p>登山道を歩いていれば、鈴は一歩ごとに揺れて鳴ります。山菜採りやきのこ狩りでは、登山道を外れて斜面ややぶに入り、同じ場所に長くとどまります。体をかがめているので鈴は動かず、周りからは人の姿も見えにくくなります。</p>
+      <p>足元や木の根元ばかり見ていると、周囲への注意も薄れます。${cite('env', '環境省の中部地方環境事務所')}は、国立公園で活動する人に、鈴やラジオなど音の鳴るものを持つことに加えて、周囲に気を配り、単独行動を避けるよう呼びかけています。採るのに夢中になりやすい山菜採りでも、意識しておきたいことです。</p>
+
+      <h2>採っている間は、手で鳴らす</h2>
+      <p>鈴は手の届くところに付けておき、場所を移るたび、そして採っている途中にもときどき手で揺らします。そのとき顔を上げて、周りを見回してください。</p>
+      <p>声も使えます。同行者がいれば、離れすぎないようにして声をかけ合います。やぶに入る前や、見通しの悪い斜面を回り込む前には、手をたたくか大きめの声を出してから進みます。</p>
+
+      <h2>ラジオは動かなくても鳴ります</h2>
+      <p>ラジオなら、しゃがんでいても音が続きます。鈴が止まりやすい作業の間を補うのに向いています。ただし、音量を上げすぎると周りの物音に気づきにくくなります。電池も出かける前に確かめておきましょう。</p>
+
+      <h2>沢沿いや風の強い日は音が届きにくい</h2>
+      <p>沢の近くでは、鈴の音が水音にかき消されます。${cite('yellowstone', 'イエローストーン国立公園の調査記事')}では、急流のそばや深い森、強風や大雨のときは、鈴は不意の遭遇を防ぐのに効果的ではないとされています。こうした場所や天候のときは、鈴を鳴らしているから大丈夫だと思わないでください。</p>
+
+      <h2>熊鈴を付ける位置</h2>
+      <p>移動中によく揺れて、しゃがんだままでも手が届く位置だと扱いやすくなります。やぶの中では枝に引っかかりやすいので、ひもは短めにします。位置ごとの違いは<a href="../kumasuzu-tsukekata/">熊鈴の付け方と付ける位置</a>にまとめています。</p>
+
+      <h2>アプリの鈴も、止まっていると鳴りません</h2>
+      <p>熊鈴アプリの ${APP_NAME} は、スマホの動きに合わせて音を出します。本物の鈴と同じように、しゃがんでスマホが動かない間は鳴りません。鳴らしたいときは、スマホを手に取って振ってください。</p>
+      <p>鳴りやすさは「チリンチリン」「チリン」「静か」の3段階です。動きの小さい作業では「チリンチリン」にすると、少しの揺れでも鳴りやすくなります。</p>
+      <p>ポケットに入れて画面を消したまま鳴らすには、買い切り版が必要です。買い切り版なら、iPhone はロック画面、Android は通知からもオン・オフできます。無料ではアプリの画面を表示している間だけ、1回2分まで鳴ります。音は通信がなくても鳴りますが、スマホの電池を使います。緊急時の連絡に使う分は残しておいてください。</p>
+
+      <h2>出かける前と帰るとき</h2>
+      <ul>
+        <li>採ってよい場所かどうかを、事前に自治体や管理者に確認します。</li>
+        <li>自治体の出没情報を確認し、出没が伝えられている場所には入らないようにします。</li>
+        <li>行き先と帰る時刻を家族などに伝えておきます。</li>
+        <li>食べ物やごみは残さず持ち帰ります。</li>
+        <li>クマに出会ったら走らず、落ち着いてゆっくり後ずさりして距離をとります。</li>
+      </ul>
+      <p>鈴やラジオを鳴らしていても、クマに出会うことはあります。アプリの鈴の効果を検証した研究は見つかりませんでした。音がどこまで届くかも測定していません。${APP_NAME} は安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。</p>`,
+  },
+  {
     lang: 'en',
     slug: 'do-bear-bells-work',
     published: '2026-12-22',
@@ -698,6 +776,42 @@ const ARTICLES = [
       <h2>What a bell can’t do</h2>
       <p>You can still meet a bear with a bell ringing. Hike in a group, and where bear spray is recommended, carry it within reach. For what the research says, read <a href="../do-bear-bells-work/">Do bear bells work?</a></p>
       <p>We have not found any study that tested whether a bell app works. We also haven’t measured how far the sound of ${APP_NAME} carries or how much battery it uses. The app does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
+  },
+  {
+    lang: 'en',
+    slug: 'bear-bell-vs-bear-spray',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: 'Bear bell or bear spray: they do different jobs',
+    h1: 'Bear bell or bear&nbsp;spray: <span style="display:inline-block">they do different jobs</span>',
+    desc: 'A bear bell makes noise before you meet a bear. Bear spray is for a bear that comes at you. See what U.S. parks say about each and which to pack first.',
+    sources: ['nps', 'glacier', 'yellowstone'],
+    body: `
+      <p class="lead">If you can bring only one and the park recommends bear spray, bring the spray. A bell can’t stand in for it. A bell only lets others know a person is there, and it doesn’t repel bears. Bear spray is for a bear that is coming at you. For the noise, your own voice is a better choice than a bell.</p>
+
+      <h2>A bell is for before you meet a bear</h2>
+      <p>People carry a bell to avoid surprising a bear at close range. The idea is that the bear hears someone coming and has time to move off.</p>
+      <p>U.S. parks doubt that a bell does this well. The National Park Service says ${cite('nps', 'bear bells do not effectively warn bears')}, because a bear won’t hear them until you are already too close. A ${cite('yellowstone', 'Yellowstone survey article')} says bells may offer some benefit, but it adds that they are generally not considered effective at preventing surprise encounters in strong wind, heavy rain or dense forest, or near rushing water.</p>
+
+      <h2>Bear spray is for a bear that comes at you</h2>
+      <p>Spray does nothing to let a bear know you are coming. It is there in case the noise didn’t work and a bear approaches or charges. If a bear is just nearby, back away slowly instead.</p>
+      <p>${cite('glacier', 'Glacier National Park')} recommends carrying bear spray where you can reach it. A can at the bottom of your pack won’t help if you need it quickly.</p>
+      <p>We make a bell app, not bear spray, so we won’t try to teach you how to use it here. Follow the instructions from the park and on the can, and learn them before you start hiking. Check with the park whether spray is recommended and allowed there, because advice differs from place to place.</p>
+
+      <h2>Your voice comes before either one</h2>
+      <p>The National Park Service recommends yelling, clapping and talking instead of relying on a bell. Glacier tells hikers to call out and clap at regular intervals, and to hike in a group. None of that needs any gear.</p>
+      <p>Make more noise near streams and on windy days, when a bell is easy to miss, and before blind corners, where a bear can’t see you coming.</p>
+
+      <h2>What to pack</h2>
+      <ul>
+        <li>Where the park recommends bear spray, carry it within reach and know how to use it.</li>
+        <li>Add a bell if you like having one, but keep talking and clapping. Silence it at campgrounds and on shuttles. We wrote more about that in <a href="../bear-bell-etiquette/">Bear bell etiquette</a>.</li>
+        <li>If you see a bear, don’t run. Back away slowly.</li>
+      </ul>
+
+      <h2>Where a bell app fits</h2>
+      <p>A bell app belongs on the bell side of this comparison, with the same limits. ${APP_NAME} is our app. It plays a bell sound timed to your phone’s motion, and it uses your phone’s battery. The free version rings while the app is on screen, for up to 2 minutes at a time. The lifetime unlock adds ringing with the screen off, plus controls on the Lock Screen (iPhone) or in the notification (Android). If you are choosing between the app and a real bell, <a href="../bear-bell-app/">see how they compare</a>.</p>
+      <p>We have not found any study that tested whether a bell app works. We also haven’t measured how far the sound carries. ${APP_NAME} does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
   },
 ];
 

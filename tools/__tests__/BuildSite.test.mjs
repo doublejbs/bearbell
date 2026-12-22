@@ -67,10 +67,13 @@ const SEARCH_ARTICLES = [
   'ja/kumasuzu-tsukekata/',
   'ko/bear-bell-manners/',
   'en/bear-bell-etiquette/',
+  'en/bear-bell-vs-bear-spray/',
+  'ja/sansai-kumasuzu/',
+  'ko/jirisan-bear-bell/',
 ].map((path) => ({ path, ...SEARCH_RULES[path.split('/')[0]] }));
 
-// 홈 3 + 체험 3 + 글 10 + 개인정보 1
-const SITEMAP_COUNT = 17;
+// 홈 3 + 체험 3 + 글 13 + 개인정보 1
+const SITEMAP_COUNT = 20;
 
 const PRICE =
   /[₩¥￥$€]\s?[\d０-９]|(?:USD|KRW|JPY)\s?\d|[\d０-９][\d０-９,.，．]*\s?(?:(?:천|만|千|万)?\s?(?:원|円)|(?:won|yen|USD|KRW|JPY)\b)/i;
