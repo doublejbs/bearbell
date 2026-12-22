@@ -105,16 +105,13 @@
         </g>
       </svg>
     </button>
-    <audio id="sound" preload="auto">
-      <source src="../assets/bell.m4a" type="audio/mp4">
-      <source src="../assets/bell.wav" type="audio/wav">
-    </audio>
 
-    <div class="hint">
+    <div class="hint" id="controls">
       <span>곰을 눌러 소리를 들어보세요</span>
-      <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="흔들기 켜짐">흔들어 보기</button>
+      <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="끄기">흔들어 보기</button>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="폰을 흔들면 방울이 울려요." data-denied="동작 접근이 허용되지 않았어요. 곰을 눌러서도 들을 수 있어요."></p>
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="폰을 흔들면 방울이 울려요." data-denied="동작 접근이 허용되지 않았어요. 곰을 눌러서도 들을 수 있어요." data-nosensor="움직임 센서 값이 들어오지 않아요. 곰을 눌러서 들어 보세요." data-unsupported="이 브라우저에서는 소리를 낼 수 없어요." data-retry="소리를 준비하지 못했어요. 다시 눌러 주세요."></p>
+    <p class="try-link"><a href="try/">방울 속 추가 움직이는 모습 보기</a></p>
 
     <h1 id="title" class="tagline">걸으면 울리는 곰방울 앱 bearbell</h1>
     <p class="lede">폰을 흔들거나 들고 걸으면 방울이 울려요. 산에서 사람이 있다는 걸 소리로 알리는 앱이에요.</p>
@@ -215,6 +212,6 @@
   </div>
 </footer>
 
-<script src="../assets/Site.js" defer></script>
+<script type="module" src="../assets/Site.js"></script>
 </body>
 </html>

@@ -105,16 +105,13 @@
         </g>
       </svg>
     </button>
-    <audio id="sound" preload="auto">
-      <source src="../assets/bell.m4a" type="audio/mp4">
-      <source src="../assets/bell.wav" type="audio/wav">
-    </audio>
 
-    <div class="hint">
+    <div class="hint" id="controls">
       <span>Tap the bear to hear it</span>
-      <button class="shake" id="shake" type="button" hidden data-off="Try shaking" data-on="Shaking is on">Try shaking</button>
+      <button class="shake" id="shake" type="button" hidden data-off="Try shaking" data-on="Turn off">Try shaking</button>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="Shake your phone to ring the bell." data-denied="Motion access wasn’t allowed, but you can still tap the bear."></p>
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="Shake your phone to ring the bell." data-denied="Motion access wasn’t allowed, but you can still tap the bear." data-nosensor="No motion data is coming in. Tap the bear to hear it." data-unsupported="This browser can’t play the bell." data-retry="The sound didn’t start. Please try again."></p>
+    <p class="try-link"><a href="try/">See the clapper move inside the bell</a></p>
 
     <h1 id="title" class="tagline">Bear bell app bearbell: it rings as you walk</h1>
     <p class="lede">Shake your phone or walk with it and the bell rings, so the sound tells others that a person is nearby.</p>
@@ -215,6 +212,6 @@
   </div>
 </footer>
 
-<script src="../assets/Site.js" defer></script>
+<script type="module" src="../assets/Site.js"></script>
 </body>
 </html>

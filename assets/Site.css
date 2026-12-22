@@ -48,6 +48,30 @@ p{margin:0}
 .hint{margin-top:20px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px}
 .shake{font:500 14px/1 var(--body);color:var(--ink);background:transparent;border:1.5px solid var(--muted);border-radius:999px;padding:9px 14px;cursor:pointer}
 .status{min-height:1.5em;margin-top:6px;color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+.try-link{margin-top:6px;font-size:15px}
+.try-link a{text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* bell demo page */
+.try .tagline{margin-top:8px}
+.try .lede{margin-top:8px}
+.try .bell{margin-top:16px;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.try .bell:disabled{cursor:default}
+.try .bell:enabled:active{cursor:grabbing}
+.try .shake{min-width:180px;margin-top:16px;padding:16px 24px;border-color:var(--ink);background:var(--ink);color:var(--ivory);font-size:16px}
+.levels{margin:20px 0 0;padding:0;border:0}
+.levels legend{margin:0 auto 8px;padding:0;color:var(--muted);font-size:14px}
+.levels div{display:inline-flex;padding:4px;border-radius:999px;background:var(--track)}
+.levels label{position:relative;cursor:pointer}
+.levels input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.levels span{display:block;min-width:84px;padding:11px 14px;border-radius:999px;font-size:15px;line-height:1.4;white-space:nowrap}
+.levels input:checked + span{background:var(--ink);color:var(--ivory);font-weight:600}
+html[lang=ja] .levels input:checked + span{font-weight:500}
+.levels input:focus-visible + span{outline:2px solid var(--ink);outline-offset:2px}
+.try-paid{margin:32px 0}
+.touch-only{display:block}
+@media not all and (pointer:coarse){.touch-only{display:none}}
+
 .tagline{margin:20px auto 0;max-width:20em;font-family:var(--display);font-size:clamp(26px,5.2vw,40px);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
 .lede{max-width:34em;margin:14px auto 0;color:var(--muted);font-size:clamp(16px,2.2vw,18px);text-wrap:pretty}
 .stores{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}

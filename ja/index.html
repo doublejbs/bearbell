@@ -105,16 +105,13 @@
         </g>
       </svg>
     </button>
-    <audio id="sound" preload="auto">
-      <source src="../assets/bell.m4a" type="audio/mp4">
-      <source src="../assets/bell.wav" type="audio/wav">
-    </audio>
 
-    <div class="hint">
+    <div class="hint" id="controls">
       <span>クマをタップすると音を聞けます</span>
-      <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="振ると鳴ります">振ってみる</button>
+      <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="オフにする">振ってみる</button>
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="スマホを振ると鈴が鳴ります。" data-denied="モーションへのアクセスが許可されませんでした。クマをタップしても音を聞けます。"></p>
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="スマホを振ると鈴が鳴ります。" data-denied="モーションへのアクセスが許可されませんでした。クマをタップしても音を聞けます。" data-nosensor="モーションセンサーの値を受け取れません。クマをタップして聞いてみてください。" data-unsupported="このブラウザでは音を出せません。" data-retry="音を準備できませんでした。もう一度押してみてください。"></p>
+    <p class="try-link"><a href="try/">鈴の中の振り子が動く様子を見る</a></p>
 
     <h1 id="title" class="tagline">歩くと鳴る熊鈴アプリ bearbell</h1>
     <p class="lede">スマホを振ったり、持って歩いたりすると鈴が鳴ります。山で人がいることを音で知らせるアプリです。</p>
@@ -216,6 +213,6 @@
   </div>
 </footer>
 
-<script src="../assets/Site.js" defer></script>
+<script type="module" src="../assets/Site.js"></script>
 </body>
 </html>

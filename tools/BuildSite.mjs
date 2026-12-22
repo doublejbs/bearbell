@@ -1,10 +1,13 @@
 // 소개 사이트 생성기 (의존성 없음)
-//   실행: node tools/BuildSite.mjs
-// index.html, ko/, en/, ja/, sitemap.xml 을 덮어쓴다. 결과물도 함께 커밋한다. 생성된 HTML 은 직접 고치지 않는다.
-// privacy/ 와 assets/ 는 건드리지 않는다.
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+//   실행: node tools/BuildSite.mjs [출력 폴더]   (출력 폴더를 빼면 사이트를 덮어쓴다)
+//   테스트: node --test tools/__tests__/
+// index.html, ko/, en/, ja/, sitemap.xml, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
+// privacy/ 와 나머지 assets/ 는 건드리지 않는다.
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+import { DEFAULT_LEVEL, LEVELS } from '../assets/BellPhysics.js';
 
 // ── 자주 바꾸는 값 ─────────────────────────────────────────────
 
@@ -15,6 +18,7 @@ const APP_STORE_PT = '';
 const GOOGLE_SITE_VERIFICATION = 'B004SkHgWppILkoPpboh837JbWhfPByRypk8U227iPw';
 // 소개 페이지를 고친 날 (사이트맵). 글의 날짜는 ARTICLES 의 published·modified 에 둔다.
 const HOME_MODIFIED = '2026-12-22';
+const TRY_MODIFIED = '2026-12-22';
 
 const SITE_URL = 'https://doublejbs.github.io/bearbell/';
 const APP_STORE_ID = '6819491691';
@@ -23,6 +27,7 @@ const SUPPORT_URL = 'https://github.com/doublejbs/bearbell/issues';
 const OPERATOR = '마그마';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const OUTPUT = process.argv[2] ? resolve(process.argv[2]) : ROOT;
 const LANGS = ['ko', 'en', 'ja'];
 const DEFAULT_LANG = 'en';
 const LANG_NAMES = { ko: '한국어', en: 'English', ja: '日本語' };
@@ -55,7 +60,11 @@ const HOME = {
     bellLabel: '방울 울리기',
     hint: '곰을 눌러 소리를 들어보세요',
     shake: '흔들어 보기',
-    shakeOn: '흔들기 켜짐',
+    shakeOn: '끄기',
+    noSensor: '움직임 센서 값이 들어오지 않아요. 곰을 눌러서 들어 보세요.',
+    unsupported: '이 브라우저에서는 소리를 낼 수 없어요.',
+    retry: '소리를 준비하지 못했어요. 다시 눌러 주세요.',
+    tryLink: '방울 속 추가 움직이는 모습 보기',
     shakeReady: '폰을 흔들면 방울이 울려요.',
     shakeDenied: '동작 접근이 허용되지 않았어요. 곰을 눌러서도 들을 수 있어요.',
     ogAlt: `${APP_NAME} 곰 얼굴과 양옆으로 퍼지는 소리 물결`,
@@ -101,7 +110,11 @@ const HOME = {
     bellLabel: 'Ring the bell',
     hint: 'Tap the bear to hear it',
     shake: 'Try shaking',
-    shakeOn: 'Shaking is on',
+    shakeOn: 'Turn off',
+    noSensor: 'No motion data is coming in. Tap the bear to hear it.',
+    unsupported: 'This browser can’t play the bell.',
+    retry: 'The sound didn’t start. Please try again.',
+    tryLink: 'See the clapper move inside the bell',
     shakeReady: 'Shake your phone to ring the bell.',
     shakeDenied: 'Motion access wasn’t allowed, but you can still tap the bear.',
     ogAlt: `The ${APP_NAME} bear face with sound waves on both sides`,
@@ -147,7 +160,11 @@ const HOME = {
     bellLabel: '鈴を鳴らす',
     hint: 'クマをタップすると音を聞けます',
     shake: '振ってみる',
-    shakeOn: '振ると鳴ります',
+    shakeOn: 'オフにする',
+    noSensor: 'モーションセンサーの値を受け取れません。クマをタップして聞いてみてください。',
+    unsupported: 'このブラウザでは音を出せません。',
+    retry: '音を準備できませんでした。もう一度押してみてください。',
+    tryLink: '鈴の中の振り子が動く様子を見る',
     shakeReady: 'スマホを振ると鈴が鳴ります。',
     shakeDenied: 'モーションへのアクセスが許可されませんでした。クマをタップしても音を聞けます。',
     ogAlt: `${APP_NAME} のクマの顔と、左右に広がる音の波`,
@@ -182,6 +199,93 @@ const HOME = {
     readsTitle: 'あわせて読みたい',
     privacy: 'プライバシーポリシー',
     support: 'サポート',
+  },
+};
+
+// ── 체험 페이지 문구 ───────────────────────────────────────────
+
+// levels 는 앱 문구(src/i18n/Translations.ts 의 sensitivity.labels)와 같게 둔다. 순서는 LEVELS(high, mid, low)와 같다.
+const TRY = {
+  ko: {
+    title: `브라우저에서 울려 보는 곰방울 | ${APP_NAME}`,
+    desc: '설치하지 않고 방울을 울려 보세요. 방울을 누르거나 끌거나 폰을 흔들면, 추가 벽에 부딪히는 순간을 계산해 소리를 내요.',
+    h1: '방울을 울려 보세요',
+    lede: '방울을 누르거나, 잡고 빠르게 흔들어 보세요.',
+    ledeTouch: '‘흔들어 보기’를 누르고 폰을 흔들어도 돼요.',
+    shakeDenied: '동작 접근이 허용되지 않았어요. 방울을 누르거나 끌어서도 울릴 수 있어요.',
+    noSensor: '움직임 센서 값이 들어오지 않아요. 방울을 누르거나 끌어 보세요.',
+    levelTitle: '울림 정도',
+    levels: ['짤랑짤랑', '딸랑', '조용히'],
+    howTitle: '소리가 나는 원리',
+    how: [
+      '폰이나 손의 움직임을 가속도로 바꿔 방울 속 추의 움직임을 계산해요. 추는 1초에 네 번쯤 흔들리는 진자처럼 움직여서, 방울이 갑자기 움직이면 뒤처졌다가 벽에 부딪혀요.',
+      '추가 벽에 닿으면 튕겨 나와요. 이때 부딪힌 속도가 소리의 세기를 정해요. 빠르게 부딪히면 크고 밝게, 느리게 부딪히면 작게 울리고, 아주 느리면 소리가 나지 않아요.',
+      '녹음을 재생하지 않아요. 부딪힐 때마다 높이가 다른 다섯 가지 울림을 더해 소리를 만들어요. 높은 울림은 빨리 사라지고 낮은 울림은 오래 남아요.',
+      '울림 정도를 바꾸면 추와 벽 사이의 간격, 추가 잦아드는 빠르기, 튕기는 정도가 달라져요.',
+    ],
+    appTitle: '앱과 다른 점',
+    limit: '브라우저 센서는 앱보다 느리고 화면이 켜져 있어야 해서, 앱과 느낌이 조금 다를 수 있어요.',
+    sensor: '센서 값은 소리를 계산하는 데만 쓰고, 저장하거나 기기 밖으로 보내지 않아요.',
+    paidFeatures: [
+      ['화면이 꺼져도 울리기', '앱에서는 화면을 끄고 주머니나 가방에 넣어도 걸음에 맞춰 울려요.'],
+      ['잠금화면이나 알림에서 끄기', 'iPhone은 잠금화면, Android는 알림에서 앱을 열지 않고 끄고 켜요.'],
+    ],
+    ctaTitle: '앱으로 산에서 써 보세요',
+    readLabel: '브라우저에서 방울 울려 보기',
+  },
+  en: {
+    title: `Ring a bear bell in your browser | ${APP_NAME}`,
+    desc: 'Try the bell without installing anything. Tap it, drag it or shake your phone, and the page works out when the clapper hits the wall and makes the sound.',
+    h1: 'Ring the bell',
+    lede: 'Tap the bell, or grab it and shake it quickly.',
+    ledeTouch: 'You can also tap Try shaking and shake your phone.',
+    shakeDenied: 'Motion access wasn’t allowed, but you can still tap or drag the bell.',
+    noSensor: 'No motion data is coming in. Try tapping or dragging the bell.',
+    levelTitle: 'Ringing level',
+    levels: ['Jingle', 'Ding', 'Quiet'],
+    howTitle: 'How the sound is made',
+    how: [
+      'The page turns the movement of your phone or your hand into acceleration and works out how the clapper inside the bell moves. The clapper behaves like a pendulum that swings about four times a second, so when the bell moves suddenly it lags behind and hits the wall.',
+      'When the clapper reaches the wall, it bounces off. The speed of that impact sets the sound. A fast hit is loud and bright, a slow one is soft, and a very slow one makes no sound.',
+      'No recording is played. Each hit adds energy to five tones of different pitch. The high ones fade quickly and the low ones ring on.',
+      'Changing the ringing level changes the gap between the clapper and the wall, how fast the clapper settles and how much it bounces.',
+    ],
+    appTitle: 'How the app differs',
+    limit: 'Browser sensors are slower than the app’s and only work while the screen is on, so it may feel a little different from the app.',
+    sensor: 'Sensor readings are used only to work out the sound. They are not saved and never leave your device.',
+    paidFeatures: [
+      ['Ringing with the screen off', 'In the app, the bell keeps ringing as you walk with your phone locked in a pocket or bag.'],
+      ['Turning it off from the Lock Screen or notification', 'Turn the bell on or off without opening the app, from the Lock Screen on iPhone or the notification on Android.'],
+    ],
+    ctaTitle: 'Take it on the trail',
+    readLabel: 'Ring the bell in your browser',
+  },
+  ja: {
+    title: `ブラウザで鳴らせる熊鈴｜${APP_NAME}`,
+    desc: 'インストールせずに鈴を鳴らせます。鈴をタップしたり、つかんで動かしたり、スマホを振ったりすると、振り子が壁に当たる瞬間を計算して音を出します。',
+    h1: '鈴を鳴らしてみましょう',
+    lede: '鈴をタップするか、つかんで素早く振ってください。',
+    ledeTouch: '「振ってみる」をタップしてスマホを振っても鳴ります。',
+    shakeDenied: 'モーションへのアクセスが許可されませんでした。鈴をタップしたり、つかんで動かしたりしても鳴らせます。',
+    noSensor: 'モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。',
+    levelTitle: '鳴りやすさ',
+    levels: ['チリンチリン', 'チリン', '静か'],
+    howTitle: '音が鳴るしくみ',
+    how: [
+      'スマホや手の動きを加速度に変えて、鈴の中の振り子の動きを計算します。振り子は1秒に4回ほど揺れる動きをするので、鈴が急に動くと遅れてついていき、壁に当たります。',
+      '振り子は壁に当たると跳ね返ります。このときの速さで音の強さが決まります。速く当たると大きく明るい音、ゆっくり当たると小さな音になり、ごくゆっくり当たったときは鳴りません。',
+      '録音は再生していません。当たるたびに、高さの違う5つの響きを足し合わせて音を作ります。高い響きは早く消え、低い響きは長く残ります。',
+      '鳴りやすさを変えると、振り子と壁の間隔、揺れが収まる速さ、跳ね返り方が変わります。',
+    ],
+    appTitle: 'アプリとの違い',
+    limit: 'ブラウザのセンサーの更新はアプリより遅く、画面がついている間しか使えないため、アプリとは鳴り方が少し違うことがあります。',
+    sensor: 'センサーの値は音の計算にだけ使い、保存したり端末の外に送ったりしません。',
+    paidFeatures: [
+      ['画面を消しても鳴る', 'アプリなら、画面を消してポケットやバッグに入れても、歩く動きに合わせて鳴ります。'],
+      ['ロック画面や通知からオフにする', 'iPhone はロック画面、Android は通知から、アプリを開かずにオン・オフできます。'],
+    ],
+    ctaTitle: 'アプリで山へ',
+    readLabel: 'ブラウザで鈴を鳴らしてみる',
   },
 };
 
@@ -452,6 +556,7 @@ const SOURCE_LABELS = {
 const esc = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 const homeUrl = (lang) => `${SITE_URL}${lang}/`;
+const tryUrl = (lang) => `${homeUrl(lang)}try/`;
 const articleUrl = (article) => `${homeUrl(article.lang)}${article.slug}/`;
 
 const appStoreUrl = (campaign) => {
@@ -527,11 +632,19 @@ ${renderFonts(lang)}
 ${extra}
 </head>`;
 
-const renderHeader = ({ lang, base, isHome }) => {
-  const items = LANGS.map((code) => {
-    const current = code === lang ? ` aria-current="${isHome ? 'page' : 'true'}"` : '';
+// 세 언어가 짝을 이루는 페이지의 hreflang
+const renderAlternates = (lang, getUrl) => [
+  ...LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${getUrl(code)}">`),
+  `<link rel="alternate" hreflang="x-default" href="${getUrl(DEFAULT_LANG)}">`,
+  ...LANGS.filter((code) => code !== lang).map((code) => `<meta property="og:locale:alternate" content="${OG_LOCALES[code]}">`),
+].join('\n');
 
-    return `      <li><a href="${base}${code}/" hreflang="${code}" lang="${code}"${current}>${LANG_NAMES[code]}</a></li>`;
+// pairedPath: 언어를 바꿔도 같은 페이지로 가는 경로. 짝이 없는 글은 비워서 홈으로 보낸다.
+const renderHeader = ({ lang, base, isHome = false, pairedPath = '' }) => {
+  const items = LANGS.map((code) => {
+    const current = code === lang ? ` aria-current="${isHome || pairedPath ? 'page' : 'true'}"` : '';
+
+    return `      <li><a href="${base}${code}/${pairedPath}" hreflang="${code}" lang="${code}"${current}>${LANG_NAMES[code]}</a></li>`;
   });
 
   const brand = isHome ? '' : `\n  <a class="brand" href="${base}${lang}/">${APP_NAME}</a>`;
@@ -593,17 +706,19 @@ const FEATURE_ICONS = [
 
 const renderHeading = (t, title, isPaid) => `<h3>${title}${isPaid ? ` <span class="paid">${t.paid}</span>` : ''}</h3>`;
 
+const renderShakeButton = (t) =>
+  `<button class="shake" id="shake" type="button" hidden data-off="${t.shake}" data-on="${t.shakeOn}">${t.shake}</button>`;
+
+const renderStatus = (t) =>
+  `<p class="status" id="status" role="status" aria-live="polite" data-ready="${t.shakeReady}" data-denied="${t.shakeDenied}" data-nosensor="${t.noSensor}" data-unsupported="${t.unsupported}" data-retry="${t.retry}"></p>`;
+
 const renderHome = (lang) => {
   const t = HOME[lang];
   const base = '../';
   const url = homeUrl(lang);
   const campaign = `${lang}-home`;
 
-  const alternates = [
-    ...LANGS.map((code) => `<link rel="alternate" hreflang="${code}" href="${homeUrl(code)}">`),
-    `<link rel="alternate" hreflang="x-default" href="${homeUrl(DEFAULT_LANG)}">`,
-    ...LANGS.filter((code) => code !== lang).map((code) => `<meta property="og:locale:alternate" content="${OG_LOCALES[code]}">`),
-  ].join('\n');
+  const alternates = renderAlternates(lang, homeUrl);
 
   const jsonLd = renderJsonLd({
     '@context': 'https://schema.org',
@@ -646,16 +761,13 @@ ${renderHeader({ lang, base, isHome: true })}
     <button class="bell" id="bell" type="button" disabled aria-label="${t.bellLabel}">
       ${BEAR_SVG}
     </button>
-    <audio id="sound" preload="auto">
-      <source src="${base}assets/bell.m4a" type="audio/mp4">
-      <source src="${base}assets/bell.wav" type="audio/wav">
-    </audio>
 
-    <div class="hint">
+    <div class="hint" id="controls">
       <span>${t.hint}</span>
-      <button class="shake" id="shake" type="button" hidden data-off="${t.shake}" data-on="${t.shakeOn}">${t.shake}</button>
+      ${renderShakeButton(t)}
     </div>
-    <p class="status" id="status" role="status" aria-live="polite" data-ready="${t.shakeReady}" data-denied="${t.shakeDenied}"></p>
+    ${renderStatus(t)}
+    <p class="try-link"><a href="try/">${t.tryLink}</a></p>
 
     <h1 id="title" class="tagline">${t.h1}</h1>
     <p class="lede">${t.lede}</p>
@@ -718,7 +830,130 @@ ${t.notes.map((note) => `      <p class="plain">${note}</p>`).join('\n')}
 
 ${renderFooter({ lang, base })}
 
-<script src="${base}assets/Site.js" defer></script>
+<script type="module" src="${base}assets/Site.js"></script>
+</body>
+</html>
+`;
+};
+
+// ── 체험 페이지 ────────────────────────────────────────────────
+
+// 추(clapper)·줄(cord)·방울(swing)의 위치와 추의 크기는 assets/Site.js 가 계산 결과로 바꾼다
+const BELL_SVG = `<svg viewBox="-10 60 300 200" width="300" height="200" aria-hidden="true" focusable="false">
+        <g class="waves" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round">
+          <path d="M34 130 Q16 170 34 210"/>
+          <path d="M14 118 Q-8 170 14 222"/>
+          <path d="M246 130 Q264 170 246 210"/>
+          <path d="M266 118 Q288 170 266 222"/>
+        </g>
+        <g id="swing">
+          <circle cx="140" cy="80" r="11" fill="none" stroke="#3A352F" stroke-width="6"/>
+          <circle cx="140" cy="172" r="82" fill="#B8862B"/>
+          <circle cx="140" cy="172" r="64" fill="#F2EDE1"/>
+          <line id="cord" x1="140" y1="108" x2="140" y2="172" stroke="#8C7458" stroke-width="3" stroke-linecap="round"/>
+          <circle id="clapper" cx="140" cy="172" r="30" fill="#3A352F"/>
+        </g>
+      </svg>`;
+
+const renderTry = (lang) => {
+  const t = { ...HOME[lang], ...TRY[lang] };
+  const base = '../../';
+  const url = tryUrl(lang);
+
+  const jsonLd = renderJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: t.h1,
+    description: t.desc,
+    url,
+    inLanguage: lang,
+    applicationCategory: 'MultimediaApplication',
+    browserRequirements: 'Web Audio API, AudioWorklet',
+    isAccessibleForFree: true,
+    image: `${SITE_URL}assets/og.png`,
+    publisher: PUBLISHER,
+  });
+
+  const levels = Object.keys(LEVELS).map((value, index) => {
+    const checked = value === DEFAULT_LEVEL ? ' checked' : '';
+
+    return `          <label><input type="radio" name="level" value="${value}"${checked}><span>${t.levels[index]}</span></label>`;
+  });
+
+  const paidFeatures = t.paidFeatures.map(([title, text]) => `        <div>${renderHeading(t, title, true)}<p>${text}</p></div>`);
+
+  const reads = [
+    { href: '../', label: ARTICLE_UI[lang].about, text: ARTICLE_UI[lang].aboutText },
+    ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
+      href: `../${article.slug}/`,
+      label: article.headline,
+      text: article.desc,
+    })),
+  ];
+
+  return `${renderHead({ lang, base, title: t.title, desc: t.desc, url, canonical: url, ogType: 'website', ogAlt: t.ogAlt, extra: `${renderAlternates(lang, tryUrl)}\n${jsonLd}\n<noscript><style>#controls,#guide{display:none}</style></noscript>` })}
+<body>
+${renderHeader({ lang, base, pairedPath: 'try/' })}
+
+<main>
+  <section class="wrap hero try" aria-labelledby="title">
+    <h1 id="title" class="tagline">${t.h1}</h1>
+    <p class="lede" id="guide">${t.lede} <span class="touch-only">${t.ledeTouch}</span></p>
+
+    <button class="bell" id="bell" type="button" disabled aria-label="${t.bellLabel}">
+      ${BELL_SVG}
+    </button>
+
+    <div id="controls">
+      ${renderShakeButton(t)}
+      <fieldset class="levels">
+        <legend>${t.levelTitle}</legend>
+        <div>
+${levels.join('\n')}
+        </div>
+      </fieldset>
+    </div>
+    ${renderStatus(t)}
+  </section>
+
+  <section class="band" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">${t.howTitle}</h2>
+${t.how.map((text) => `      <p class="plain">${text}</p>`).join('\n')}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="app-title">
+    <div class="wrap">
+      <h2 id="app-title">${t.appTitle}</h2>
+      <p class="plain">${t.limit}</p>
+      <p class="plain">${t.sensor}</p>
+      <div class="plans try-paid">
+${paidFeatures.join('\n')}
+      </div>
+      <p class="plain">${t.notes[0]}</p>
+    </div>
+  </section>
+
+  <section class="cta" aria-labelledby="cta-title">
+    <div class="wrap">
+      <h2 id="cta-title">${t.ctaTitle}</h2>
+      <p class="plain">${ARTICLE_UI[lang].ctaText}</p>
+      ${renderStores('try')}
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="reads-title">
+    <div class="wrap">
+      <h2 id="reads-title">${t.readsTitle}</h2>
+      ${renderReads(reads)}
+    </div>
+  </section>
+</main>
+
+${renderFooter({ lang, base })}
+
+<script type="module" src="${base}assets/Site.js"></script>
 </body>
 </html>
 `;
@@ -762,6 +997,7 @@ const renderArticle = (article) => {
 
   const reads = [
     { href: '../', label: ui.about, text: ui.aboutText },
+    { href: '../try/', label: TRY[lang].readLabel, text: TRY[lang].desc },
     ...ARTICLES.filter((other) => other.lang === lang && other.slug !== slug).map((other) => ({
       href: `../${other.slug}/`,
       label: other.headline,
@@ -771,7 +1007,7 @@ const renderArticle = (article) => {
 
   return `${renderHead({ lang, base, title: `${headline} | ${APP_NAME}`, desc, url, canonical: url, ogType: 'article', ogAlt: HOME[lang].ogAlt, extra: jsonLd })}
 <body>
-${renderHeader({ lang, base, isHome: false })}
+${renderHeader({ lang, base })}
 
 <main>
   <article class="wrap article">
@@ -851,6 +1087,7 @@ ${choices.join('\n')}
 const renderSitemap = () => {
   const pages = [
     ...LANGS.map((lang) => ({ url: homeUrl(lang), modified: HOME_MODIFIED })),
+    ...LANGS.map((lang) => ({ url: tryUrl(lang), modified: TRY_MODIFIED })),
     ...ARTICLES.map((article) => ({ url: articleUrl(article), modified: article.modified })),
   ];
 
@@ -864,10 +1101,24 @@ ${dated.join('\n')}
 `;
 };
 
+// ── 워클릿 ─────────────────────────────────────────────────────
+
+// AudioWorklet 안의 import 를 지원하지 않는 브라우저가 있어, 합성 코드를 베끼지 않고 BellPhysics.js 에서 export 만 떼어 이어 붙인다.
+const renderWorklet = () => {
+  const physics = readFileSync(join(ROOT, 'assets/BellPhysics.js'), 'utf8').replaceAll(/^export (?=const |class )/gm, '');
+  const processor = readFileSync(join(ROOT, 'tools/BellWorkletProcessor.js'), 'utf8');
+
+  if (/^(import|export)\b/m.test(physics)) {
+    throw new Error('assets/BellPhysics.js 에는 import 와 `export const`·`export class` 밖의 export 를 쓸 수 없어요');
+  }
+
+  return `// tools/BuildSite.mjs 가 assets/BellPhysics.js 와 tools/BellWorkletProcessor.js 로 만든 파일. 직접 고치지 않는다.\n\n${physics}\n${processor}`;
+};
+
 // ── 쓰기 ───────────────────────────────────────────────────────
 
 const write = (path, content) => {
-  const target = join(ROOT, path);
+  const target = join(OUTPUT, path);
 
   mkdirSync(dirname(target), { recursive: true });
   writeFileSync(target, content);
@@ -876,5 +1127,7 @@ const write = (path, content) => {
 
 write('index.html', renderRoot());
 LANGS.forEach((lang) => write(`${lang}/index.html`, renderHome(lang)));
+LANGS.forEach((lang) => write(`${lang}/try/index.html`, renderTry(lang)));
 ARTICLES.forEach((article) => write(`${article.lang}/${article.slug}/index.html`, renderArticle(article)));
 write('sitemap.xml', renderSitemap());
+write('assets/BellWorklet.js', renderWorklet());
