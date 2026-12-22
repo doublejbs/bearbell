@@ -118,6 +118,9 @@ article caption{padding-bottom:8px;font-weight:700;text-align:left}
 article th,article td{padding:10px 12px 10px 0;border-bottom:1px solid var(--black);text-align:left;vertical-align:top}
 article td{font-weight:700;font-size:1.15em}
 article tbody th{width:46%;font-weight:400}
+article .compare{table-layout:fixed}
+article .compare th:first-child{width:29%}
+article .compare td{font-weight:400;font-size:1em}
 .jump{display:flex;gap:18px;margin-top:18px;font-weight:700}
 
 footer > div{display:flex;flex-wrap:wrap;gap:8px 24px;padding-top:64px;padding-bottom:40px;font-size:15px}

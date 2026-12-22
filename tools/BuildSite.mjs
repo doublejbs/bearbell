@@ -279,6 +279,56 @@ const ARTICLES = [
       <p>${APP_NAME} 앱은 폰의 움직임으로 추가 방울 벽에 부딪히는 순간을 계산해 소리를 내요. 사람이 있다는 걸 알리는 보조 수단일 뿐이고 안전을 보장하지 않아요. 실물 방울이나 곰 스프레이를 대신할 수도 없어요.</p>`,
   },
   {
+    lang: 'ko',
+    slug: 'bear-bell-app',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '곰방울 앱과 진짜 곰방울, 무엇이 다를까',
+    h1: '곰방울 앱과 진짜&nbsp;곰방울, 무엇이 다를까',
+    desc: '곰방울 앱(베어벨 앱)은 진짜 곰방울과 무엇이 다를까요? 배터리, 통신, 끄고 켜는 방법, 대피소 예절을 비교하고 앱이 불리한 점도 적었어요.',
+    sources: ['env', 'yellowstone', 'jirisan'],
+    body: `
+      <p class="lead">하나만 고른다면 배터리가 필요 없는 진짜 곰방울을 챙기세요. 베어벨 앱이라고도 하는 곰방울 앱은 진짜 방울에 소리를 하나 더하는 정도로 쓰세요. 둘 다 사람이 있다는 걸 알리는 용도이지 곰을 쫓는 도구가 아니에요.</p>
+
+      <h2>곰방울 앱과 진짜 곰방울 비교</h2>
+      <table class="compare">
+        <thead><tr><th scope="col">항목</th><th scope="col">진짜 곰방울</th><th scope="col">곰방울 앱(${APP_NAME})</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">울리는 방식</th><td>방울 속 추가 벽을 때림</td><td>폰의 움직임을 계산해 소리를 냄</td></tr>
+          <tr><th scope="row">배터리</th><td>필요 없음</td><td>폰 배터리를 씀</td></tr>
+          <tr><th scope="row">통신이 안 되는 곳</th><td>울림</td><td>울림. 내려받거나 구매할 때는 통신이 필요함</td></tr>
+          <tr><th scope="row">끄고 켜기</th><td>소리를 막는 장치가 있으면 손으로 바로</td><td>앱 화면에서. 평생 이용권이 있으면 잠금화면이나 알림에서도</td></tr>
+          <tr><th scope="row">화면이 꺼졌을 때</th><td>상관없음</td><td>평생 이용권이 있어야 울림</td></tr>
+        </tbody>
+      </table>
+
+      <h2>앱은 폰 배터리를 써요</h2>
+      <p>앱이 가장 불리한 부분이에요. 폰이 꺼지면 방울도 멈춰요. 산에서는 지도를 보거나 구조를 요청할 때도 폰이 필요하니, 방울 때문에 배터리를 다 쓰면 안 돼요.</p>
+      <p>배터리가 얼마나 닳는지는 아직 재 보지 않았어요. 폰 기종과 쓰는 방법에 따라서도 달라요. 동네를 걸으며 먼저 켜 보고 얼마나 줄어드는지 확인하세요. 지리산 종주처럼 오래 걷는 날에는 보조 배터리도 챙기는 편이 좋아요.</p>
+
+      <h2>통신이 끊겨도 울려요</h2>
+      <p>${APP_NAME} 앱은 소리를 폰 안에서 바로 만들어요. 신호가 안 잡히는 골짜기에서도 울리고, 위치 정보도 쓰지 않아요. 앱을 내려받거나 평생 이용권을 살 때는 통신이 필요하니 집에서 미리 끝내고, 비행기 모드로 바꿔 소리가 나는지 들어 본 다음 출발하세요.</p>
+
+      <h2>끄고 켜기</h2>
+      <p>진짜 방울 중에는 자석이나 덮개로 소리를 막는 제품이 있어요. 그런 장치가 없으면 천으로 감싸거나 배낭 안에 넣어야 해요.</p>
+      <p>앱은 화면의 버튼으로 끄고 켜요. 무료로 쓸 때는 앱 화면을 켜 둔 동안에만, 한 번에 2분까지 울려요. 화면이 꺼져도 울리게 하려면 평생 이용권이 필요해요.</p>
+
+      <h2>대피소에서는 꺼 주세요</h2>
+      <p>쉬는 사람에게는 방울 소리가 시끄러워요. 대피소에 도착하면 진짜 방울은 소리를 막거나 배낭에 넣고, 앱도 끄세요. 산으로 가는 버스나 기차 안에서도 마찬가지예요.</p>
+      <p>${APP_NAME}의 울림 정도는 짤랑짤랑, 딸랑, 조용히로 나뉘어요. '조용히'는 덜 울리게 하는 설정이라 소리가 아예 안 나는 건 아니에요. 소리를 내면 안 되는 곳에서는 앱을 꺼야 해요. 다음 날 아침 대피소에서 멀어지면 다시 켜는 것도 잊지 마세요.</p>
+
+      <h2>소리 크기는 직접 들어 보세요</h2>
+      <p>앱 소리가 어디까지 들리는지도 재 보지 않았어요. 폰 기종, 음량, 폰을 넣은 주머니의 천에 따라 다르게 들려요. 산에서 넣고 다닐 자리에 폰을 넣고 걸으면서, 조금 떨어진 일행에게 들리는지 물어보세요.</p>
+      <p>진짜 방울 소리도 묻힐 때가 있어요. ${cite('yellowstone', '옐로스톤 국립공원의 조사 글')}은 바람이 세거나 비가 많이 올 때, 급류 옆이나 울창한 숲에서는 방울이 갑작스러운 만남을 막는 데 효과적이지 않다고 봐요.</p>
+
+      <h2>지리산에 간다면</h2>
+      <ul>
+        <li>방울이 울려도 일행과 이야기하고 가끔 손뼉을 치세요. ${cite('env', '일본 환경성의 주부 지역 사무소')}는 소리 나는 물건을 가지고 다니면서 주위를 살피고, 혼자 다니는 건 피하라고 권해요.</li>
+        <li>종주 능선에는 국립공원공단이 설치한 ${cite('jirisan', '곰 주의 종')}이 있어요. 이른 아침이나 저녁, 앞이 잘 보이지 않을 때, 주위에 사람이 없을 때 울리세요.</li>
+      </ul>
+      <p>앱 방울의 효과를 검증한 연구는 찾지 못했어요. ${APP_NAME}은 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수도 없어요.</p>`,
+  },
+  {
     lang: 'ja',
     slug: 'kumasuzu-app',
     published: '2026-12-22',
@@ -290,7 +340,7 @@ const ARTICLES = [
       <p class="lead">熊鈴を持つなら、電池のいらない本物が基本です。ただし、鈴だけに頼らないでください。熊鈴アプリは、本物の鈴に加えて使う補助と考えてください。どちらも人がいることを知らせるもので、クマを追い払う道具ではありません。</p>
 
       <h2>違いのまとめ</h2>
-      <table>
+      <table class="compare">
         <thead><tr><th scope="col">項目</th><th scope="col">本物の熊鈴</th><th scope="col">熊鈴アプリ（${APP_NAME}）</th></tr></thead>
         <tbody>
           <tr><th scope="row">鳴る仕組み</th><td>振り子が鈴の内側に当たる</td><td>スマホの動きから当たる瞬間を計算して音を出す</td></tr>
@@ -383,6 +433,47 @@ const ARTICLES = [
       <p>${APP_NAME} は、スマホの動きから鈴の振り子が壁に当たる瞬間を計算して音を出すアプリです。人がいることを知らせる補助手段であり、安全を保証するものではありません。本物の熊鈴やクマ撃退スプレーの代わりにもなりません。</p>`,
   },
   {
+    lang: 'ja',
+    slug: 'kumasuzu-urusai',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '熊鈴がうるさいと言われない消音方法とマナー',
+    h1: '<span style="display:inline-block">熊鈴がうるさいと</span><span style="display:inline-block">言われない</span><span style="display:inline-block">消音方法とマナー</span>',
+    desc: '熊鈴がうるさいと思われないために、山小屋や電車で守りたいマナーと、本物の鈴を消音する方法、アプリの鈴をオフにする方法をまとめました。',
+    sources: ['env', 'yellowstone'],
+    body: `
+      <p class="lead">山小屋、テント場、電車やバスの中では熊鈴を止めましょう。人の多い登山口や山頂でも、止めておくと周りの人の迷惑になりません。人の少ない山道に入る前に、また鳴らします。熊鈴は人がいることを知らせるもので、クマを追い払う道具ではありません。</p>
+
+      <h2>熊鈴を止める場所とマナー</h2>
+      <ul>
+        <li>山小屋とテント場。早く寝る人や、昼間から休んでいる人がいます。着いたらすぐに止め、朝も小屋やテント場から離れるまでは鳴らさないようにします。</li>
+        <li>電車とバス。座っていても、揺れやザックの上げ下ろしで鳴ります。乗る前に止めておきます。</li>
+        <li>人の多い登山口や山頂。休憩している人が多く、鈴の音が気になりやすい場所です。人の少ない山道に入る前に、また鳴らします。早朝で人が少なく、近くで休んでいる人がいなければ、登山口から鳴らしてかまいません。</li>
+      </ul>
+      <p>行き先の山小屋や自治体から案内が出ている場合は、そちらに従ってください。</p>
+
+      <h2>本物の熊鈴を消音する方法</h2>
+      <p>よく行く山に山小屋があるなら、消音機能の付いた鈴が便利です。磁石で振り子を止めるものや、カバーをかぶせるものがあります。ザックに付けたまま手元で切り替えられます。</p>
+      <p>消音機能がない鈴は、振り子が動かないようにハンカチや手ぬぐいで包みます。包んでも鳴るときは、ザックから外して、着替えなど柔らかいものの間にしまってください。外側にぶら下げたままだと、歩くたびに鳴ってしまいます。</p>
+
+      <h2>アプリの鈴をオフにする方法</h2>
+      <p>熊鈴アプリの ${APP_NAME} は、アプリの画面のボタンでオフにできます。このボタンは無料でも使えます。無料で鳴るのはアプリの画面を表示している間だけで、1回2分までです。</p>
+      <p>買い切り版なら、画面を消したまま鳴らせます。iPhone はロック画面、Android は通知からもオン・オフできます。</p>
+      <p>鳴りやすさは「チリンチリン」「チリン」「静か」の3段階です。「静か」は鳴りにくくする設定で、消音ではありません。山小屋や電車では「静か」にするのではなく、オフにしてください。</p>
+
+      <h2>止めたあと、鳴らし忘れないために</h2>
+      <p>消音した鈴は、そのまま忘れやすいものです。小屋やテント場から離れたところで一度立ち止まり、消音を解除して鳴るか確かめてください。アプリならオンにしてスマホを軽く振り、音が出ることを確かめます。</p>
+
+      <h2>熊鈴を鳴らす場所</h2>
+      <p>周りに人がいない山道では、遠慮せずに鳴らしましょう。${cite('env', '環境省の中部地方環境事務所')}は、国立公園で活動する人に、鈴やラジオなど音の鳴るものを持つよう呼びかけています。人の接近をクマに知らせて、出会い頭の遭遇を避けるためです。</p>
+      <p>見通しの悪い曲がり角ややぶの間の道では、鈴に加えて声も出してください。沢沿いでは鈴の音が水音にかき消されます。${cite('yellowstone', 'イエローストーン国立公園の調査記事')}も、急流のそばや深い森、強風や大雨のときは、鈴は不意の遭遇を防ぐのに効果的ではないとしています。手をたたいたり、大きめの声で話したりしながら通ります。</p>
+      <p>ほかの登山者とすれ違う間だけ手で鈴を押さえるのも、簡単な気づかいです。ただし、見通しの悪い場所では押さえず、そのまま鳴らしてください。</p>
+
+      <h2>鈴だけに頼らないでください</h2>
+      <p>熊鈴を鳴らしていても、クマに出会うことはあります。一人で歩かず、出かける前に自治体やビジターセンターの出没情報を確認してください。</p>
+      <p>アプリの鈴については、効果を検証した研究が見つかりませんでした。音がどこまで届くかも、電池がどのくらい減るかも測定していません。${APP_NAME} は安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。</p>`,
+  },
+  {
     lang: 'en',
     slug: 'do-bear-bells-work',
     published: '2026-12-22',
@@ -432,6 +523,57 @@ const ARTICLES = [
       <h2>What about a bell app?</h2>
       <p>We have not found any study that tested whether a bell app works, and the study above was not about apps. The National Park Service’s concerns about bells are a good reason not to depend on one.</p>
       <p>${APP_NAME} is a phone app that uses motion to work out when a clapper would hit the wall of a bell, and plays the sound at that moment. It is an aid for letting others know a person is there. It does not repel bears or guarantee your safety, and it does not replace a physical bell or bear spray.</p>`,
+  },
+  {
+    lang: 'en',
+    slug: 'bear-bell-app',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: 'Bear bell app vs. real bear bell',
+    desc: 'A bear bell app runs on your phone’s battery. A real bell needs none. See how they compare on signal, muting and loudness, and what U.S. parks advise.',
+    sources: ['nps', 'glacier', 'yellowstone'],
+    body: `
+      <p class="lead">If you want a bell, get a real one. It has no battery to run out. Use a bear bell app as a second sound, not a replacement. Either one only lets others know a person is there, and neither repels bears. In U.S. national parks, your voice should do most of the work.</p>
+
+      <h2>Bear bell app and real bell compared</h2>
+      <table class="compare">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Real bear bell</th><th scope="col">Bear bell app (${APP_NAME})</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">How it rings</th><td>A clapper hits the inside of the bell</td><td>Plays a sound timed to your phone’s motion</td></tr>
+          <tr><th scope="row">Battery</th><td>None</td><td>Uses your phone’s</td></tr>
+          <tr><th scope="row">No signal</th><td>Rings</td><td>Rings. Downloading and buying need a connection</td></tr>
+          <tr><th scope="row">On and off</th><td>By hand, if it has a silencer</td><td>In the app. With the lifetime unlock, also from the Lock Screen or notification</td></tr>
+          <tr><th scope="row">Screen off</th><td>Makes no difference</td><td>Rings only with the lifetime unlock</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Battery is the app’s weak spot</h2>
+      <p>When your phone dies, the app goes quiet. You may also need that phone for maps or an emergency call, so don’t let a bell drain it.</p>
+      <p>We haven’t measured how much battery ${APP_NAME} uses. It will vary with your phone and how you use it. Try it on a walk near home and watch the battery level. For a long day out, bring a power bank.</p>
+
+      <h2>It rings without a signal</h2>
+      <p>You may lose cell service on the trail. ${APP_NAME} makes its sound on the phone itself, so it keeps ringing with no service, and it doesn’t use your location. Downloading the app and buying the lifetime unlock do need a connection. Do both at home, then switch to airplane mode and check that it still rings.</p>
+
+      <h2>Turning it off and on</h2>
+      <p>Some real bells have a magnet or a cover that silences them. If yours doesn’t, wrap it in a cloth or put it inside your pack.</p>
+      <p>The app has a button on its main screen. The free version rings while the app is on screen, for up to 2 minutes at a time. Ringing with the screen off takes the lifetime unlock.</p>
+
+      <h2>When to turn it off</h2>
+      <p>A bell that is useful on an empty trail gets old fast at a campground. Silence it when you reach camp, on a park shuttle, or anywhere people have come to rest.</p>
+      <p>${APP_NAME} has three ringing levels: Jingle, Ding and Quiet. Quiet makes the bell ring less easily, but it is not a mute, so turn the app off when you need silence. Remember to turn it back on once you’re well away from camp.</p>
+
+      <h2>Can anyone hear it?</h2>
+      <p>We haven’t measured how far the sound carries either. Your phone model, the volume and the fabric of your pocket all change it. Put the phone where you plan to carry it, start walking, and ask a friend a little way off whether they can hear it.</p>
+      <p>Real bells get drowned out too. A ${cite('yellowstone', 'Yellowstone survey article')} says bells are generally not considered effective at preventing surprise encounters in strong wind, heavy rain or dense forest, or near rushing water.</p>
+
+      <h2>What U.S. parks want you to do</h2>
+      <p>The National Park Service says ${cite('nps', 'bear bells do not effectively warn bears')}, because a bear won’t hear them until you are already too close. That is a good reason not to depend on a real bell or an app.</p>
+      <ul>
+        <li>Talk as you walk. ${cite('glacier', 'Glacier National Park')} tells hikers to call out and clap at regular intervals.</li>
+        <li>Hike in a group.</li>
+        <li>Where bear spray is recommended, carry it within reach and know how to use it.</li>
+      </ul>
+      <p>We have not found any study that tested whether a bell app works. ${APP_NAME} does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
   },
 ];
 
@@ -813,7 +955,8 @@ const renderDates = ({ lang, published, modified }) => {
 };
 
 const renderArticle = (article) => {
-  const { lang, slug, published, modified, headline, desc, sources, body } = article;
+  // h1 은 줄바꿈을 다듬을 때만 따로 둔다
+  const { lang, slug, published, modified, headline, h1 = headline, desc, sources, body } = article;
   const ui = ARTICLE_UI[lang];
   const base = '../../';
   const url = articleUrl(article);
@@ -849,7 +992,7 @@ ${renderHeader({ lang, base })}
 
 <main>
   <article>
-      <h1 class="headline">${headline}</h1>
+      <h1 class="headline">${h1}</h1>
       <p class="small">${renderDates({ lang, published, modified })}</p>
 ${body}
 

@@ -35,6 +35,37 @@ const BEAR_NOTICES = {
   ja: /クマを追い払う(ものではなく|道具ではありません)/,
 };
 
+// 검색어에 맞춰 더한 글 3편. 곰 고지는 '사람이 있다는 걸 알린다'와 '곰을 쫓지 않는다'가 한 문장에 있어야 한다
+const SEARCH_ARTICLES = [
+  {
+    path: 'ko/bear-bell-app/',
+    notice: /사람이 있다는 걸 알리[^.]*곰을 쫓는 도구가 아니에요/,
+    paid: '평생 이용권',
+    screenOff: /화면이 꺼|화면을 끄/,
+    remote: /잠금화면|알림/,
+    limit: '2분',
+  },
+  {
+    path: 'en/bear-bell-app/',
+    notice: /know a person is there[^.]*neither repels bears/,
+    paid: 'lifetime unlock',
+    screenOff: /screen off/i,
+    remote: /Lock Screen|notification/i,
+    limit: '2 minutes',
+  },
+  {
+    path: 'ja/kumasuzu-urusai/',
+    notice: /人がいることを知らせる[^。]*クマを追い払う道具ではありません/,
+    paid: '買い切り版',
+    screenOff: /画面を消し|画面オフ/,
+    remote: /ロック画面|通知/,
+    limit: '2分',
+  },
+];
+
+const PRICE =
+  /[₩¥￥$€]\s?[\d０-９]|(?:USD|KRW|JPY)\s?\d|[\d０-９][\d０-９,.，．]*\s?(?:(?:천|만|千|万)?\s?(?:원|円)|(?:won|yen|USD|KRW|JPY)\b)/i;
+
 const getMain = (path) => read(path).match(/<main[\s\S]*<\/main>/)[0];
 
 const getParagraphs = (path) =>
@@ -51,6 +82,24 @@ const listFiles = (directory) =>
     .map((entry) => join(entry.parentPath, entry.name));
 
 const read = (path) => readFileSync(join(ROOT, path), 'utf8');
+
+// 글 본문만 본다. 아래에 자동으로 붙는 앱 안내에도 유료 표시가 있어서 페이지 전체로 보면 빠져도 모른다
+const getArticle = (path) => read(path).match(/<article>[\s\S]*<\/article>/)[0];
+
+const getDescription = (path) => read(path).match(/<meta name="description" content="([^"]*)">/)[1];
+
+const getLinks = (html) => [...html.matchAll(/href="(https?:[^"]+)"/g)].map(([, url]) => url);
+
+// 문단이나 표의 한 행
+const getBlocks = (html) => html.split(/<\/(?:tr|li|p|h\d)>/);
+
+const COMPARE_ARTICLES = ['en/bear-bell-app/', 'ja/kumasuzu-app/', 'ko/bear-bell-app/'];
+
+// 표는 한 줄, 나머지는 한 문장씩 나눈다
+const getStatements = (html) =>
+  getBlocks(html)
+    .flatMap((block) => (block.includes('<td') ? [block] : block.split(/[.。]/)))
+    .map((text) => text.replace(/<[^>]+>/g, ' '));
 
 const siteFiles = listFiles(ROOT)
   .map((path) => relative(ROOT, path))
@@ -124,6 +173,91 @@ test('소리를 못 내는 때의 안내가 미지원과 일시 실패로 나뉘
   });
 });
 
+const articleFiles = siteFiles.filter((path) => /^(ko|en|ja)\/(?!try\/)[^/]+\/index\.html$/.test(path));
+
+test('검색어에 맞춘 글 3편의 파일이 있고 사이트맵에 주소가 있다', () => {
+  const sitemap = read('sitemap.xml');
+
+  SEARCH_ARTICLES.forEach(({ path }) => {
+    assert.ok(existsSync(join(ROOT, path, 'index.html')), path);
+    assert.ok(sitemap.includes(`<loc>${SITE_URL}${path}</loc>`), path);
+  });
+});
+
+test('검색어에 맞춘 글 본문에 곰 고지와 유료 표시가 있다', () => {
+  SEARCH_ARTICLES.forEach(({ path, notice, paid }) => {
+    const text = getArticle(`${path}index.html`).replace(/<[^>]+>/g, '');
+
+    assert.match(text, notice, path);
+    assert.ok(text.includes(paid), path);
+  });
+});
+
+test('검색어에 맞춘 글에서 화면이 꺼진 때를 말하는 곳마다 유료 표시가 함께 있다', () => {
+  SEARCH_ARTICLES.forEach(({ path, paid, screenOff }) => {
+    const statements = getStatements(getArticle(`${path}index.html`)).filter((text) => screenOff.test(text));
+
+    assert.ok(statements.length > 0, path);
+    statements.forEach((text) => assert.ok(text.includes(paid), `${path} → ${text}`));
+  });
+});
+
+test('검색어에 맞춘 글에 무료 시간이 있고 잠금화면·알림을 말하는 문단마다 유료 표시가 있다', () => {
+  SEARCH_ARTICLES.forEach(({ path, paid, remote, limit }) => {
+    const html = getArticle(`${path}index.html`);
+    const blocks = getBlocks(html).filter((block) => remote.test(block));
+
+    assert.ok(html.includes(limit), path);
+    assert.ok(blocks.length > 0, path);
+    blocks.forEach((block) => assert.ok(block.includes(paid), `${path} → ${block}`));
+  });
+});
+
+test('글의 h1 은 줄바꿈만 다듬고 글자는 제목과 같다', () => {
+  articleFiles.forEach((path) => {
+    const html = read(path);
+    const [, h1] = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
+    const [, title] = html.match(/<title>([\s\S]*?) \| bearbell<\/title>/);
+
+    assert.equal(h1.replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' '), title, path);
+  });
+});
+
+test('비교 표 모양은 앱과 진짜 방울을 비교한 표 3개에만 쓴다', () => {
+  const tables = siteFiles
+    .filter((path) => path.endsWith('.html'))
+    .flatMap((path) => [...read(path).matchAll(/class="[^"]*\bcompare\b[^"]*"/g)].map(() => path));
+
+  assert.deepEqual(tables.sort(), COMPARE_ARTICLES.map((path) => `${path}index.html`));
+  tables.forEach((path) => assert.match(read(path), /<table class="compare">/, path));
+});
+
+test('모든 글의 본문과 설명에 가격이 없다', () => {
+  ['₩3,300', '$2.99', '3,300원', '３００円', '3300 won', '300 yen', 'USD 3', '3 USD'].forEach((price) => assert.match(price, PRICE));
+
+  SEARCH_ARTICLES.forEach(({ path }) => assert.ok(articleFiles.includes(`${path}index.html`), path));
+  articleFiles.forEach((path) => {
+    assert.doesNotMatch(getArticle(path), PRICE, path);
+    assert.doesNotMatch(getDescription(path), PRICE, path);
+  });
+});
+
+test('검색어에 맞춘 글의 출처 링크가 모두 SOURCES 에 있다', () => {
+  const [, block] = read('tools/BuildSite.mjs').match(/const SOURCES = \{([\s\S]*?)\n\};/);
+  const sources = [...block.matchAll(/'(https:[^']+)'/g)].map(([, url]) => url);
+
+  SEARCH_ARTICLES.forEach(({ path }) => {
+    const html = getArticle(`${path}index.html`);
+    const [, list] = html.match(/<ul class="sources">([\s\S]*?)<\/ul>/);
+
+    assert.ok(getLinks(list).length > 0, path);
+    getLinks(html).forEach((url) => assert.ok(sources.includes(url), `${path} → ${url}`));
+
+    // 본문에서 인용한 곳과 끝의 출처 목록이 서로 맞아야 한다
+    assert.deepEqual(new Set(getLinks(html.replace(list, ''))), new Set(getLinks(list)), path);
+  });
+});
+
 const css = read('assets/Site.css');
 const getColor = (name) => css.match(new RegExp(`--${name}:#([0-9A-F]{6})`))[1];
 
@@ -158,10 +292,8 @@ test('표지판과 종이 위의 글자가 4.5:1 이상 구별되고 색은 셋�
 test('홈과 글에서 체험 페이지로 이어진다', () => {
   LANGS.forEach((lang) => assert.ok(read(`${lang}/index.html`).includes('href="try/"')));
 
-  const articles = siteFiles.filter((path) => /^(ko|en|ja)\/(?!try\/)[^/]+\/index\.html$/.test(path));
-
-  assert.equal(articles.length, 4);
-  articles.forEach((path) => assert.ok(read(path).includes('href="../try/"'), path));
+  LANGS.forEach((lang) => assert.ok(articleFiles.some((path) => path.startsWith(`${lang}/`)), lang));
+  articleFiles.forEach((path) => assert.ok(read(path).includes('href="../try/"'), path));
 });
 
 test('페이지가 가리키는 사이트 안의 파일이 모두 있다', () => {
