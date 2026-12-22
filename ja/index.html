@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>熊鈴アプリ bearbell｜歩くと鳴る、振ると鳴る</title>
+<meta name="description" content="スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。">
+<meta name="apple-itunes-app" content="app-id=6819491691">
+<meta name="theme-color" content="#F2EDE1">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://doublejbs.github.io/bearbell/ja/">
+<link rel="icon" type="image/png" sizes="48x48" href="../favicon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="bearbell">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:url" content="https://doublejbs.github.io/bearbell/ja/">
+<meta property="og:title" content="熊鈴アプリ bearbell｜歩くと鳴る、振ると鳴る">
+<meta property="og:description" content="スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。">
+<meta property="og:image" content="https://doublejbs.github.io/bearbell/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="bearbell のクマの顔と、左右に広がる音の波">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&amp;family=Shippori+Mincho+B1:wght@700&amp;family=Zen+Kaku+Gothic+New:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="../assets/Site.css">
+<link rel="alternate" hreflang="ko" href="https://doublejbs.github.io/bearbell/ko/">
+<link rel="alternate" hreflang="en" href="https://doublejbs.github.io/bearbell/en/">
+<link rel="alternate" hreflang="ja" href="https://doublejbs.github.io/bearbell/ja/">
+<link rel="alternate" hreflang="x-default" href="https://doublejbs.github.io/bearbell/en/">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "bearbell",
+  "description": "スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。",
+  "url": "https://doublejbs.github.io/bearbell/ja/",
+  "inLanguage": "ja",
+  "operatingSystem": "iOS, Android",
+  "applicationCategory": "HealthApplication",
+  "image": "https://doublejbs.github.io/bearbell/assets/icon-512.png",
+  "screenshot": [
+    "https://doublejbs.github.io/bearbell/assets/shots/ja-off.jpg",
+    "https://doublejbs.github.io/bearbell/assets/shots/ja-on.jpg"
+  ],
+  "installUrl": [
+    "https://apps.apple.com/app/id6819491691",
+    "https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dja-home"
+  ],
+  "featureList": [
+    "動きに合わせて鳴ります",
+    "鳴りやすさは3段階",
+    "画面を消しても鳴ります (買い切り版)",
+    "ロック画面や通知からオン・オフ (買い切り版)",
+    "位置情報もアカウントも不要"
+  ],
+  "publisher": {
+    "@type": "Organization",
+    "name": "마그마",
+    "url": "https://doublejbs.github.io/bearbell/"
+  }
+}
+</script>
+<noscript><style>.hint{display:none}</style></noscript>
+</head>
+<body>
+<header class="wrap top">
+  <nav aria-label="言語">
+    <ul class="langs">
+      <li><a href="../ko/" hreflang="ko" lang="ko">한국어</a></li>
+      <li><a href="../en/" hreflang="en" lang="en">English</a></li>
+      <li><a href="../ja/" hreflang="ja" lang="ja" aria-current="page">日本語</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="wrap hero" aria-labelledby="title">
+    <p class="wordmark">bearbell</p>
+
+    <button class="bell" id="bell" type="button" disabled aria-label="鈴を鳴らす">
+      <svg viewBox="-10 60 300 200" width="300" height="200" aria-hidden="true" focusable="false">
+        <g class="waves" fill="none" stroke="#B8862B" stroke-width="3" stroke-linecap="round">
+          <path d="M34 130 Q16 170 34 210"/>
+          <path d="M14 118 Q-8 170 14 222"/>
+          <path d="M246 130 Q264 170 246 210"/>
+          <path d="M266 118 Q288 170 266 222"/>
+        </g>
+        <g class="face">
+          <circle cx="82" cy="98" r="28" fill="#3A352F"/>
+          <circle cx="198" cy="98" r="28" fill="#3A352F"/>
+          <path d="M140 68 C 86 68 54 106 54 156 C 54 210 90 248 140 250 C 190 248 226 210 226 156 C 226 106 194 68 140 68 Z" fill="#3A352F"/>
+          <circle cx="112" cy="144" r="8" fill="#050505"/>
+          <circle cx="168" cy="144" r="8" fill="#050505"/>
+          <circle cx="114.5" cy="141.5" r="2.4" fill="#E9DFC8"/>
+          <circle cx="170.5" cy="141.5" r="2.4" fill="#E9DFC8"/>
+          <ellipse cx="140" cy="190" rx="32" ry="26" fill="#8C7458"/>
+          <path d="M127 180 C 127 172 153 172 153 180 C 153 188 146 193 140 194 C 134 193 127 188 127 180 Z" fill="#0A0A0A"/>
+          <path d="M140 194 L140 206" stroke="#0A0A0A" stroke-width="3.5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </button>
+    <audio id="sound" preload="auto">
+      <source src="../assets/bell.m4a" type="audio/mp4">
+      <source src="../assets/bell.wav" type="audio/wav">
+    </audio>
+
+    <div class="hint">
+      <span>クマをタップすると音を聞けます</span>
+      <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="振ると鳴ります">振ってみる</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="スマホを振ると鈴が鳴ります。" data-denied="モーションへのアクセスが許可されませんでした。クマをタップしても音を聞けます。"></p>
+
+    <h1 id="title" class="tagline">歩くと鳴る熊鈴アプリ bearbell</h1>
+    <p class="lede">スマホを振ったり、持って歩いたりすると鈴が鳴ります。山で人がいることを音で知らせるアプリです。</p>
+
+    <div class="stores">
+      <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
+      <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dja-home"><b>Google Play</b></a>
+    </div>
+    <p class="trial">無料ダウンロード・アプリの画面を表示した状態で1回2分の無料体験</p>
+  </section>
+
+  <section class="band" aria-labelledby="how-title">
+    <div class="wrap how">
+      <div>
+        <h2 id="how-title">使い方</h2>
+        <ol class="trail">
+          <li><h3>オンにして振ってみる</h3><p>アプリを開いて鈴をオンにし、スマホを振ってみてください。画面を表示した状態で、1回2分まで無料で鳴ります。</p></li>
+          <li><h3>ポケットに入れる <span class="paid">買い切り版</span></h3><p>買い切り版なら、画面を消してポケットやバッグに入れても鳴ります。</p></li>
+          <li><h3>歩く</h3><p>歩くとスマホが揺れて鈴が鳴り、近くに人がいることを音で知らせます。</p></li>
+        </ol>
+      </div>
+      <div>
+        <div class="shots">
+          <img src="../assets/shots/ja-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="オフの状態の bearbell の無料体験画面。「スマホを振ってみてください」という案内と「オンにする」ボタンがあります">
+          <img src="../assets/shots/ja-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="オンの状態の bearbell の買い切り版の画面。クマのまわりに音の波が広がり「振ると鳴ります」と表示されています">
+        </div>
+        <p class="shots-note">左は無料体験、右は買い切り版の画面です。一部の文言は異なる場合があります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="feat-title">
+    <div class="wrap">
+      <h2 id="feat-title">特長</h2>
+      <ul class="features">
+        <li>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3.5v2"/><path d="M8 19.5V13a6 6 0 0 1 12 0v6.5l2 2.5H6z"/><path d="M11.5 22a2.5 2.5 0 0 0 5 0"/></svg>
+          <h3>動きに合わせて鳴ります</h3>
+          <p>スマホの動きから、鈴の中の振り子が壁に当たる瞬間を計算して音を出します。強く振れば大きく、軽く振れば小さく鳴ります。</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M4 8h20M4 14h20M4 20h20"/><circle cx="9" cy="8" r="2.4" fill="#F2EDE1"/><circle cx="17" cy="14" r="2.4" fill="#F2EDE1"/><circle cx="12" cy="20" r="2.4" fill="#F2EDE1"/></svg>
+          <h3>鳴りやすさは3段階</h3>
+          <p>チリンチリン、チリン、静かの3段階です。歩き方やスマホを入れる場所に合わせて選べます。</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="7" y="2.5" width="14" height="23" rx="3"/><path d="M12 5.5h4"/><path d="M16.5 12.2a3.6 3.6 0 1 1-4.3 4.3 3 3 0 0 0 4.3-4.3z"/></svg>
+          <h3>画面を消しても鳴ります <span class="paid">買い切り版</span></h3>
+          <p>ロックしてポケットに入れたままでも、動きに合わせて鳴り続けます。</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="5.5" y="12" width="17" height="13" rx="2.5"/><path d="M9.5 12V8.5a4.5 4.5 0 0 1 9 0V12"/><path d="M14 17.2v3"/></svg>
+          <h3>ロック画面や通知からオン・オフ <span class="paid">買い切り版</span></h3>
+          <p>iPhone はロック画面、Android は通知から操作できます。山小屋など静かにしたい場所で、アプリを開く必要がありません。</p>
+        </li>
+        <li>
+          <svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3 5 6.5v6.8c0 5.4 3.8 9.6 9 11.7 5.2-2.1 9-6.3 9-11.7V6.5z"/><path d="m10 14 3 3 5.5-5.5"/></svg>
+          <h3>位置情報もアカウントも不要</h3>
+          <p>広告もサブスクもなく、データを収集しません。</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="plans-title">
+    <div class="wrap">
+      <h2 id="plans-title">無料体験と買い切り版</h2>
+      <div class="plans">
+        <div><h3>無料</h3><p>アプリの画面を表示した状態で、1回2分まで鳴ります。実際に振って、音と鳴りやすさを確かめてみてください。</p></div>
+        <div><h3>買い切り版</h3><p>一度の購入で、時間の制限なく使えます。画面を消してポケットに入れても鳴り、ロック画面（iPhone）や通知（Android）からオン・オフできます。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="note-title">
+    <div class="wrap">
+      <h2 id="note-title">山へ行く前に</h2>
+      <p class="plain">このアプリはクマを追い払う道具ではありません。人がいることを知らせる補助手段であり、安全を保証するものではありません。本物の熊鈴やクマ撃退スプレーの代わりにもなりません。</p>
+      <p class="plain">アプリの鈴の効果を検証した研究は見つかりませんでした。登山の際は、現地の案内と安全ルールを優先してください。</p>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="reads-title">
+    <div class="wrap">
+      <h2 id="reads-title">あわせて読みたい</h2>
+      <ul class="reads">
+        <li><a href="kumasuzu-app/">熊鈴アプリと本物の熊鈴の違い</a><p>熊鈴アプリと本物の熊鈴は何が違うのか。電池、圏外での動作、オン・オフのしやすさ、山小屋でのマナーに分けて、アプリの弱点も含めて整理しました。</p></li>
+        <li><a href="kumasuzu-effect/">熊鈴の効果と限界</a><p>熊鈴に効果はあるのか。携帯を勧める環境省の事務所、効果に否定的な米国の国立公園局、グリズリーの観察研究をもとに、熊鈴でできることと限界をまとめました。</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="../privacy/#ja">プライバシーポリシー</a>
+    <a href="https://github.com/doublejbs/bearbell/issues">サポート</a>
+    <span class="copy">© 2026 마그마</span>
+  </div>
+</footer>
+
+<script src="../assets/Site.js" defer></script>
+</body>
+</html>
