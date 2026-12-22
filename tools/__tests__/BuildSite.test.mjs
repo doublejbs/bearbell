@@ -19,9 +19,26 @@ const LEVEL_LABELS = {
 // 유료 기능 두 가지와 '평생 이용권' 표시가 한 문단에 함께 있어야 한다
 const PAID_WORDS = {
   ko: ['화면이 꺼져도 울리기', '잠금화면이나 알림에서 끄기', '평생 이용권', '2분'],
-  en: ['screen off', 'Lock Screen or notification', 'lifetime unlock', '2 minutes'],
+  en: ['ringing with the screen off', 'Lock Screen or notification', 'lifetime unlock', '2 minutes'],
   ja: ['画面を消しても', 'ロック画面や通知から', '買い切り版', '2分'],
 };
+
+// 홈은 말끝이 달라서 따로 둔다
+const HOME_PAID_WORDS = {
+  ...PAID_WORDS,
+  ko: ['화면을 꺼도 울리고', '잠금화면이나 알림에서 끄고', '평생 이용권', '2분'],
+};
+
+const BEAR_NOTICES = {
+  ko: /곰을 쫓(지는 못하고|는 도구는 아니에요)/,
+  en: /doesn’t repel bears/,
+  ja: /クマを追い払う(ものではなく|道具ではありません)/,
+};
+
+const getMain = (path) => read(path).match(/<main[\s\S]*<\/main>/)[0];
+
+const getParagraphs = (path) =>
+  [...getMain(path).matchAll(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/g)].map(([, text]) => text.replace(/<[^>]+>/g, '')).filter(Boolean);
 
 const output = mkdtempSync(join(tmpdir(), 'bearbell-site-'));
 
@@ -76,6 +93,23 @@ test('체험 페이지에 앱과 같은 3단계 이름, 유료 표시, 스토어
 
     PAID_WORDS[lang].forEach((word) => assert.ok(paidNote.includes(word), word));
     assert.ok(html.includes('utm_campaign%3Dtry&quot;') || html.includes('utm_campaign%3Dtry"'));
+  });
+});
+
+test('홈과 체험의 설명은 소제목 없이 세 문장이고 유료 표시와 곰 고지가 들어 있다', () => {
+  LANGS.forEach((lang) => {
+    [
+      [`${lang}/index.html`, HOME_PAID_WORDS],
+      [`${lang}/try/index.html`, PAID_WORDS],
+    ].forEach(([path, paidWords]) => {
+      const paragraphs = getParagraphs(path);
+
+      assert.equal(paragraphs.length, 3, path);
+      paragraphs.forEach((text) => assert.match(text, /^[^.。!?]+[.。]$/, path));
+      assert.doesNotMatch(getMain(path), /<h[2-6]|<figcaption/, path);
+      assert.ok(paragraphs.some((text) => paidWords[lang].every((word) => text.includes(word))), path);
+      assert.ok(paragraphs.some((text) => BEAR_NOTICES[lang].test(text)), path);
+    });
   });
 });
 

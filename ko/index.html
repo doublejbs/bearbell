@@ -66,7 +66,6 @@
   }
 }
 </script>
-<noscript><style>.hint{display:none}</style></noscript>
 </head>
 <body>
 <header class="top">
@@ -112,52 +111,25 @@
   </div>
 
   <div class="path">
-    <div class="intro">
-      <p class="lede">폰을 들고 걸으면 방울이 울려요. 산에서 사람이 있다는 걸 소리로 알리려고 만들었어요.</p>
-      <div class="hint" id="controls">
-        <p>곰을 누르면 소리가 나요. <a href="try/">방울 속 추가 부딪히는 모습 보기</a></p>
-        <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="끄기">흔들어 보기</button>
-      </div>
-      <p class="status" id="status" role="status" aria-live="polite" data-ready="켜졌어요. 폰을 흔들어 보세요." data-denied="동작 접근을 허용하지 않아서 흔들기는 못 써요. 곰을 누르면 들려요." data-nosensor="움직임 센서가 응답하지 않아요. 대신 곰을 눌러 보세요." data-unsupported="이 브라우저에서는 소리를 낼 수 없어요." data-retry="소리를 준비하지 못했어요. 다시 눌러 주세요."></p>
-      <div class="stores">
+    <p class="lede">폰을 들고 걸으면 울리는 방울로, 산에서 사람이 있다는 걸 알리려고 만들었어요.</p>
+    <p>무료로는 앱 화면을 켠 채 한 번에 2분씩 울리고, 평생 이용권이 있으면 화면을 꺼도 울리고 잠금화면이나 알림에서 끄고 켤 수 있어요.</p>
+    <p>곰을 쫓지는 못하고, 사람이 있다는 걸 알리는 보조 수단이에요.</p>
+    <div id="controls">
+      <button class="shake" id="shake" type="button" hidden data-off="흔들어 보기" data-on="끄기">흔들어 보기</button>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="켜졌어요. 폰을 흔들어 보세요." data-denied="동작 접근을 허용하지 않아서 흔들기는 못 써요. 곰을 누르면 들려요." data-nosensor="움직임 센서가 응답하지 않아요. 대신 곰을 눌러 보세요." data-unsupported="이 브라우저에서는 소리를 낼 수 없어요." data-retry="소리를 준비하지 못했어요. 다시 눌러 주세요."></p>
+    <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dko-home"><b>Google Play</b></a>
     </div>
-      <p class="small">받는 건 무료예요. 광고도 구독도 없어요.</p>
+    <div class="shots">
+      <img src="../assets/shots/ko-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="꺼져 있는 bearbell 무료 체험 화면. '폰을 흔들어 보세요'라는 안내와 켜기 버튼이 있어요">
+      <img src="../assets/shots/ko-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="켜져 있는 bearbell 평생 이용권 화면. 곰 주위로 소리 물결이 퍼지고 '흔들면 울려요'라고 표시돼요">
     </div>
-
-    <section aria-labelledby="section-0">
-      <h2 id="section-0">세게 흔들면 크게 울려요</h2>
-      <p>폰이 움직이면 방울 속 추가 벽에 부딪히는 순간을 계산해서 소리를 내요. 살살 흔들면 작게 울리고요. 얼마나 잘 울릴지는 짤랑짤랑, 딸랑, 조용히 중에서 고르세요. 걸음걸이나 폰을 넣는 자리에 따라 맞는 게 다르거든요.</p>
-    </section>
-
-    <figure class="shots">
-      <div>
-        <img src="../assets/shots/ko-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="꺼져 있는 bearbell 무료 체험 화면. '폰을 흔들어 보세요'라는 안내와 켜기 버튼이 있어요">
-        <img src="../assets/shots/ko-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="켜져 있는 bearbell 평생 이용권 화면. 곰 주위로 소리 물결이 퍼지고 '흔들면 울려요'라고 표시돼요">
-      </div>
-      <figcaption class="small">왼쪽은 무료 체험, 오른쪽은 평생 이용권 화면이에요. 일부 문구는 다를 수 있어요.</figcaption>
-    </figure>
-
-    <section aria-labelledby="section-1">
-      <h2 id="section-1">무료로 써 보고, 필요하면 평생 이용권</h2>
-      <p>무료로는 앱 화면을 켜 둔 동안 한 번에 2분씩 울려요. 소리를 들어 보고 울림 정도를 맞춰 보는 용도예요.</p>
-      <p>평생 이용권은 한 번만 결제하면 돼요. 시간 제한이 없어지고, 화면을 끈 채 주머니에 넣고 걸어도 울려요. 대피소처럼 조용해야 하는 곳에서는 잠금화면(iPhone)이나 알림(Android)에서 바로 끄고, 나와서 다시 켜면 되죠.</p>
-      <p>어느 쪽이든 계정을 만들거나 위치 권한을 줄 필요가 없고, 데이터도 모으지 않아요.</p>
-    </section>
-
-    <section aria-labelledby="section-2">
-      <h2 id="section-2">산에 가기 전에</h2>
-      <p>이 앱은 곰을 쫓지 못해요. 사람이 있다는 걸 알리는 보조 수단이라 안전을 보장하지 않고, 실물 방울이나 곰 스프레이를 대신할 수도 없어요.</p>
-      <p>앱 방울이 정말 효과가 있는지 확인한 연구는 아직 찾지 못했어요. 산에서는 현지 안내와 안전 수칙이 먼저예요.</p>
-    </section>
-
-    <section aria-labelledby="reads-title">
-      <h2 id="reads-title">더 읽어 보기</h2>
-      <ul class="reads">
-        <li><a href="bear-bell-effect/">곰방울 효과, 정말 있을까</a><p>곰방울이 정말 도움이 되는지 일본 환경성, 미국 국립공원관리청, 관찰 연구, 지리산의 곰 주의 종을 근거로 살펴봤어요. 앱 방울의 한계도 함께 적었어요.</p></li>
+    <ul class="reads">
+        <li><a href="try/">방울 속 추가 부딪히는 모습 보기</a></li>
+        <li><a href="bear-bell-effect/">곰방울 효과, 정말 있을까</a></li>
       </ul>
-    </section>
   </div>
 </main>
 

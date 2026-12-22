@@ -95,46 +95,30 @@
   </div>
 
   <div class="path">
-    <div class="intro">
-      <p class="lede" id="guide">鈴をタップするか、つかんで振ってみてください。 <span class="touch-only">下のボタンをオンにして、スマホごと振っても鳴ります。</span></p>
-      <div id="controls">
-        <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="オフにする">振ってみる</button>
-        <fieldset class="levels">
-          <legend>鳴りやすさ</legend>
-          <div>
+    <p class="lede" id="guide"><span class="touch-only">下のボタンをオンにしてスマホを振るか、</span>鈴をタップしたり動かしたりしてみてください。</p>
+    <div id="controls">
+      <button class="shake" id="shake" type="button" hidden data-off="振ってみる" data-on="オフにする">振ってみる</button>
+      <fieldset class="levels">
+        <legend>鳴りやすさ</legend>
+        <div>
           <label><input type="radio" name="level" value="high"><span>チリンチリン</span></label>
           <label><input type="radio" name="level" value="mid" checked><span>チリン</span></label>
           <label><input type="radio" name="level" value="low"><span>静か</span></label>
-          </div>
-        </fieldset>
-      </div>
-      <p class="status" id="status" role="status" aria-live="polite" data-ready="オンになりました。スマホを振ってみてください。" data-denied="モーションへのアクセスが許可されていないため、振っても鳴りません。鈴をタップするか、つかんで動かしてみてください。" data-nosensor="モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。" data-unsupported="このブラウザでは音を出せません。" data-retry="音を準備できませんでした。もう一度押してみてください。"></p>
+        </div>
+      </fieldset>
     </div>
-
-    <section aria-labelledby="how-title">
-      <h2 id="how-title">録音は使っていません</h2>
-      <p>鈴を動かすと、中の振り子が少し遅れてついてきて、壁に当たります。その速さから、高さの違う5つの響きを重ねた音をその場で作っています。速く当たれば大きく明るい音に。そっと触れたくらいでは鳴りません。鳴りやすさを変えると振り子の大きさも変わるのは、壁とのすき間が違うからです。</p>
-    </section>
-
-    <section aria-labelledby="app-title">
-      <h2 id="app-title">山ではアプリをどうぞ</h2>
-      <p>ブラウザのセンサーはアプリより遅く、画面もつけておく必要があるので、アプリとは鳴り方が少し違います。センサーの値は音の計算にだけ使い、端末の外には送りません。</p>
-      <p class="paid-note">無料でダウンロードでき、アプリの画面を表示している間、1回2分まで鳴ります。画面を消しても鳴らせる機能と、ロック画面や通知からオフにする機能は、買い切り版に含まれます。</p>
-      <p>クマを追い払う道具ではありません。人がいることを知らせる補助手段なので、安全は保証できませんし、本物の熊鈴やクマ撃退スプレーの代わりにもなりません。</p>
-      <div class="stores">
+    <p class="status" id="status" role="status" aria-live="polite" data-ready="オンになりました。スマホを振ってみてください。" data-denied="モーションへのアクセスが許可されていないため、振っても鳴りません。鈴をタップするか、つかんで動かしてみてください。" data-nosensor="モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。" data-unsupported="このブラウザでは音を出せません。" data-retry="音を準備できませんでした。もう一度押してみてください。"></p>
+    <p>録音ではなく、振り子が壁に当たる瞬間を計算して音を出す鈴で、クマを追い払う道具ではありません。</p>
+    <p class="paid-note">アプリの画面を表示している間は無料で1回2分まで鳴り、買い切り版なら画面を消しても鳴って、ロック画面や通知からオフにできます。</p>
+    <div class="stores">
       <a class="store" data-store="ios" href="https://apps.apple.com/app/id6819491691"><b>App Store</b></a>
       <a class="store" data-store="android" href="https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&amp;referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dtry"><b>Google Play</b></a>
     </div>
-    </section>
-
-    <section aria-labelledby="reads-title">
-      <h2 id="reads-title">あわせて読みたい</h2>
-      <ul class="reads">
-        <li><a href="../">熊鈴アプリ bearbell の紹介</a><p>鳴る仕組みと、無料体験・買い切り版の内容を説明しています。</p></li>
-        <li><a href="../kumasuzu-app/">熊鈴アプリと本物の熊鈴の違い</a><p>熊鈴アプリと本物の熊鈴は何が違うのか。電池、圏外での動作、オン・オフのしやすさ、山小屋でのマナーに分けて、アプリの弱点も含めて整理しました。</p></li>
-        <li><a href="../kumasuzu-effect/">熊鈴の効果と限界</a><p>熊鈴に効果はあるのか。携帯を勧める環境省の事務所、効果に否定的な米国の国立公園局、グリズリーの観察研究をもとに、熊鈴でできることと限界をまとめました。</p></li>
+    <ul class="reads">
+        <li><a href="../">熊鈴アプリ bearbell の紹介</a></li>
+        <li><a href="../kumasuzu-app/">熊鈴アプリと本物の熊鈴の違い</a></li>
+        <li><a href="../kumasuzu-effect/">熊鈴の効果と限界</a></li>
       </ul>
-    </section>
   </div>
 </main>
 

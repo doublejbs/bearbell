@@ -47,15 +47,15 @@ h3{font-size:18px;font-weight:700;line-height:1.45}
 .sign-title{font-size:calc(100cqi / var(--sign-width));line-height:1.1;letter-spacing:-.04em}
 .sign-title span{display:block;white-space:nowrap}
 .path{min-width:0;max-width:38em}
-.intro{margin-top:22px}
+.path{margin-top:22px}
+.path > p:not(.lede,.status){margin-top:14px}
 @media (min-width:760px){
   .roadside{--column:min(380px,60vh,42vw);display:grid;grid-template-columns:minmax(0,1fr) var(--column);gap:0 clamp(40px,7vw,96px);padding-top:min(28px,4vh)}
   .signpost{--sign:100%;grid-area:1 / 2;align-self:start;position:sticky;top:min(28px,4vh)}
   .signpost::after{width:104px;height:min(120px,11vh);border-bottom-width:7px;background-size:14px 100%}
-  .path{grid-area:1 / 1}
+  .path{grid-area:1 / 1;margin-top:0}
   .plate{padding:7px;border-radius:22px}
   .face-plate{padding:22px 20px 16px;border-width:8px;border-radius:15px}
-  .intro{margin-top:0}
 }
 
 .bell{display:block;width:100%;margin-top:10px;padding:0;border:0;background:none;color:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
@@ -72,17 +72,15 @@ button.bell{cursor:pointer}
 .try .bell:enabled:active{cursor:grabbing}
 
 .lede{font-size:clamp(20px,2.1vw,26px);font-weight:700;line-height:1.5;text-wrap:pretty}
-.hint{margin-top:14px}
-.hint .shake{margin-top:14px;border:2px solid var(--black);background:var(--white);color:var(--black)}
+.path .shake{margin-top:18px;border:2px solid var(--black);background:var(--white);color:var(--black)}
 .shake,.store{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 22px;border:0;border-radius:4px;background:var(--black);color:var(--white);font:700 17px/1.2 var(--font);text-decoration:none;cursor:pointer}
 .shake:hover,.store:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
-.try .shake{width:100%;max-width:420px;margin-top:16px}
+.try .path .shake{width:100%;max-width:420px;background:var(--black);color:var(--white)}
 /* 알림 영역은 비어 있어도 숨기지 않는다. 숨기면 화면 낭독기가 새 문구를 놓칠 수 있다. */
 .status:not(:empty){margin-top:10px}
-.touch-only{display:block}
 @media not all and (pointer:coarse){.touch-only{display:none}}
 
-.levels{margin:24px 0 0;padding:0;border:0;min-width:0}
+.levels{margin:24px 0;padding:0;border:0;min-width:0}
 .levels legend{margin-bottom:6px;padding:0;font-weight:700}
 .levels div{display:flex;max-width:480px;border:2px solid var(--black);border-radius:4px;background:var(--white)}
 .levels label{position:relative;flex:1 1 auto;cursor:pointer}
@@ -97,12 +95,12 @@ button.bell{cursor:pointer}
 /* 본문: 한 단으로 읽는 글 */
 section{margin-top:56px}
 section h2{margin-bottom:12px;text-wrap:balance}
-section p + p{margin-top:1em}
+section p + p{margin-top:.8em}
+.path .reads{gap:6px;margin-top:28px}
 .reads{margin:0;padding:0;list-style:none;display:grid;gap:22px}
 .reads a{font-weight:700}
-.shots{margin:30px 0 0}
-.shots div{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:430px}
-.shots img{width:100%;height:auto;border:6px solid var(--black);border-radius:26px}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:290px;margin-top:28px}
+.shots img{width:100%;height:auto;border:5px solid var(--black);border-radius:19px}
 
 /* 글과 개인정보 페이지 */
 .reading > *{max-width:calc(38em + var(--gutter) * 2);margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)}

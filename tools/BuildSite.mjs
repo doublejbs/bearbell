@@ -55,11 +55,9 @@ const HOME = {
     desc: '폰을 흔들거나 걸으면 울리는 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.',
     h1: ['걸으면 울리는', '곰방울 앱'],
     signWidth: 6.15,
-    lede: '폰을 들고 걸으면 방울이 울려요. 산에서 사람이 있다는 걸 소리로 알리려고 만들었어요.',
-    trial: '받는 건 무료예요. 광고도 구독도 없어요.',
+    lede: '폰을 들고 걸으면 울리는 방울로, 산에서 사람이 있다는 걸 알리려고 만들었어요.',
     langLabel: '언어',
     bellLabel: '방울 울리기',
-    hint: '곰을 누르면 소리가 나요.',
     shake: '흔들어 보기',
     shakeOn: '끄기',
     noSensor: '움직임 센서가 응답하지 않아요. 대신 곰을 눌러 보세요.',
@@ -72,8 +70,7 @@ const HOME = {
     paid: '평생 이용권',
     altOff: `꺼져 있는 ${APP_NAME} 무료 체험 화면. '폰을 흔들어 보세요'라는 안내와 켜기 버튼이 있어요`,
     altOn: `켜져 있는 ${APP_NAME} 평생 이용권 화면. 곰 주위로 소리 물결이 퍼지고 '흔들면 울려요'라고 표시돼요`,
-    shotsNote: '왼쪽은 무료 체험, 오른쪽은 평생 이용권 화면이에요. 일부 문구는 다를 수 있어요.',
-    // 구조화 데이터(featureList)에만 쓴다. 검색에 등록된 문구라 바꾸지 않고, 아래 본문이 이 내용을 모두 담는다. true 는 평생 이용권 기능.
+    // 구조화 데이터(featureList)에만 쓴다. 검색에 등록된 문구라 바꾸지 않는다. true 는 평생 이용권 기능.
     features: [
       ['움직임에 맞춰 울려요'],
       ['울림 정도 3단계'],
@@ -81,20 +78,8 @@ const HOME = {
       ['잠금화면이나 알림에서 끄고 켜기', true],
       ['위치 권한도 계정도 필요 없어요'],
     ],
-    sections: [
-      ['세게 흔들면 크게 울려요', [
-        '폰이 움직이면 방울 속 추가 벽에 부딪히는 순간을 계산해서 소리를 내요. 살살 흔들면 작게 울리고요. 얼마나 잘 울릴지는 짤랑짤랑, 딸랑, 조용히 중에서 고르세요. 걸음걸이나 폰을 넣는 자리에 따라 맞는 게 다르거든요.',
-      ]],
-      ['무료로 써 보고, 필요하면 평생 이용권', [
-        '무료로는 앱 화면을 켜 둔 동안 한 번에 2분씩 울려요. 소리를 들어 보고 울림 정도를 맞춰 보는 용도예요.',
-        '평생 이용권은 한 번만 결제하면 돼요. 시간 제한이 없어지고, 화면을 끈 채 주머니에 넣고 걸어도 울려요. 대피소처럼 조용해야 하는 곳에서는 잠금화면(iPhone)이나 알림(Android)에서 바로 끄고, 나와서 다시 켜면 되죠.',
-        '어느 쪽이든 계정을 만들거나 위치 권한을 줄 필요가 없고, 데이터도 모으지 않아요.',
-      ]],
-      ['산에 가기 전에', [
-        '이 앱은 곰을 쫓지 못해요. 사람이 있다는 걸 알리는 보조 수단이라 안전을 보장하지 않고, 실물 방울이나 곰 스프레이를 대신할 수도 없어요.',
-        '앱 방울이 정말 효과가 있는지 확인한 연구는 아직 찾지 못했어요. 산에서는 현지 안내와 안전 수칙이 먼저예요.',
-      ]],
-    ],
+    paidNote: '무료로는 앱 화면을 켠 채 한 번에 2분씩 울리고, 평생 이용권이 있으면 화면을 꺼도 울리고 잠금화면이나 알림에서 끄고 켤 수 있어요.',
+    notice: '곰을 쫓지는 못하고, 사람이 있다는 걸 알리는 보조 수단이에요.',
     readsTitle: '더 읽어 보기',
     privacy: '개인정보처리방침',
     support: '문의',
@@ -104,11 +89,9 @@ const HOME = {
     desc: 'A bear bell app for your phone. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.',
     h1: ['A bear bell app', 'for your phone'],
     signWidth: 6.6,
-    lede: 'Carry your phone as you walk and it rings like a bell. I made it so the sound tells others on the trail that a person is nearby.',
-    trial: 'Free to download. No ads, no subscription.',
+    lede: 'It rings as you walk with your phone, and I made it to let others on the trail know someone is there.',
     langLabel: 'Language',
     bellLabel: 'Ring the bell',
-    hint: 'Tap the bear to hear it.',
     shake: 'Try shaking',
     shakeOn: 'Turn off',
     noSensor: 'No motion data is coming in. Tap the bear to hear it.',
@@ -121,7 +104,6 @@ const HOME = {
     paid: 'Lifetime unlock',
     altOff: `${APP_NAME} free trial, turned off, showing Shake your phone and the Turn on button`,
     altOn: `${APP_NAME} with the lifetime unlock, turned on, showing Shake to ring with sound waves around the bear`,
-    shotsNote: 'Left: free trial. Right: lifetime unlock. Some wording may differ.',
     features: [
       ['Rings with your movement'],
       ['Three ringing levels'],
@@ -129,20 +111,8 @@ const HOME = {
       ['On and off without opening the app', true],
       ['No location access, no account'],
     ],
-    sections: [
-      ['Shake harder, ring louder', [
-        'As your phone moves, the app works out when a clapper would hit the wall of a bell and makes the sound at that moment. Move gently and it stays soft. You choose how easily it rings: Jingle, Ding or Quiet. The right one depends on your stride and where you carry your phone.',
-      ]],
-      ['Free to try, one payment to keep going', [
-        'The free version rings for 2 minutes at a time while the app is on screen. Use that to hear it and pick a level.',
-        'The lifetime unlock is a single payment. The time limit goes away, and the bell keeps ringing with the screen off and the phone in your pocket. When a mountain hut calls for quiet, turn it off from the Lock Screen (iPhone) or the notification (Android), then back on when you leave.',
-        'Either way there’s no account to create, no location access to grant, and no data collected.',
-      ]],
-      ['Before you head out', [
-        'This app doesn’t repel bears. It’s an aid that lets others know a person is there. It can’t guarantee your safety, and it doesn’t replace a physical bell or bear spray.',
-        'I haven’t found a study that tested whether a bell app works. Local guidance and safety rules come first.',
-      ]],
-    ],
+    paidNote: 'The free version rings for 2 minutes at a time while the app is on screen, and the lifetime unlock adds ringing with the screen off and Lock Screen or notification controls.',
+    notice: 'It’s an aid that lets others know a person is there, and it doesn’t repel bears.',
     readsTitle: 'Read more',
     privacy: 'Privacy policy',
     support: 'Support',
@@ -152,11 +122,9 @@ const HOME = {
     desc: 'スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。',
     h1: ['歩くと鳴る', '熊鈴アプリ'],
     signWidth: 4.95,
-    lede: 'スマホを持って歩くと、鈴が鳴ります。人がいることを、山で音で知らせられるように作りました。',
-    trial: 'ダウンロードは無料で、広告もサブスクもありません。',
+    lede: 'スマホを持って歩くと鳴る鈴で、山で人がいることを知らせるために作りました。',
     langLabel: '言語',
     bellLabel: '鈴を鳴らす',
-    hint: 'クマをタップすると鳴ります。',
     shake: '振ってみる',
     shakeOn: 'オフにする',
     noSensor: 'モーションセンサーの値を受け取れません。クマをタップして聞いてみてください。',
@@ -169,7 +137,6 @@ const HOME = {
     paid: '買い切り版',
     altOff: `オフの状態の ${APP_NAME} の無料体験画面。「スマホを振ってみてください」という案内と「オンにする」ボタンがあります`,
     altOn: `オンの状態の ${APP_NAME} の買い切り版の画面。クマのまわりに音の波が広がり「振ると鳴ります」と表示されています`,
-    shotsNote: '左は無料体験、右は買い切り版の画面です。一部の文言は異なる場合があります。',
     features: [
       ['動きに合わせて鳴ります'],
       ['鳴りやすさは3段階'],
@@ -177,20 +144,8 @@ const HOME = {
       ['ロック画面や通知からオン・オフ', true],
       ['位置情報もアカウントも不要'],
     ],
-    sections: [
-      ['強く振れば、大きく鳴ります', [
-        'スマホの動きから、鈴の中の振り子が壁に当たる瞬間を計算して音を出しています。そっと動かせば音も小さめです。鳴りやすさは、チリンチリン、チリン、静かの3段階。歩き方やスマホを入れる場所によって合うものが違うので、試しながら選んでください。',
-      ]],
-      ['まずは無料で。続けて使うなら買い切り版', [
-        '無料では、アプリの画面を表示している間、1回2分まで鳴ります。音を聞いて、鳴りやすさを決めるのに使ってください。',
-        '買い切り版は一度の購入で時間の制限がなくなり、画面を消してポケットに入れたまま歩いても鳴ります。山小屋など静かにしたい場所では、ロック画面（iPhone）や通知（Android）からすぐオフにして、外に出たらまたオンにできます。',
-        'どちらもアカウント登録や位置情報の許可はいりません。データも集めていません。',
-      ]],
-      ['山へ行く前に', [
-        'このアプリでクマを追い払うことはできません。人がいることを知らせる補助手段で、安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにもなりません。',
-        'アプリの鈴に効果があるかを確かめた研究は、まだ見つかっていません。山では現地の案内と安全ルールを優先してください。',
-      ]],
-    ],
+    paidNote: '無料ではアプリの画面を表示している間、1回2分まで鳴り、買い切り版なら画面を消しても鳴って、ロック画面や通知からオン・オフできます。',
+    notice: 'クマを追い払うものではなく、人がいることを知らせる補助手段です。',
     readsTitle: 'あわせて読みたい',
     privacy: 'プライバシーポリシー',
     support: 'サポート',
@@ -206,18 +161,13 @@ const TRY = {
     desc: '설치 없이 울려 보는 곰방울이에요. 방울을 누르거나 끌거나 폰을 흔들면 속의 추가 벽에 부딪히고, 그 순간을 계산해 소리를 만들어요.',
     h1: ['흔들면 울려요'],
     signWidth: 6.15,
-    lede: '방울을 콕 누르거나 잡고 흔들어 보세요.',
-    ledeTouch: '아래 버튼을 켜고 폰을 통째로 흔들어도 돼요.',
+    lede: '<span class="touch-only">아래 버튼을 켜고 폰을 흔들거나, </span>방울을 누르거나 잡고 흔들어 보세요.',
     shakeDenied: '동작 접근을 허용하지 않아서 흔들기는 못 써요. 방울을 누르거나 끌면 울려요.',
     noSensor: '움직임 센서가 응답하지 않아요. 대신 방울을 누르거나 끌어 보세요.',
     levelTitle: '울림 정도',
     levels: ['짤랑짤랑', '딸랑', '조용히'],
-    howTitle: '녹음한 소리가 아니에요',
-    how: '방울을 움직이면 안에 매달린 추가 한발 늦게 따라오다 벽에 부딪혀요. 그 속도를 계산해서 높이가 다른 다섯 음을 그때그때 겹쳐 울려요. 빠르면 크고 밝은 소리가 나고, 살짝 닿기만 하면 소리가 안 나요. 울림 정도를 바꿀 때 그림 속 추가 커졌다 작아졌다 하는 건 벽과의 간격이 달라져서예요.',
-    appTitle: '산에서는 앱으로',
-    limit: '브라우저 센서는 앱보다 느리고 화면도 켜 둬야 해서, 앱과는 느낌이 조금 달라요. 센서 값은 소리를 계산할 때만 쓰고 기기 밖으로 보내지 않아요.',
-    paidNote: '앱은 무료로 받을 수 있고, 화면을 켜 두면 한 번에 2분씩 울려요. 화면이 꺼져도 울리기, 잠금화면이나 알림에서 끄기는 평생 이용권에 들어 있어요.',
-    safety: '곰을 쫓는 도구는 아니에요. 사람이 있다는 걸 알리는 보조 수단이라 안전을 보장하지 못하고, 실물 방울이나 곰 스프레이를 대신할 수도 없어요.',
+    how: '녹음이 아니라 방울 속 추가 벽에 부딪히는 순간을 계산해 소리를 내고, 곰을 쫓는 도구는 아니에요.',
+    paidNote: '앱 화면을 켜 두면 무료로 한 번에 2분씩 울리고, 화면이 꺼져도 울리기와 잠금화면이나 알림에서 끄기는 평생 이용권 기능이에요.',
     readLabel: '브라우저에서 방울 울려 보기',
   },
   en: {
@@ -225,18 +175,13 @@ const TRY = {
     desc: 'A bear bell you can ring without installing anything. Tap it, drag it or shake your phone. The page works out when the clapper hits the wall and makes the sound right then.',
     h1: ['Shake to ring'],
     signWidth: 5.95,
-    lede: 'Tap the bell, or grab it and give it a good shake.',
-    ledeTouch: 'You can also turn on the button below and shake the whole phone.',
+    lede: 'Tap the bell, or grab it and shake it<span class="touch-only">, or turn on the button below and shake your phone</span>.',
     shakeDenied: 'Shaking needs motion access, which wasn’t allowed. Tapping or dragging the bell still works.',
     noSensor: 'No motion data is coming in. Tap or drag the bell instead.',
     levelTitle: 'Ringing level',
     levels: ['Jingle', 'Ding', 'Quiet'],
-    howTitle: 'This isn’t a recording',
-    how: 'Move the bell and the clapper inside lags behind, then hits the wall. The page works out how fast it hit and builds the sound on the spot from five tones. A fast hit is loud and bright. A light touch makes no sound at all. When you switch levels the clapper changes size, because the gap between it and the wall has changed.',
-    appTitle: 'On the trail, use the app',
-    limit: 'Browser sensors are slower than the app’s and only work with the screen on, so the app feels a little different. Sensor readings are used to work out the sound and never leave your device.',
-    paidNote: 'The app is free to download and rings for 2 minutes at a time while it’s on screen. Ringing with the screen off and turning it off from the Lock Screen or notification come with the lifetime unlock.',
-    safety: 'It doesn’t repel bears. It’s an aid that lets others know a person is there. It can’t guarantee your safety, and it doesn’t replace a physical bell or bear spray.',
+    how: 'Each ring is worked out as the clapper hits the wall, not played from a recording, and it doesn’t repel bears.',
+    paidNote: 'The free app rings for 2 minutes at a time while it’s on screen, and the lifetime unlock adds ringing with the screen off and Lock Screen or notification controls.',
     readLabel: 'Ring the bell in your browser',
   },
   ja: {
@@ -244,18 +189,13 @@ const TRY = {
     desc: 'インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。',
     h1: ['振ると鳴ります'],
     signWidth: 6.8,
-    lede: '鈴をタップするか、つかんで振ってみてください。',
-    ledeTouch: '下のボタンをオンにして、スマホごと振っても鳴ります。',
+    lede: '<span class="touch-only">下のボタンをオンにしてスマホを振るか、</span>鈴をタップしたり動かしたりしてみてください。',
     shakeDenied: 'モーションへのアクセスが許可されていないため、振っても鳴りません。鈴をタップするか、つかんで動かしてみてください。',
     noSensor: 'モーションセンサーの値を受け取れません。鈴をタップするか、つかんで動かしてみてください。',
     levelTitle: '鳴りやすさ',
     levels: ['チリンチリン', 'チリン', '静か'],
-    howTitle: '録音は使っていません',
-    how: '鈴を動かすと、中の振り子が少し遅れてついてきて、壁に当たります。その速さから、高さの違う5つの響きを重ねた音をその場で作っています。速く当たれば大きく明るい音に。そっと触れたくらいでは鳴りません。鳴りやすさを変えると振り子の大きさも変わるのは、壁とのすき間が違うからです。',
-    appTitle: '山ではアプリをどうぞ',
-    limit: 'ブラウザのセンサーはアプリより遅く、画面もつけておく必要があるので、アプリとは鳴り方が少し違います。センサーの値は音の計算にだけ使い、端末の外には送りません。',
-    paidNote: '無料でダウンロードでき、アプリの画面を表示している間、1回2分まで鳴ります。画面を消しても鳴らせる機能と、ロック画面や通知からオフにする機能は、買い切り版に含まれます。',
-    safety: 'クマを追い払う道具ではありません。人がいることを知らせる補助手段なので、安全は保証できませんし、本物の熊鈴やクマ撃退スプレーの代わりにもなりません。',
+    how: '録音ではなく、振り子が壁に当たる瞬間を計算して音を出す鈴で、クマを追い払う道具ではありません。',
+    paidNote: 'アプリの画面を表示している間は無料で1回2分まで鳴り、買い切り版なら画面を消しても鳴って、ロック画面や通知からオフにできます。',
     readLabel: 'ブラウザで鈴を鳴らしてみる',
   },
 };
@@ -654,7 +594,7 @@ const renderFooter = ({ lang, base }) => `<footer>
 </footer>`;
 
 const renderReads = (links) => `<ul class="reads">
-${links.map(({ href, label, text }) => `        <li><a href="${href}">${label}</a><p>${text}</p></li>`).join('\n')}
+${links.map(({ href, label, text }) => `        <li><a href="${href}">${label}</a>${text ? `<p>${text}</p>` : ''}</li>`).join('\n')}
       </ul>`;
 
 // 일본어는 띄어 쓰지 않으므로 줄을 빈칸 없이 잇는다
@@ -669,11 +609,6 @@ const renderSign = ({ lang, lines, width, picture }) => `<div class="signpost">
       </div>
     </div>
   </div>`;
-
-const renderSection = (id, title, paragraphs) => `<section aria-labelledby="${id}">
-      <h2 id="${id}">${title}</h2>
-${paragraphs.map((text) => `      <p>${text}</p>`).join('\n')}
-    </section>`;
 
 const PUBLISHER = { '@type': 'Organization', name: OPERATOR, url: SITE_URL };
 
@@ -719,15 +654,15 @@ const renderHome = (lang) => {
     publisher: PUBLISHER,
   });
 
-  const [sound, ...rest] = t.sections.map(([title, paragraphs], index) => renderSection(`section-${index}`, title, paragraphs));
+  const reads = [
+    { href: 'try/', label: t.tryLink },
+    ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
+      href: `${article.slug}/`,
+      label: article.headline,
+    })),
+  ];
 
-  const reads = ARTICLES.filter((article) => article.lang === lang).map((article) => ({
-    href: `${article.slug}/`,
-    label: article.headline,
-    text: article.desc,
-  }));
-
-  return `${renderHead({ lang, base, title: t.title, desc: t.desc, url, canonical: url, ogType: 'website', ogAlt: t.ogAlt, extra: `${alternates}\n${jsonLd}\n<noscript><style>.hint{display:none}</style></noscript>` })}
+  return `${renderHead({ lang, base, title: t.title, desc: t.desc, url, canonical: url, ogType: 'website', ogAlt: t.ogAlt, extra: `${alternates}\n${jsonLd}` })}
 <body>
 ${renderHeader({ lang, base, isHome: true })}
 
@@ -742,33 +677,19 @@ ${renderHeader({ lang, base, isHome: true })}
   })}
 
   <div class="path">
-    <div class="intro">
-      <p class="lede">${t.lede}</p>
-      <div class="hint" id="controls">
-        <p>${t.hint} <a href="try/">${t.tryLink}</a></p>
-        ${renderShakeButton(t)}
-      </div>
-      ${renderStatus(t)}
-      ${renderStores(campaign)}
-      <p class="small">${t.trial}</p>
+    <p class="lede">${t.lede}</p>
+    <p>${t.paidNote}</p>
+    <p>${t.notice}</p>
+    <div id="controls">
+      ${renderShakeButton(t)}
     </div>
-
-    ${sound}
-
-    <figure class="shots">
-      <div>
-        <img src="${base}assets/shots/${lang}-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="${esc(t.altOff)}">
-        <img src="${base}assets/shots/${lang}-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="${esc(t.altOn)}">
-      </div>
-      <figcaption class="small">${t.shotsNote}</figcaption>
-    </figure>
-
-    ${rest.join('\n\n    ')}
-
-    <section aria-labelledby="reads-title">
-      <h2 id="reads-title">${t.readsTitle}</h2>
-      ${renderReads(reads)}
-    </section>
+    ${renderStatus(t)}
+    ${renderStores(campaign)}
+    <div class="shots">
+      <img src="${base}assets/shots/${lang}-off.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="${esc(t.altOff)}">
+      <img src="${base}assets/shots/${lang}-on.jpg" width="660" height="1298" loading="lazy" decoding="async" alt="${esc(t.altOn)}">
+    </div>
+    ${renderReads(reads)}
   </div>
 </main>
 
@@ -828,11 +749,10 @@ const renderTry = (lang) => {
   });
 
   const reads = [
-    { href: '../', label: ARTICLE_UI[lang].about, text: ARTICLE_UI[lang].aboutText },
+    { href: '../', label: ARTICLE_UI[lang].about },
     ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
       href: `../${article.slug}/`,
       label: article.headline,
-      text: article.desc,
     })),
   ];
 
@@ -851,34 +771,21 @@ ${renderHeader({ lang, base, pairedPath: 'try/' })}
   })}
 
   <div class="path">
-    <div class="intro">
-      <p class="lede" id="guide">${t.lede} <span class="touch-only">${t.ledeTouch}</span></p>
-      <div id="controls">
-        ${renderShakeButton(t)}
-        <fieldset class="levels">
-          <legend>${t.levelTitle}</legend>
-          <div>
+    <p class="lede" id="guide">${t.lede}</p>
+    <div id="controls">
+      ${renderShakeButton(t)}
+      <fieldset class="levels">
+        <legend>${t.levelTitle}</legend>
+        <div>
 ${levels.join('\n')}
-          </div>
-        </fieldset>
-      </div>
-      ${renderStatus(t)}
+        </div>
+      </fieldset>
     </div>
-
-    ${renderSection('how-title', t.howTitle, [t.how])}
-
-    <section aria-labelledby="app-title">
-      <h2 id="app-title">${t.appTitle}</h2>
-      <p>${t.limit}</p>
-      <p class="paid-note">${t.paidNote}</p>
-      <p>${t.safety}</p>
-      ${renderStores('try')}
-    </section>
-
-    <section aria-labelledby="reads-title">
-      <h2 id="reads-title">${t.readsTitle}</h2>
-      ${renderReads(reads)}
-    </section>
+    ${renderStatus(t)}
+    <p>${t.how}</p>
+    <p class="paid-note">${t.paidNote}</p>
+    ${renderStores('try')}
+    ${renderReads(reads)}
   </div>
 </main>
 
