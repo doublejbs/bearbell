@@ -35,33 +35,42 @@ const BEAR_NOTICES = {
   ja: /クマを追い払う(ものではなく|道具ではありません)/,
 };
 
-// 검색어에 맞춰 더한 글 3편. 곰 고지는 '사람이 있다는 걸 알린다'와 '곰을 쫓지 않는다'가 한 문장에 있어야 한다
-const SEARCH_ARTICLES = [
-  {
-    path: 'ko/bear-bell-app/',
+// 검색어에 맞춰 더한 글이 지킬 것. 곰 고지는 '사람이 있다는 걸 알린다'와 '곰을 쫓지 않는다'가 한 문장에 있어야 한다
+const SEARCH_RULES = {
+  ko: {
     notice: /사람이 있다는 걸 알리[^.]*곰을 쫓는 도구가 아니에요/,
     paid: '평생 이용권',
-    screenOff: /화면이 꺼|화면을 끄/,
+    screenOff: /화면이 꺼|화면을 [끄꺼]/,
     remote: /잠금화면|알림/,
     limit: '2분',
   },
-  {
-    path: 'en/bear-bell-app/',
-    notice: /know a person is there[^.]*neither repels bears/,
+  en: {
+    notice: /know a person is there[^.]*(?:neither repels|doesn’t repel) bears/,
     paid: 'lifetime unlock',
-    screenOff: /screen off/i,
+    screenOff: /screen(?:\s+(?:is|turns|goes))?\s+off/i,
     remote: /Lock Screen|notification/i,
     limit: '2 minutes',
   },
-  {
-    path: 'ja/kumasuzu-urusai/',
+  ja: {
     notice: /人がいることを知らせる[^。]*クマを追い払う道具ではありません/,
     paid: '買い切り版',
-    screenOff: /画面を消し|画面オフ/,
+    screenOff: /画面を消し|画面が消え|画面オフ/,
     remote: /ロック画面|通知/,
     limit: '2分',
   },
-];
+};
+
+const SEARCH_ARTICLES = [
+  'ko/bear-bell-app/',
+  'en/bear-bell-app/',
+  'ja/kumasuzu-urusai/',
+  'ja/kumasuzu-tsukekata/',
+  'ko/bear-bell-manners/',
+  'en/bear-bell-etiquette/',
+].map((path) => ({ path, ...SEARCH_RULES[path.split('/')[0]] }));
+
+// 홈 3 + 체험 3 + 글 10 + 개인정보 1
+const SITEMAP_COUNT = 17;
 
 const PRICE =
   /[₩¥￥$€]\s?[\d０-９]|(?:USD|KRW|JPY)\s?\d|[\d０-９][\d０-９,.，．]*\s?(?:(?:천|만|千|万)?\s?(?:원|円)|(?:won|yen|USD|KRW|JPY)\b)/i;
@@ -175,8 +184,12 @@ test('소리를 못 내는 때의 안내가 미지원과 일시 실패로 나뉘
 
 const articleFiles = siteFiles.filter((path) => /^(ko|en|ja)\/(?!try\/)[^/]+\/index\.html$/.test(path));
 
-test('검색어에 맞춘 글 3편의 파일이 있고 사이트맵에 주소가 있다', () => {
+test('검색어에 맞춘 글의 파일이 있고 사이트맵에 주소가 있다', () => {
   const sitemap = read('sitemap.xml');
+  const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+
+  assert.equal(urls.length, SITEMAP_COUNT);
+  assert.equal(new Set(urls).size, SITEMAP_COUNT);
 
   SEARCH_ARTICLES.forEach(({ path }) => {
     assert.ok(existsSync(join(ROOT, path, 'index.html')), path);

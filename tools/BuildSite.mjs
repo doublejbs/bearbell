@@ -329,6 +329,48 @@ const ARTICLES = [
       <p>앱 방울의 효과를 검증한 연구는 찾지 못했어요. ${APP_NAME}은 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수도 없어요.</p>`,
   },
   {
+    lang: 'ko',
+    slug: 'bear-bell-manners',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '곰방울, 언제 끄고 언제 울릴까',
+    h1: '곰방울, 언제&nbsp;끄고 언제&nbsp;울릴까',
+    desc: '곰방울이 시끄럽다는 말을 듣지 않으려면 어디서 꺼야 할까요? 진짜 방울의 소리를 막는 법, 앱을 끄는 법, 다시 울려야 하는 곳을 적었어요.',
+    sources: ['env', 'yellowstone', 'jirisan'],
+    body: `
+      <p class="lead">대피소, 야영장, 버스에서는 곰방울을 꺼 주세요. 사람이 많은 탐방로 입구나 정상에서도 끄는 게 예의예요. 한적한 길로 들어서기 전에 다시 울리면 돼요. 곰방울은 사람이 있다는 걸 알리는 용도이지 곰을 쫓는 도구가 아니에요.</p>
+
+      <h2>곰방울을 꺼야 하는 곳</h2>
+      <ul>
+        <li>대피소와 야영장. 일찍 자는 사람도 있고 낮에 쉬는 사람도 있어요. 도착하면 바로 끄고, 아침에도 숙소나 텐트에서 멀어질 때까지는 울리지 마세요.</li>
+        <li>버스와 기차. 가만히 앉아 있어도 차가 흔들리거나 배낭을 옮길 때 울려요. 타기 전에 꺼 두세요.</li>
+        <li>붐비는 탐방로 입구와 정상. 쉬는 사람이 많아서 방울 소리가 거슬리기 쉬워요. 이른 아침이라 사람이 드물고 근처에 쉬는 사람도 없다면 입구에서부터 울려도 괜찮아요.</li>
+      </ul>
+      <p>대피소나 국립공원에서 따로 안내하는 내용이 있으면 그 안내를 따르세요.</p>
+
+      <h2>진짜 곰방울 소리를 막는 법</h2>
+      <p>대피소에서 묵는 산행이 잦다면 소리를 막는 장치가 있는 방울이 편해요. 자석으로 추를 붙잡아 두거나 덮개를 씌우는 방식이라 배낭에 단 채로 끌 수 있어요.</p>
+      <p>그런 장치가 없으면 추가 움직이지 않게 손수건으로 감싸세요. 그래도 소리가 나면 배낭에서 떼어 옷 사이에 넣어 두면 돼요. 배낭 바깥에 매달아 두면 걸을 때마다 울려요.</p>
+
+      <h2>앱 방울을 끄는 법</h2>
+      <p>곰방울 앱 ${APP_NAME}은 앱 화면의 버튼으로 꺼요. 이 버튼은 무료로도 쓸 수 있어요. 다만 앱 화면을 켜 둔 동안에만, 한 번에 2분까지 울려요.</p>
+      <p>평생 이용권이 있으면 화면이 꺼져도 울려요. 이때는 앱을 열지 않고 iPhone은 잠금화면에서, Android는 알림에서 끄고 켤 수 있어요.</p>
+      <p>울림 정도를 '조용히'로 바꿔도 소리가 완전히 사라지지는 않아요. 짤랑짤랑이나 딸랑보다 덜 울릴 뿐이에요. 대피소나 버스에서는 앱을 끄세요.</p>
+
+      <h2>껐으면 다시 켜야 해요</h2>
+      <p>꺼 둔 방울은 잊기 쉬워요. 대피소나 야영장에서 멀어지면 잠깐 멈춰서 방울이 울리는지 확인하세요. 앱은 켠 다음 폰을 가볍게 흔들어 소리가 나는지 들어 보면 돼요.</p>
+
+      <h2>곰방울을 울려야 하는 곳</h2>
+      <p>주위에 사람이 없는 산길에서는 마음 편히 울리세요. ${cite('env', '일본 환경성의 주부 지역 사무소')}는 국립공원에서 야외 활동을 할 때 방울이나 라디오처럼 소리 나는 물건을 가지고 다니라고 권해요. 사람이 다가간다는 걸 곰에게 알려서 갑자기 마주치지 않으려는 거예요.</p>
+      <p>앞이 안 보이는 모퉁이나 수풀 사이를 지날 때는 목소리도 함께 내세요. 계곡 옆에서는 방울 소리가 물소리에 묻히기 쉬워요. ${cite('yellowstone', '옐로스톤 국립공원의 조사 글')}은 급류 옆이나 울창한 숲, 바람이 세거나 비가 많이 올 때는 방울이 갑작스러운 만남을 막는 데 효과적이지 않다고 봐요. 이런 곳에서는 손뼉을 치거나 일행과 조금 크게 이야기하며 지나가세요.</p>
+      <p>지리산 종주 능선에는 국립공원공단이 설치한 ${cite('jirisan', '곰 주의 종')}도 있어요. 이른 아침이나 저녁, 앞이 잘 보이지 않을 때, 주위에 사람이 없을 때 울리는 종이에요.</p>
+      <p>다른 등산객과 스쳐 지나갈 때는 방울을 잠깐 손으로 쥐어도 좋아요. 앞이 안 보이는 길이라면 쥐지 말고 그대로 울리세요.</p>
+
+      <h2>방울만 믿지는 마세요</h2>
+      <p>방울을 울려도 곰을 만날 수 있어요. 혼자 다니지 말고 정해진 탐방로로만 걸으세요. 진짜 방울과 앱이 어떻게 다른지는 <a href="../bear-bell-app/">곰방울 앱과 진짜 곰방울을 비교한 글</a>에 적었어요.</p>
+      <p>앱 방울의 효과를 검증한 연구는 찾지 못했어요. 소리가 어디까지 들리는지, 배터리가 얼마나 닳는지도 재 보지 않았어요. ${APP_NAME}은 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수 없어요.</p>`,
+  },
+  {
     lang: 'ja',
     slug: 'kumasuzu-app',
     published: '2026-12-22',
@@ -474,6 +516,46 @@ const ARTICLES = [
       <p>アプリの鈴については、効果を検証した研究が見つかりませんでした。音がどこまで届くかも、電池がどのくらい減るかも測定していません。${APP_NAME} は安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。</p>`,
   },
   {
+    lang: 'ja',
+    slug: 'kumasuzu-tsukekata',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: '熊鈴の付け方と付ける位置',
+    desc: '熊鈴はどこに付けると鳴りやすいのか。ザックのショルダーハーネス、横や下、腰ベルトの違いと、鳴らないときの直し方、アプリを使うときのスマホの位置をまとめました。',
+    sources: ['env', 'yellowstone'],
+    body: `
+      <p class="lead">熊鈴は、ザックの外側の、歩くと揺れる位置にぶら下げます。手の届く場所なら、山小屋などですぐに止められます。どこに付けても、熊鈴は人がいることを知らせるもので、クマを追い払う道具ではありません。</p>
+
+      <h2>熊鈴は揺れないと鳴りません</h2>
+      <p>熊鈴は、中の振り子が内側に当たって鳴ります。鈴が揺れなければ振り子も動きません。カラビナやひもで外側に付け、鈴の下と周りを少し空けておきます。</p>
+      <p>ひもが長すぎると、木の枝や岩に引っかかることがあります。付けたら軽く引いて、外れないことも確かめてください。</p>
+
+      <h2>付ける位置ごとの違い</h2>
+      <ul>
+        <li>ショルダーハーネス。胸の前なので手が届き、止めるのも鳴らすのも簡単です。体に当たって揺れにくいときは、付ける高さを変えてみてください。耳に近いので、音が気になる人もいます。</li>
+        <li>ザックの横や下。周りに当たるものが少なければ、よく揺れます。ただし、背負ったままでは手が届きにくく、止めるにはザックを下ろすことになります。</li>
+        <li>腰ベルト。手が届きやすい位置です。腕や上着の裾が当たると揺れが止まるので、少し横にずらして調整します。</li>
+      </ul>
+      <p>どの位置がいちばん効果的かは測定していません。歩き方やザックの形でも変わるので、実際に背負って歩き、鳴り方と止めやすさで選んでください。</p>
+
+      <h2>付けたのに鳴らないとき</h2>
+      <p>まず、鈴が体やザックに密着していないか見てください。ザックのポケットや雨ぶたの中に入れた鈴も、揺れる余裕がなく、音もこもります。外側に出して、ぶら下がる形に付け直します。消音機能付きの鈴なら、消音のままになっていないかも確かめましょう。</p>
+      <p>ゆっくり歩いているときや立ち止まっているときは、揺れが小さいので鳴りにくくなります。急な登りでゆっくり歩くときや、人のいない場所で立ち止まるときは、手で鈴を鳴らしたり、声を出したりして補ってください。</p>
+
+      <h2>アプリを使うときのスマホの位置</h2>
+      <p>熊鈴アプリの ${APP_NAME} は、スマホの動きから振り子が当たる瞬間を計算して音を出します。本物の鈴と同じで、よく揺れる場所に入れるほど鳴りやすくなります。体にぴったり付くポケットで鳴りにくいときは、歩くと揺れるポケットやサコッシュに移してみてください。落とさないよう、口の閉まるところに入れてください。</p>
+      <p>鳴りやすさは「チリンチリン」「チリン」「静か」の3段階です。揺れの小さい場所に入れるなら「チリンチリン」、鳴りすぎるなら「チリン」や「静か」に変えて合わせます。</p>
+      <p>ポケットに入れて画面を消したまま鳴らすには、買い切り版が必要です。買い切り版では、iPhone はロック画面、Android は通知からもオン・オフできます。無料ではアプリの画面を表示している間だけ、1回2分まで鳴ります。</p>
+      <p>布に包まれると音が小さく聞こえることがあります。音がどこまで届くかは測定していないので、入れる場所を決めたら、少し離れた人に聞こえるか確かめてください。</p>
+
+      <h2>止める場所も決めておきます</h2>
+      <p>山小屋やテント場、電車やバスの中では鈴を止めます。消音のしかたと、また鳴らすタイミングは<a href="../kumasuzu-urusai/">熊鈴の消音方法とマナー</a>にまとめています。</p>
+
+      <h2>付け方を工夫しても限界はあります</h2>
+      <p>${cite('env', '環境省の中部地方環境事務所')}は、鈴やラジオなど音の鳴るものを持つことに加えて、周囲に気を配り、単独行動を避けるよう呼びかけています。${cite('yellowstone', 'イエローストーン国立公園の調査記事')}では、急流のそばや深い森、強風や大雨のときは、鈴は不意の遭遇を防ぐのに効果的ではないとされています。こうした場所では、声や手拍子も使ってください。</p>
+      <p>アプリの鈴の効果を検証した研究は見つかりませんでした。${APP_NAME} は安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。</p>`,
+  },
+  {
     lang: 'en',
     slug: 'do-bear-bells-work',
     published: '2026-12-22',
@@ -574,6 +656,48 @@ const ARTICLES = [
         <li>Where bear spray is recommended, carry it within reach and know how to use it.</li>
       </ul>
       <p>We have not found any study that tested whether a bell app works. ${APP_NAME} does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
+  },
+  {
+    lang: 'en',
+    slug: 'bear-bell-etiquette',
+    published: '2026-12-23',
+    modified: '2026-12-23',
+    headline: 'Bear bell etiquette: when to ring it and when to silence it',
+    h1: 'Bear bell etiquette: <span style="display:inline-block">when to ring it and when to silence it</span>',
+    desc: 'Bear bells can be annoying at a campground or on a shuttle. Here is where to silence one, how to do it with a real bell or an app, and when to ring it again.',
+    sources: ['nps', 'glacier', 'yellowstone'],
+    body: `
+      <p class="lead">Silence your bear bell at campgrounds, on shuttles, and at crowded trailheads and summits. Start it again before you head onto a quieter stretch of trail. A bell only lets others know a person is there, and it doesn’t repel bears, so keep using your voice as well.</p>
+
+      <h2>Where to silence a bear bell</h2>
+      <p>A bell rings with every step, and the people around you can’t turn it off. That is why some hikers find bear bells annoying. These are the places where it matters most:</p>
+      <ul>
+        <li>Campgrounds. Some people go to bed early and others nap in the afternoon. Silence the bell when you arrive, and in the morning wait until you’re well away from the tents.</li>
+        <li>Shuttles and buses. Even when you sit still, the bell rings each time the bus sways or you move your pack. Silence it before you board.</li>
+        <li>Crowded trailheads and summits. People stop here to rest, and a bell is hard to ignore. If it’s early, few people are around and nobody is resting nearby, it’s fine to start ringing at the trailhead.</li>
+      </ul>
+      <p>If the park or campground has posted its own instructions, follow those.</p>
+
+      <h2>How to silence a real bell</h2>
+      <p>If you often camp, a bell with a built-in silencer saves you trouble. Some use a magnet to hold the clapper and others have a cover, so the bell can stay on your pack.</p>
+      <p>Without one, wrap the bell in a bandana so the clapper can’t move. If it still rings, take it off and pack it between soft clothes. Left hanging on the outside, it will ring as you walk.</p>
+
+      <h2>How to turn off a bell app</h2>
+      <p>${APP_NAME}, our bear bell app, turns off with a button in the app, and that button works in the free version too. The free version rings only while the app is on screen, for up to 2 minutes at a time.</p>
+      <p>With the lifetime unlock, it also rings with the screen off. You can then turn it on and off from the Lock Screen on iPhone or from the notification on Android.</p>
+      <p>The ringing level called Quiet is not a mute. It rings less easily than Jingle or Ding, but it still rings. At a campground or on a shuttle, turn the app off.</p>
+
+      <h2>Don’t forget to start it again</h2>
+      <p>A silenced bell is easy to forget. Once you’re well away from camp, stop for a moment and check that it rings. With the app, turn it on and give your phone a light shake until you hear it.</p>
+
+      <h2>Where to make noise</h2>
+      <p>On an empty stretch of trail, there is nobody to bother, so let it ring. Don’t leave the job to the bell, though. The National Park Service says ${cite('nps', 'bear bells do not effectively warn bears')} and recommends yelling, clapping and talking. ${cite('glacier', 'Glacier National Park')} tells hikers to call out and clap at regular intervals.</p>
+      <p>Use your voice before blind corners and in thick brush. Beside a stream, the water can drown out a bell. A ${cite('yellowstone', 'Yellowstone survey article')} says bells are generally not considered effective at preventing surprise encounters near rushing water, in dense forest, or in strong wind or heavy rain.</p>
+      <p>When you pass other hikers, you can hold the bell still for a moment. If you can’t see far ahead, let it ring.</p>
+
+      <h2>What a bell can’t do</h2>
+      <p>You can still meet a bear with a bell ringing. Hike in a group, and where bear spray is recommended, carry it within reach. For what the research says, read <a href="../do-bear-bells-work/">Do bear bells work?</a></p>
+      <p>We have not found any study that tested whether a bell app works. We also haven’t measured how far the sound of ${APP_NAME} carries or how much battery it uses. The app does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
   },
 ];
 
