@@ -112,6 +112,8 @@ article p + p{margin-top:1em}
 .reading ul:not(.langs,.reads){margin:16px 0;padding-left:1.2em}
 .reading li + li{margin-top:8px}
 .reading .langs li + li{margin-top:0}
+.reading section h3{margin-top:1.4em}
+.reading section h3 + p{margin-top:6px}
 .sources{font-size:16px;overflow-wrap:anywhere}
 article table{width:100%;margin:24px 0;border-collapse:collapse;font-size:16px;line-height:1.5}
 article caption{padding-bottom:8px;font-weight:700;text-align:left}

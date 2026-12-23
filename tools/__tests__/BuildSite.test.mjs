@@ -10,6 +10,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SITE_URL = 'https://doublejbs.github.io/bearbell/';
 const LANGS = ['ko', 'en', 'ja'];
+const DEFAULT_LANG = 'en';
 const LEVEL_LABELS = {
   ko: ['짤랑짤랑', '딸랑', '조용히'],
   en: ['Jingle', 'Ding', 'Quiet'],
@@ -72,8 +73,40 @@ const SEARCH_ARTICLES = [
   'ko/jirisan-bear-bell/',
 ].map((path) => ({ path, ...SEARCH_RULES[path.split('/')[0]] }));
 
-// 홈 3 + 체험 3 + 글 13 + 개인정보 1
-const SITEMAP_COUNT = 20;
+// 홈 3 + 체험 3 + 글 13 + 개인정보 1 + 약관 1
+const SITEMAP_COUNT = 21;
+
+const TERMS_PATH = 'terms/index.html';
+const TERMS_LABELS = { ko: '이용약관', en: 'Terms of use', ja: '利用規約' };
+
+// 세 언어의 항목은 같은 내용을 같은 순서로 둔다
+const TERMS_HEADINGS = {
+  ko: ['bearbell 소개', '안전 장비가 아닙니다', '무료 체험과 평생 이용권', '결제와 환불', '앱 이용', '책임', '변경, 준거법, 문의'],
+  en: [
+    'About bearbell',
+    'Not a safety device',
+    'Free trial and lifetime unlock',
+    'Payment and refunds',
+    'Using the app',
+    'Liability',
+    'Changes, law, and contact',
+  ],
+  ja: [
+    'bearbell について',
+    '安全装備ではありません',
+    '無料体験と買い切り版',
+    '支払いと返金',
+    'アプリの利用',
+    '責任',
+    '変更・準拠法・お問い合わせ',
+  ],
+};
+
+const SAFETY_NOTICES = {
+  ko: /안전 장비가 아닙니다/,
+  en: /not a safety device/i,
+  ja: /安全装備ではありません/,
+};
 
 const PRICE =
   /[₩¥￥$€]\s?[\d０-９]|(?:USD|KRW|JPY)\s?\d|[\d０-９][\d０-９,.，．]*\s?(?:(?:천|만|千|万)?\s?(?:원|円)|(?:won|yen|USD|KRW|JPY)\b)/i;
@@ -272,6 +305,70 @@ test('검색어에 맞춘 글의 출처 링크가 모두 SOURCES 에 있다', ()
     // 본문에서 인용한 곳과 끝의 출처 목록이 서로 맞아야 한다
     assert.deepEqual(new Set(getLinks(html.replace(list, ''))), new Set(getLinks(list)), path);
   });
+});
+
+const getTermsSection = (lang) => {
+  // 페이지가 영어라서 ko·ja 에는 lang 이 있어야 한다
+  const attributes = lang === DEFAULT_LANG ? `id="${lang}"` : `id="${lang}" lang="${lang}"`;
+  const section = read(TERMS_PATH).match(new RegExp(`<section ${attributes}>[\\s\\S]*?</section>`));
+
+  assert.ok(section, lang);
+
+  return section[0];
+};
+
+const getHeadings = (html) => [...html.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([, text]) => text);
+
+test('약관에 세 언어가 있고 언어마다 항목 7개가 같은 순서로 있다', () => {
+  LANGS.forEach((lang) => {
+    const section = getTermsSection(lang);
+
+    assert.deepEqual(getHeadings(section), TERMS_HEADINGS[lang], lang);
+    assert.equal([...section.matchAll(/<h3>[^<]+<\/h3>\s*<p>/g)].length, TERMS_HEADINGS[lang].length, lang);
+  });
+});
+
+test('약관에 안전 장비가 아니라는 항목이 세 언어로 있다', () => {
+  LANGS.forEach((lang) => {
+    assert.ok(getHeadings(getTermsSection(lang)).some((text) => SAFETY_NOTICES[lang].test(text)), lang);
+  });
+});
+
+test('약관에 이용권 이름과 무료 시간이 있다', () => {
+  const freeLimits = { ko: '2분', en: 'two minutes', ja: '2分' };
+
+  LANGS.forEach((lang) => {
+    const section = getTermsSection(lang);
+
+    assert.ok(section.includes(SEARCH_RULES[lang].paid), lang);
+    assert.ok(section.includes(freeLimits[lang]), lang);
+  });
+});
+
+test('약관에 가격이 없다', () => {
+  assert.doesNotMatch(getMain(TERMS_PATH), PRICE);
+});
+
+test('홈·체험·글의 바닥글에서 같은 언어의 약관으로 이어진다', () => {
+  const pages = [...LANGS.flatMap((lang) => [`${lang}/index.html`, `${lang}/try/index.html`]), ...articleFiles];
+
+  pages.forEach((path) => {
+    const lang = path.split('/')[0];
+    const [footer] = read(path).match(/<footer>[\s\S]*<\/footer>/);
+    const link = footer.match(/<a href="([^"]*terms\/)#(\w+)">([^<]+)<\/a>/);
+
+    assert.ok(link, path);
+
+    const [, href, hash, label] = link;
+
+    assert.equal(hash, lang, path);
+    assert.equal(label, TERMS_LABELS[lang], path);
+    assert.equal(join(dirname(path), href, 'index.html'), TERMS_PATH, path);
+  });
+});
+
+test('사이트맵에 약관 주소가 있다', () => {
+  assert.ok(read('sitemap.xml').includes(`<loc>${SITE_URL}terms/</loc>`));
 });
 
 const css = read('assets/Site.css');

@@ -2,7 +2,7 @@
 //   실행: node tools/BuildSite.mjs [출력 폴더]   (출력 폴더를 빼면 사이트를 덮어쓴다)
 //   테스트: node --test tools/__tests__/
 // index.html, ko/, en/, ja/, sitemap.xml, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
-// privacy/ 와 나머지 assets/ 는 건드리지 않는다.
+// privacy/, terms/ 와 나머지 assets/ 는 건드리지 않는다.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -82,6 +82,7 @@ const HOME = {
     notice: '곰을 쫓지는 못하고, 사람이 있다는 걸 알리는 보조 수단이에요.',
     readsTitle: '더 읽어 보기',
     privacy: '개인정보처리방침',
+    terms: '이용약관',
     support: '문의',
   },
   en: {
@@ -115,6 +116,7 @@ const HOME = {
     notice: 'It’s an aid that lets others know a person is there, and it doesn’t repel bears.',
     readsTitle: 'Read more',
     privacy: 'Privacy policy',
+    terms: 'Terms of use',
     support: 'Support',
   },
   ja: {
@@ -148,6 +150,7 @@ const HOME = {
     notice: 'クマを追い払うものではなく、人がいることを知らせる補助手段です。',
     readsTitle: 'あわせて読みたい',
     privacy: 'プライバシーポリシー',
+    terms: '利用規約',
     support: 'サポート',
   },
 };
@@ -968,6 +971,7 @@ ${items.join('\n')}
 const renderFooter = ({ lang, base }) => `<footer>
   <div>
     <a href="${base}privacy/#${lang}">${HOME[lang].privacy}</a>
+    <a href="${base}terms/#${lang}">${HOME[lang].terms}</a>
     <a href="${SUPPORT_URL}">${HOME[lang].support}</a>
     <span>© 2026 ${OPERATOR}</span>
   </div>
@@ -1312,6 +1316,7 @@ const renderSitemap = () => {
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${dated.join('\n')}
   <url><loc>${SITE_URL}privacy/</loc></url>
+  <url><loc>${SITE_URL}terms/</loc></url>
 </urlset>
 `;
 };
