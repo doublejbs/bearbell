@@ -73,8 +73,52 @@ const SEARCH_ARTICLES = [
   'ko/jirisan-bear-bell/',
 ].map((path) => ({ path, ...SEARCH_RULES[path.split('/')[0]] }));
 
-// 홈 3 + 체험 3 + 글 13 + 개인정보 1 + 약관 1
-const SITEMAP_COUNT = 21;
+// 질문은 세 언어가 같은 내용을 같은 순서로 둔다
+const FAQ_QUESTIONS = {
+  ko: [
+    '스마트폰으로 곰방울을 대신할 수 있나요?',
+    '곰방울은 효과가 있나요?',
+    '소리는 얼마나 큰가요?',
+    '배터리는 얼마나 쓰나요?',
+    '전파가 안 터지는 산에서도 울리나요?',
+    '무료로 어디까지 쓸 수 있나요?',
+    '위치나 개인정보를 수집하나요?',
+    '산장이나 사람 많은 곳에서는 어떻게 하나요?',
+  ],
+  en: [
+    'Can a phone replace a bear bell?',
+    'Do bear bells work?',
+    'How loud is it?',
+    'Does it drain the battery?',
+    'Does it work without a signal?',
+    'What is free and what is paid?',
+    'Does it collect location or personal data?',
+    'What about huts and crowded trails?',
+  ],
+  ja: [
+    'スマホは熊鈴の代わりになりますか？',
+    '熊鈴に効果はありますか？',
+    '音はどのくらい大きいですか？',
+    '電池はどのくらい減りますか？',
+    '圏外でも鳴りますか？',
+    '無料でどこまで使えますか？',
+    '位置情報や個人情報を集めますか？',
+    '山小屋や人の多い場所ではどうしますか？',
+  ],
+};
+
+// 재지 않은 소리 크기의 단위와, 울림 정도 3단계를 소리 종류로 잘못 적은 말
+const FAQ_BANNED = /dB|데시벨|デシベル|소리 3종|3種類の音|three sounds/;
+
+const FAQ_LABELS = { ko: '자주 묻는 질문', en: 'FAQ', ja: 'よくある質問' };
+
+const FAQ_PAGES = LANGS.map((lang) => ({ path: `${lang}/faq/`, lang, ...SEARCH_RULES[lang] }));
+
+// 곰 고지·유료 표시·출처 규칙을 똑같이 지킬 페이지
+const RULED_PAGES = [...SEARCH_ARTICLES, ...FAQ_PAGES];
+
+// 홈 3 + 체험 3 + 글 13 + 질문과 답 3 + 개인정보 1 + 약관 1
+const SITEMAP_COUNT = 24;
 
 const TERMS_PATH = 'terms/index.html';
 const TERMS_LABELS = { ko: '이용약관', en: 'Terms of use', ja: '利用規約' };
@@ -111,10 +155,12 @@ const SAFETY_NOTICES = {
 const PRICE =
   /[₩¥￥$€]\s?[\d０-９]|(?:USD|KRW|JPY)\s?\d|[\d０-９][\d０-９,.，．]*\s?(?:(?:천|만|千|万)?\s?(?:원|円)|(?:won|yen|USD|KRW|JPY)\b)/i;
 
+const stripTags = (html, gap = '') => html.replace(/<[^>]+>/g, gap);
+
 const getMain = (path) => read(path).match(/<main[\s\S]*<\/main>/)[0];
 
 const getParagraphs = (path) =>
-  [...getMain(path).matchAll(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/g)].map(([, text]) => text.replace(/<[^>]+>/g, '')).filter(Boolean);
+  [...getMain(path).matchAll(/<p(?: [^>]*)?>([\s\S]*?)<\/p>/g)].map(([, text]) => stripTags(text)).filter(Boolean);
 
 const output = mkdtempSync(join(tmpdir(), 'bearbell-site-'));
 
@@ -144,7 +190,7 @@ const COMPARE_ARTICLES = ['en/bear-bell-app/', 'ja/kumasuzu-app/', 'ko/bear-bell
 const getStatements = (html) =>
   getBlocks(html)
     .flatMap((block) => (block.includes('<td') ? [block] : block.split(/[.。]/)))
-    .map((text) => text.replace(/<[^>]+>/g, ' '));
+    .map((text) => stripTags(text, ' '));
 
 const siteFiles = listFiles(ROOT)
   .map((path) => relative(ROOT, path))
@@ -220,30 +266,30 @@ test('소리를 못 내는 때의 안내가 미지원과 일시 실패로 나뉘
 
 const articleFiles = siteFiles.filter((path) => /^(ko|en|ja)\/(?!try\/)[^/]+\/index\.html$/.test(path));
 
-test('검색어에 맞춘 글의 파일이 있고 사이트맵에 주소가 있다', () => {
+test('검색어에 맞춘 글과 질문 페이지는 파일이 있고 사이트맵에 주소가 있다', () => {
   const sitemap = read('sitemap.xml');
   const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 
   assert.equal(urls.length, SITEMAP_COUNT);
   assert.equal(new Set(urls).size, SITEMAP_COUNT);
 
-  SEARCH_ARTICLES.forEach(({ path }) => {
+  RULED_PAGES.forEach(({ path }) => {
     assert.ok(existsSync(join(ROOT, path, 'index.html')), path);
     assert.ok(sitemap.includes(`<loc>${SITE_URL}${path}</loc>`), path);
   });
 });
 
-test('검색어에 맞춘 글 본문에 곰 고지와 유료 표시가 있다', () => {
-  SEARCH_ARTICLES.forEach(({ path, notice, paid }) => {
-    const text = getArticle(`${path}index.html`).replace(/<[^>]+>/g, '');
+test('검색어에 맞춘 글과 질문 페이지 본문에 곰 고지와 유료 표시가 있다', () => {
+  RULED_PAGES.forEach(({ path, notice, paid }) => {
+    const text = stripTags(getArticle(`${path}index.html`));
 
     assert.match(text, notice, path);
     assert.ok(text.includes(paid), path);
   });
 });
 
-test('검색어에 맞춘 글에서 화면이 꺼진 때를 말하는 곳마다 유료 표시가 함께 있다', () => {
-  SEARCH_ARTICLES.forEach(({ path, paid, screenOff }) => {
+test('검색어에 맞춘 글과 질문 페이지에서 화면이 꺼진 때를 말하는 곳마다 유료 표시가 함께 있다', () => {
+  RULED_PAGES.forEach(({ path, paid, screenOff }) => {
     const statements = getStatements(getArticle(`${path}index.html`)).filter((text) => screenOff.test(text));
 
     assert.ok(statements.length > 0, path);
@@ -251,8 +297,8 @@ test('검색어에 맞춘 글에서 화면이 꺼진 때를 말하는 곳마다 
   });
 });
 
-test('검색어에 맞춘 글에 무료 시간이 있고 잠금화면·알림을 말하는 문단마다 유료 표시가 있다', () => {
-  SEARCH_ARTICLES.forEach(({ path, paid, remote, limit }) => {
+test('검색어에 맞춘 글과 질문 페이지에 무료 시간이 있고 잠금화면·알림을 말하는 문단마다 유료 표시가 있다', () => {
+  RULED_PAGES.forEach(({ path, paid, remote, limit }) => {
     const html = getArticle(`${path}index.html`);
     const blocks = getBlocks(html).filter((block) => remote.test(block));
 
@@ -268,7 +314,36 @@ test('글의 h1 은 줄바꿈만 다듬고 글자는 제목과 같다', () => {
     const [, h1] = html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/);
     const [, title] = html.match(/<title>([\s\S]*?) \| bearbell<\/title>/);
 
-    assert.equal(h1.replace(/<[^>]+>/g, '').replaceAll('&nbsp;', ' '), title, path);
+    assert.equal(stripTags(h1).replaceAll('&nbsp;', ' '), title, path);
+  });
+});
+
+// 제목·설명·첫 문단을 다듬은 글. 제목을 바꾼 글은 예전 제목이 다른 페이지의 링크 문구에 남기 쉽다
+const REFINED_ARTICLES = [
+  { path: 'ko/bear-bell-effect/', headline: '곰방울 효과, 정말 있을까' },
+  { path: 'ja/kumasuzu-effect/', headline: '熊鈴に効果はある？分かっていることと限界', oldHeadline: '熊鈴の効果と限界' },
+  { path: 'en/bear-bell-vs-bear-spray/', headline: 'Bear bell vs. bear spray: they do different jobs', oldHeadline: 'Bear bell or bear spray: they do different jobs' },
+  { path: 'en/do-bear-bells-work/', headline: 'Do bear bells work?' },
+  {
+    path: 'en/bear-bell-etiquette/',
+    headline: 'Bear bell etiquette: when to ring it and silence it',
+    oldHeadline: 'Bear bell etiquette: when to ring it and when to silence it',
+  },
+];
+
+test('다듬은 글의 제목과 수정일이 맞고 예전 제목이 어디에도 남지 않는다', () => {
+  const texts = [...siteFiles.filter((path) => path.endsWith('.html')), 'llms.txt'].map((path) => ({ path, text: stripTags(read(path)).replaceAll('&nbsp;', ' ') }));
+
+  REFINED_ARTICLES.forEach(({ path, headline, oldHeadline }) => {
+    const jsonLd = getJsonLd(`${path}index.html`);
+
+    assert.equal(jsonLd.headline, headline, path);
+    assert.equal(jsonLd.dateModified, '2026-12-23', path);
+    assert.ok(read('sitemap.xml').includes(`<loc>${SITE_URL}${path}</loc><lastmod>2026-12-23</lastmod>`), path);
+
+    if (oldHeadline) {
+      texts.forEach(({ path: page, text }) => assert.ok(!text.includes(oldHeadline), `${page} → ${oldHeadline}`));
+    }
   });
 });
 
@@ -284,18 +359,18 @@ test('비교 표 모양은 앱과 진짜 방울을 비교한 표 3개에만 쓴�
 test('모든 글의 본문과 설명에 가격이 없다', () => {
   ['₩3,300', '$2.99', '3,300원', '３００円', '3300 won', '300 yen', 'USD 3', '3 USD'].forEach((price) => assert.match(price, PRICE));
 
-  SEARCH_ARTICLES.forEach(({ path }) => assert.ok(articleFiles.includes(`${path}index.html`), path));
+  RULED_PAGES.forEach(({ path }) => assert.ok(articleFiles.includes(`${path}index.html`), path));
   articleFiles.forEach((path) => {
     assert.doesNotMatch(getArticle(path), PRICE, path);
     assert.doesNotMatch(getDescription(path), PRICE, path);
   });
 });
 
-test('검색어에 맞춘 글의 출처 링크가 모두 SOURCES 에 있다', () => {
+test('검색어에 맞춘 글과 질문 페이지의 출처 링크가 모두 SOURCES 에 있다', () => {
   const [, block] = read('tools/BuildSite.mjs').match(/const SOURCES = \{([\s\S]*?)\n\};/);
   const sources = [...block.matchAll(/'(https:[^']+)'/g)].map(([, url]) => url);
 
-  SEARCH_ARTICLES.forEach(({ path }) => {
+  RULED_PAGES.forEach(({ path }) => {
     const html = getArticle(`${path}index.html`);
     const [, list] = html.match(/<ul class="sources">([\s\S]*?)<\/ul>/);
 
@@ -349,7 +424,7 @@ test('약관에 가격이 없다', () => {
   assert.doesNotMatch(getMain(TERMS_PATH), PRICE);
 });
 
-test('홈·체험·글의 바닥글에서 같은 언어의 약관으로 이어진다', () => {
+test('홈·체험·글·질문 페이지의 바닥글에서 같은 언어의 약관으로 이어진다', () => {
   const pages = [...LANGS.flatMap((lang) => [`${lang}/index.html`, `${lang}/try/index.html`]), ...articleFiles];
 
   pages.forEach((path) => {
@@ -365,6 +440,122 @@ test('홈·체험·글의 바닥글에서 같은 언어의 약관으로 이어�
     assert.equal(label, TERMS_LABELS[lang], path);
     assert.equal(join(dirname(path), href, 'index.html'), TERMS_PATH, path);
   });
+});
+
+const getSection = (path, id) => read(path).match(new RegExp(`<section aria-labelledby="${id}">[\\s\\S]*?</section>`))[0];
+
+const getAnswers = (path) =>
+  getArticle(path)
+    .split('<h2>')
+    .slice(1)
+    .map((block) => ({
+      question: block.match(/^([^<]+)<\/h2>/)[1],
+      paragraphs: [...block.matchAll(/<p>([\s\S]*?)<\/p>/g)].map(([, text]) => stripTags(text)),
+    }))
+    .filter(({ paragraphs }) => paragraphs.length > 0);
+
+const getJsonLd = (path) => JSON.parse(read(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+
+test('질문 페이지에 질문 8개가 정한 순서로 있고 답은 문단 1~2개다', () => {
+  FAQ_PAGES.forEach(({ path, lang }) => {
+    const answers = getAnswers(`${path}index.html`);
+
+    assert.deepEqual(answers.map(({ question }) => question), FAQ_QUESTIONS[lang], path);
+    answers.forEach(({ question, paragraphs }) => assert.ok(paragraphs.length <= 2, `${path} → ${question}`));
+  });
+});
+
+test('질문 페이지의 구조화 데이터가 본문의 질문·답과 글자까지 같다', () => {
+  FAQ_PAGES.forEach(({ path, lang }) => {
+    const jsonLd = getJsonLd(`${path}index.html`);
+    const joiner = lang === 'ja' ? '' : ' ';
+
+    assert.equal(jsonLd['@type'], 'FAQPage', path);
+    assert.equal(jsonLd.url, `${SITE_URL}${path}`, path);
+    assert.deepEqual(
+      jsonLd.mainEntity.map((item) => [item['@type'], item.name, item.acceptedAnswer['@type'], item.acceptedAnswer.text]),
+      getAnswers(`${path}index.html`).map(({ question, paragraphs }) => ['Question', question, 'Answer', paragraphs.join(joiner)]),
+      path,
+    );
+  });
+});
+
+test('질문 페이지가 canonical·hreflang 규칙을 따르고 언어를 바꿔도 질문 페이지로 간다', () => {
+  FAQ_PAGES.forEach(({ path }) => {
+    const html = read(`${path}index.html`);
+
+    assert.ok(html.includes(`<link rel="canonical" href="${SITE_URL}${path}">`), path);
+    LANGS.forEach((code) => {
+      assert.ok(html.includes(`hreflang="${code}" href="${SITE_URL}${code}/faq/"`), path);
+      assert.ok(html.includes(`<a href="../../${code}/faq/" hreflang="${code}"`), path);
+    });
+    assert.ok(html.includes(`hreflang="x-default" href="${SITE_URL}${DEFAULT_LANG}/faq/"`), path);
+    assert.ok(html.includes('class="brand brand-plate"'), path);
+  });
+});
+
+test('질문 페이지의 답과 한눈에 보기에 링크 말고 다른 태그나 엔티티가 없다', () => {
+  // 답은 JSON-LD 에, 한눈에 보기는 llms.txt 에 글자 그대로 들어간다
+  FAQ_PAGES.forEach(({ path }) => {
+    const answers = [...getArticle(`${path}index.html`).matchAll(/<p>([\s\S]*?)<\/p>/g)];
+    const facts = [...getSection(`${path}index.html`, 'facts-title').matchAll(/<li>([\s\S]*?)<\/li>/g)];
+
+    assert.ok(answers.length > 0 && facts.length > 0, path);
+    [...answers, ...facts].forEach(([, html]) => assert.doesNotMatch(html.replace(/<a href="[^"]*">|<\/a>/g, ''), /[&<]/, path));
+  });
+
+  assert.doesNotMatch(read('llms.txt').replace(/\]\([^)]*\)/g, ']'), /[&<]/);
+});
+
+test('질문 페이지와 llms.txt 에 소리 크기 단위나 소리 종류를 세는 말이 없다', () => {
+  FAQ_PAGES.forEach(({ path }) => assert.doesNotMatch(read(`${path}index.html`), FAQ_BANNED, path));
+  assert.doesNotMatch(read('llms.txt'), FAQ_BANNED);
+});
+
+test('한눈에 보기에 울림 정도·스토어·체험 링크가 있고 유료 표시 규칙을 지키며 가격이 없다', () => {
+  FAQ_PAGES.forEach(({ path, lang, paid, screenOff, remote, limit }) => {
+    const section = getSection(`${path}index.html`, 'facts-title');
+    const paidBlocks = getBlocks(section).filter((block) => screenOff.test(block) || remote.test(block));
+
+    LEVEL_LABELS[lang].forEach((label) => assert.ok(section.includes(label), `${path} → ${label}`));
+    assert.ok(section.includes(limit), path);
+    assert.ok(section.includes('href="https://apps.apple.com/'), path);
+    assert.ok(section.includes('href="https://play.google.com/'), path);
+    assert.ok(section.includes('href="../try/"'), path);
+    assert.ok(paidBlocks.length > 0, path);
+    paidBlocks.forEach((block) => assert.ok(block.toLowerCase().includes(paid), `${path} → ${block}`));
+    assert.doesNotMatch(getMain(`${path}index.html`), PRICE, path);
+  });
+});
+
+test('홈·체험·글·질문 페이지의 바닥글에서 같은 언어의 질문 페이지로 이어진다', () => {
+  const pages = [...LANGS.flatMap((lang) => [`${lang}/index.html`, `${lang}/try/index.html`]), ...articleFiles];
+
+  pages.forEach((path) => {
+    const lang = path.split('/')[0];
+    const [footer] = read(path).match(/<footer>[\s\S]*<\/footer>/);
+    const link = footer.match(/<a href="([^"]*faq\/)">([^<]+)<\/a>/);
+
+    assert.ok(link, path);
+    assert.equal(link[2], FAQ_LABELS[lang], path);
+    assert.equal(join(dirname(path), link[1], 'index.html'), `${lang}/faq/index.html`, path);
+    assert.ok(existsSync(join(ROOT, dirname(path), link[1], 'index.html')), path);
+  });
+});
+
+test('llms.txt 의 사이트 주소가 사이트맵과 같고 한계·유료 표시가 있으며 가격이 없다', () => {
+  const text = read('llms.txt');
+  const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
+  const linked = [...text.matchAll(/\]\(([^)]+)\)/g)].map(([, url]) => url).filter((url) => url.startsWith(SITE_URL));
+  const { paid, screenOff, remote } = SEARCH_RULES.en;
+  const paidLines = text.split('\n').filter((line) => screenOff.test(line) || remote.test(line));
+
+  assert.match(text, /^# bearbell\n\n> /);
+  assert.match(text, BEAR_NOTICES.en);
+  assert.deepEqual(linked.sort(), urls.sort());
+  assert.doesNotMatch(text, PRICE);
+  assert.ok(paidLines.length > 0);
+  paidLines.forEach((line) => assert.ok(line.toLowerCase().includes(paid), line));
 });
 
 test('사이트맵에 약관 주소가 있다', () => {

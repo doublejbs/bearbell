@@ -1,0 +1,52 @@
+# bearbell
+
+> bearbell is a bear bell app for iPhone and Android. It plays a bell sound timed to the phone’s motion, to let others know a person is there. It is an aid only: it doesn’t repel bears, it does not guarantee safety, and it does not replace a real bell or bear spray. Follow the guidance of the park or local authority.
+
+## Facts
+
+- Price: free to download, with a one-time lifetime unlock. No subscription and no ads. The store shows the price.
+- Free trial: 2 minutes at a time while the app is on screen
+- Lifetime unlock: no time limit, ringing with the screen off, and Lock Screen or notification controls
+- Ringing levels: Jingle, Ding, Quiet
+- Devices: iPhone (iOS 16.4 or later) and Android 7 or later. The Lock Screen button in the lifetime unlock needs iOS 17 or later.
+- Data collected: none. No location access and no account.
+- Signal: rings without a connection. Downloading the app and buying the lifetime unlock need one.
+- Not measured: how far the sound carries and how much battery it uses.
+- Evidence: we have not found any study that tested whether a bell app works.
+- Download: [App Store](https://apps.apple.com/app/id6819491691), [Google Play](https://play.google.com/store/apps/details?id=com.doublejbs.bearbell&referrer=utm_source%3Dweb%26utm_medium%3Dlanding%26utm_campaign%3Dllms)
+
+## Pages in Korean
+
+- [곰방울 앱 bearbell | 걸으면 울리는 등산용 방울](https://doublejbs.github.io/bearbell/ko/): 폰을 흔들거나 걸으면 울리는 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.
+- [브라우저에서 울려 보는 곰방울 | bearbell](https://doublejbs.github.io/bearbell/ko/try/): 설치 없이 울려 보는 곰방울이에요. 방울을 누르거나 끌거나 폰을 흔들면 속의 추가 벽에 부딪히고, 그 순간을 계산해 소리를 만들어요.
+- [곰방울 앱, 자주 묻는 질문](https://doublejbs.github.io/bearbell/ko/faq/): 스마트폰으로 곰방울을 대신할 수 있는지, 배터리와 소리 크기는 어떤지, 전파가 안 터져도 울리는지, 무료로 어디까지 쓸 수 있는지 답했어요.
+- [곰방울 효과, 정말 있을까](https://doublejbs.github.io/bearbell/ko/bear-bell-effect/): 곰방울이 정말 도움이 되는지 일본 환경성, 미국 국립공원관리청, 관찰 연구, 지리산의 곰 주의 종을 근거로 살펴봤어요. 앱 방울의 한계도 함께 적었어요.
+- [곰방울 앱과 진짜 곰방울, 무엇이 다를까](https://doublejbs.github.io/bearbell/ko/bear-bell-app/): 곰방울 앱(베어벨 앱)은 진짜 곰방울과 무엇이 다를까요? 배터리, 통신, 끄고 켜는 방법, 대피소 예절을 비교하고 앱이 불리한 점도 적었어요.
+- [곰방울, 언제 끄고 언제 울릴까](https://doublejbs.github.io/bearbell/ko/bear-bell-manners/): 곰방울이 시끄럽다는 말을 듣지 않으려면 어디서 꺼야 할까요? 진짜 방울의 소리를 막는 법, 앱을 끄는 법, 다시 울려야 하는 곳을 적었어요.
+- [지리산 갈 때 곰방울, 챙겨야 할까](https://doublejbs.github.io/bearbell/ko/jirisan-bear-bell/): 지리산에 간다면 곰방울을 챙기는 편이 좋아요. 방울이 하는 일과 못 하는 일, 종주 능선에 있는 곰 주의 종, 곰방울 앱을 보조로 쓰는 법을 적었어요.
+
+## Pages in English
+
+- [Bear bell app bearbell | Rings as you walk](https://doublejbs.github.io/bearbell/en/): A bear bell app for your phone. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.
+- [Ring a bear bell in your browser | bearbell](https://doublejbs.github.io/bearbell/en/try/): A bear bell you can ring without installing anything. Tap it, drag it or shake your phone. The page works out when the clapper hits the wall and makes the sound right then.
+- [Bear bell app: questions and answers](https://doublejbs.github.io/bearbell/en/faq/): Can a phone replace a bear bell? Short answers on that, loudness, battery, using it with no signal, what is free, and what data the app collects.
+- [Do bear bells work?](https://doublejbs.github.io/bearbell/en/do-bear-bells-work/): The U.S. National Park Service says bear bells don’t effectively warn bears. See what it advises instead, what one study found, and where bells fall short.
+- [Bear bell app vs. real bear bell](https://doublejbs.github.io/bearbell/en/bear-bell-app/): A bear bell app runs on your phone’s battery. A real bell needs none. See how they compare on signal, muting and loudness, and what U.S. parks advise.
+- [Bear bell etiquette: when to ring it and silence it](https://doublejbs.github.io/bearbell/en/bear-bell-etiquette/): Bear bells can be annoying at a campground or on a shuttle. Here is where to silence one, how to do it with a real bell or an app, and when to ring it again.
+- [Bear bell vs. bear spray: they do different jobs](https://doublejbs.github.io/bearbell/en/bear-bell-vs-bear-spray/): A bear bell makes noise before you meet a bear. Bear spray is for a bear that comes at you. See what U.S. parks say about each and which to pack first.
+
+## Pages in Japanese
+
+- [熊鈴アプリ bearbell｜歩くと鳴る、振ると鳴る](https://doublejbs.github.io/bearbell/ja/): スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。
+- [ブラウザで鳴らせる熊鈴｜bearbell](https://doublejbs.github.io/bearbell/ja/try/): インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。
+- [熊鈴アプリのよくある質問](https://doublejbs.github.io/bearbell/ja/faq/): スマホは熊鈴の代わりになるのか。音の大きさ、電池、圏外での動作、無料で使える範囲、個人情報の扱いについて、短く答えます。
+- [熊鈴アプリと本物の熊鈴の違い](https://doublejbs.github.io/bearbell/ja/kumasuzu-app/): 熊鈴アプリと本物の熊鈴は何が違うのか。電池、圏外での動作、オン・オフのしやすさ、山小屋でのマナーに分けて、アプリの弱点も含めて整理しました。
+- [熊鈴に効果はある？分かっていることと限界](https://doublejbs.github.io/bearbell/ja/kumasuzu-effect/): 熊鈴に効果はあるのか。携帯を勧める環境省の事務所、効果に否定的な米国の国立公園局、グリズリーの観察研究をもとに、熊鈴でできることと限界をまとめました。
+- [熊鈴がうるさいと言われない消音方法とマナー](https://doublejbs.github.io/bearbell/ja/kumasuzu-urusai/): 熊鈴がうるさいと思われないために、山小屋や電車で守りたいマナーと、本物の鈴を消音する方法、アプリの鈴をオフにする方法をまとめました。
+- [熊鈴の付け方と付ける位置](https://doublejbs.github.io/bearbell/ja/kumasuzu-tsukekata/): 熊鈴はどこに付けると鳴りやすいのか。ザックのショルダーハーネス、横や下、腰ベルトの違いと、鳴らないときの直し方、アプリを使うときのスマホの位置をまとめました。
+- [山菜採り・きのこ狩りで熊鈴を使うときに](https://doublejbs.github.io/bearbell/ja/sansai-kumasuzu/): 山菜採りやきのこ狩りでは、しゃがんで手を動かしている間、熊鈴があまり鳴りません。手で鳴らす、声を出す、ラジオを使うなど、鈴が止まっている間の補い方をまとめました。
+
+## Policies (English, Korean, Japanese)
+
+- [Privacy policy](https://doublejbs.github.io/bearbell/privacy/)
+- [Terms of use](https://doublejbs.github.io/bearbell/terms/)

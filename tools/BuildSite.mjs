@@ -1,7 +1,7 @@
 // 소개 사이트 생성기 (의존성 없음)
 //   실행: node tools/BuildSite.mjs [출력 폴더]   (출력 폴더를 빼면 사이트를 덮어쓴다)
 //   테스트: node --test tools/__tests__/
-// index.html, ko/, en/, ja/, sitemap.xml, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
+// index.html, ko/, en/, ja/, sitemap.xml, llms.txt, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
 // privacy/, terms/ 와 나머지 assets/ 는 건드리지 않는다.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -19,6 +19,8 @@ const GOOGLE_SITE_VERIFICATION = 'B004SkHgWppILkoPpboh837JbWhfPByRypk8U227iPw';
 // 소개 페이지를 고친 날 (사이트맵). 글의 날짜는 ARTICLES 의 published·modified 에 둔다.
 const HOME_MODIFIED = '2026-12-22';
 const TRY_MODIFIED = '2026-12-22';
+const FAQ_PUBLISHED = '2026-12-23';
+const FAQ_MODIFIED = '2026-12-23';
 
 const SITE_URL = 'https://doublejbs.github.io/bearbell/';
 const APP_STORE_ID = '6819491691';
@@ -81,6 +83,7 @@ const HOME = {
     paidNote: '무료로는 앱 화면을 켠 채 한 번에 2분씩 울리고, 평생 이용권이 있으면 화면을 꺼도 울리고 잠금화면이나 알림에서 끄고 켤 수 있어요.',
     notice: '곰을 쫓지는 못하고, 사람이 있다는 걸 알리는 보조 수단이에요.',
     readsTitle: '더 읽어 보기',
+    faq: '자주 묻는 질문',
     privacy: '개인정보처리방침',
     terms: '이용약관',
     support: '문의',
@@ -115,6 +118,7 @@ const HOME = {
     paidNote: 'The free version rings for 2 minutes at a time while the app is on screen, and the lifetime unlock adds ringing with the screen off and Lock Screen or notification controls.',
     notice: 'It’s an aid that lets others know a person is there, and it doesn’t repel bears.',
     readsTitle: 'Read more',
+    faq: 'FAQ',
     privacy: 'Privacy policy',
     terms: 'Terms of use',
     support: 'Support',
@@ -149,6 +153,7 @@ const HOME = {
     paidNote: '無料ではアプリの画面を表示している間、1回2分まで鳴り、買い切り版なら画面を消しても鳴って、ロック画面や通知からオン・オフできます。',
     notice: 'クマを追い払うものではなく、人がいることを知らせる補助手段です。',
     readsTitle: 'あわせて読みたい',
+    faq: 'よくある質問',
     privacy: 'プライバシーポリシー',
     terms: '利用規約',
     support: 'サポート',
@@ -240,12 +245,12 @@ const ARTICLES = [
     lang: 'ko',
     slug: 'bear-bell-effect',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-23',
     headline: '곰방울 효과, 정말 있을까',
     desc: '곰방울이 정말 도움이 되는지 일본 환경성, 미국 국립공원관리청, 관찰 연구, 지리산의 곰 주의 종을 근거로 살펴봤어요. 앱 방울의 한계도 함께 적었어요.',
     sources: ['env', 'nps', 'glacier', 'yellowstone', 'jope', 'jirisan'],
     body: `
-      <p class="lead">곰방울은 곰을 쫓는 도구가 아니에요. 사람이 있다는 걸 미리 알려 갑자기 마주치는 일을 줄이려고 써요. 도움이 될 수 있다는 관찰 연구가 있지만, 미국 국립공원관리청은 효과적인 경고 수단이 아니라고 봐요. 방울 하나만 믿고 걷기에는 근거가 부족해요.</p>
+      <p class="lead">도움이 될 수는 있지만, 방울 하나만 믿고 걷기에는 근거가 부족해요. 곰방울은 곰을 쫓는 도구가 아니라, 사람이 있다는 걸 미리 알려 갑자기 마주치는 일을 줄이려고 써요. 관찰 연구에서는 방울을 단 쪽이 나았지만 방울 덕분이라고 단정할 수는 없고, 미국 국립공원관리청은 효과적인 경고 수단이 아니라고 봐요.</p>
 
       <h2>기관마다 의견이 달라요</h2>
       <p>일본 환경성의 ${cite('env', '주부 지역 사무소')}는 국립공원에서 야외 활동을 할 때 방울이나 라디오처럼 소리 나는 물건을 가지고 다니라고 권해요. 곰에게 사람이 다가간다는 걸 알리기 위해서예요.</p>
@@ -462,12 +467,13 @@ const ARTICLES = [
     lang: 'ja',
     slug: 'kumasuzu-effect',
     published: '2026-12-22',
-    modified: '2026-12-22',
-    headline: '熊鈴の効果と限界',
+    modified: '2026-12-23',
+    headline: '熊鈴に効果はある？分かっていることと限界',
+    h1: '<span style="display:inline-block">熊鈴に効果はある？</span><span style="display:inline-block">分かっていることと限界</span>',
     desc: '熊鈴に効果はあるのか。携帯を勧める環境省の事務所、効果に否定的な米国の国立公園局、グリズリーの観察研究をもとに、熊鈴でできることと限界をまとめました。',
     sources: ['env', 'nps', 'glacier', 'yellowstone', 'jope', 'jirisan'],
     body: `
-      <p class="lead">熊鈴は、人がいることを早めに知らせて、クマと突然出会うことを減らすための道具です。クマを追い払うものではありません。役に立つ可能性を示す観察研究はありますが、米国の国立公園局は効果的な警告にならないとしています。鈴だけに頼らず、ほかの対策と組み合わせてください。</p>
+      <p class="lead">熊鈴は役に立つ可能性がありますが、鈴だけに頼れるほどの根拠は十分ではありません。これは人がいることを早めに知らせて、クマと突然出会うことを減らすための道具で、クマを追い払うものではありません。観察研究では差が見られましたが、鈴によるものとは断定できず、米国の国立公園局は効果的な警告にならないとしています。ほかの対策と組み合わせてください。</p>
 
       <h2>日本では携帯が勧められています</h2>
       <p>${cite('env', '環境省の中部地方環境事務所')}は、国立公園で活動する人に、鈴やラジオなど音の鳴るものを持つよう呼びかけています。出会いがしらを避けるため、人の接近をクマに知らせるのが目的です。周囲に気を配ることや、単独行動を避けることも一緒に挙げています。</p>
@@ -640,9 +646,9 @@ const ARTICLES = [
     lang: 'en',
     slug: 'do-bear-bells-work',
     published: '2026-12-22',
-    modified: '2026-12-22',
+    modified: '2026-12-23',
     headline: 'Do bear bells work?',
-    desc: 'The U.S. National Park Service says bear bells are not an effective warning. Here is what it recommends instead, what one field study found, and where bells fall short.',
+    desc: 'The U.S. National Park Service says bear bells don’t effectively warn bears. See what it advises instead, what one study found, and where bells fall short.',
     sources: ['nps', 'glacier', 'yellowstone', 'jope', 'env', 'jirisan'],
     body: `
       <p class="lead">According to the U.S. National Park Service, not well enough. It says ${cite('nps', 'bear bells do not effectively warn bears')} because a bear won’t hear them until you are already too close. It recommends yelling, clapping and talking instead. One observational study did find that bears moved away more often from hikers with bells, but it can’t show that the bells were the reason.</p>
@@ -743,8 +749,8 @@ const ARTICLES = [
     slug: 'bear-bell-etiquette',
     published: '2026-12-23',
     modified: '2026-12-23',
-    headline: 'Bear bell etiquette: when to ring it and when to silence it',
-    h1: 'Bear bell etiquette: <span style="display:inline-block">when to ring it and when to silence it</span>',
+    headline: 'Bear bell etiquette: when to ring it and silence it',
+    h1: 'Bear bell etiquette: <span style="display:inline-block">when to ring it and silence it</span>',
     desc: 'Bear bells can be annoying at a campground or on a shuttle. Here is where to silence one, how to do it with a real bell or an app, and when to ring it again.',
     sources: ['nps', 'glacier', 'yellowstone'],
     body: `
@@ -785,8 +791,8 @@ const ARTICLES = [
     slug: 'bear-bell-vs-bear-spray',
     published: '2026-12-23',
     modified: '2026-12-23',
-    headline: 'Bear bell or bear spray: they do different jobs',
-    h1: 'Bear bell or bear&nbsp;spray: <span style="display:inline-block">they do different jobs</span>',
+    headline: 'Bear bell vs. bear spray: they do different jobs',
+    h1: 'Bear bell vs. bear&nbsp;spray: <span style="display:inline-block">they do different jobs</span>',
     desc: 'A bear bell makes noise before you meet a bear. Bear spray is for a bear that comes at you. See what U.S. parks say about each and which to pack first.',
     sources: ['nps', 'glacier', 'yellowstone'],
     body: `
@@ -816,6 +822,241 @@ const ARTICLES = [
       <p>A bell app belongs on the bell side of this comparison, with the same limits. ${APP_NAME} is our app. It plays a bell sound timed to your phone’s motion, and it uses your phone’s battery. The free version rings while the app is on screen, for up to 2 minutes at a time. The lifetime unlock adds ringing with the screen off, plus controls on the Lock Screen (iPhone) or in the notification (Android). If you are choosing between the app and a real bell, <a href="../bear-bell-app/">see how they compare</a>.</p>
       <p>We have not found any study that tested whether a bell app works. We also haven’t measured how far the sound carries. ${APP_NAME} does not guarantee your safety, and it does not replace a real bell or bear spray.</p>`,
   },
+];
+
+// ── 질문과 답 ──────────────────────────────────────────────────
+
+// 질문은 세 언어가 같은 내용을 같은 순서로 둔다. 답의 첫 문장이 결론이고, 기존 글에 있는 사실만 쓴다.
+// facts 는 '한눈에 보기' 목록이고, 스토어와 체험 페이지 링크는 renderFaq 가 뒤에 붙인다.
+const FAQS = {
+  ko: {
+    headline: '곰방울 앱, 자주 묻는 질문',
+    desc: '스마트폰으로 곰방울을 대신할 수 있는지, 배터리와 소리 크기는 어떤지, 전파가 안 터져도 울리는지, 무료로 어디까지 쓸 수 있는지 답했어요.',
+    sources: ['env', 'nps'],
+    questions: [
+      {
+        question: '스마트폰으로 곰방울을 대신할 수 있나요?',
+        answers: [
+          `아니요, ${APP_NAME}은 보조 수단일 뿐이라 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수도 없어요. 배터리가 필요 없는 진짜 곰방울과 공원의 안내가 먼저예요. 앱도 진짜 방울도 사람이 있다는 걸 알리는 용도이지 곰을 쫓는 도구가 아니에요.`,
+          '앱과 진짜 방울의 차이는 <a href="../bear-bell-app/">둘을 비교한 글</a>에 적었어요.',
+        ],
+      },
+      {
+        question: '곰방울은 효과가 있나요?',
+        answers: [
+          `도움이 될 수는 있지만, 방울 하나만 믿고 걷기에는 근거가 부족해요. ${cite('env', '일본 환경성의 주부 지역 사무소')}는 국립공원에서 야외 활동을 할 때 방울이나 라디오처럼 소리 나는 물건을 가지고 다니라고 권해요. 반대로 미국 국립공원관리청은 곰이 방울 소리를 들었을 때는 이미 거리가 너무 가깝다고 보고, ${cite('nps', '소리쳐 부르기, 손뼉 치기, 대화하기')}가 더 낫다고 안내해요.`,
+          '앱 방울의 효과를 검증한 연구는 찾지 못했고, 관찰 연구 결과는 <a href="../bear-bell-effect/">곰방울 효과를 살펴본 글</a>에 정리했어요.',
+        ],
+      },
+      {
+        question: '소리는 얼마나 큰가요?',
+        answers: [
+          `${APP_NAME} 소리가 얼마나 큰지는 재 보지 않아서 숫자로 말할 수 없어요. 폰 기종, 음량, 폰을 넣은 주머니의 천에 따라 다르게 들려요. 산에서 넣고 다닐 자리에 폰을 넣고 걸으면서, 조금 떨어진 일행에게 들리는지 물어보세요.`,
+          '울림 정도는 짤랑짤랑, 딸랑, 조용히 3단계이고, 얼마나 쉽게 울리는지를 정해요.',
+        ],
+      },
+      {
+        question: '배터리는 얼마나 쓰나요?',
+        answers: [
+          `${APP_NAME}이 배터리를 얼마나 쓰는지는 아직 재 보지 않았어요. 폰 기종과 쓰는 방법에 따라서도 다르니, 동네를 걸으며 먼저 켜 보고 확인하세요.`,
+          '폰이 꺼지면 방울도 멈춰요. 오래 걷는 날에는 보조 배터리를 챙기고, 배터리가 줄면 앱부터 끄세요.',
+        ],
+      },
+      {
+        question: '전파가 안 터지는 산에서도 울리나요?',
+        answers: [
+          `네, ${APP_NAME}은 소리를 폰 안에서 바로 만들어서 통신이 안 되는 곳에서도 울려요. 앱을 내려받거나 평생 이용권을 살 때는 통신이 필요하니 집에서 미리 끝내세요. 비행기 모드로 바꿔 소리가 나는지 들어 본 다음 출발하면 돼요.`,
+        ],
+      },
+      {
+        question: '무료로 어디까지 쓸 수 있나요?',
+        answers: [
+          `${APP_NAME}은 무료로 쓰면 앱 화면을 켜 둔 동안에만, 한 번에 2분까지 울려요. 평생 이용권을 사면 시간 제한이 없어지고, 화면을 꺼도 울리고, iPhone은 잠금화면에서, Android는 알림에서 끄고 켤 수 있어요.`,
+          '평생 이용권은 한 번만 결제하면 되고, 구독과 광고는 없어요. 가격은 결제하기 전에 스토어에 표시돼요.',
+        ],
+      },
+      {
+        question: '위치나 개인정보를 수집하나요?',
+        answers: [
+          `아니요, ${APP_NAME}은 개인정보를 수집하지 않고 위치 정보도 쓰지 않아요. 계정도 필요 없어요. 움직임 센서 값은 방울을 울리려고 폰 안에서만 쓰고, 저장하거나 보내지 않아요. 자세한 내용은 <a href="../../privacy/#ko">개인정보처리방침</a>에 있어요.`,
+        ],
+      },
+      {
+        question: '산장이나 사람 많은 곳에서는 어떻게 하나요?',
+        answers: [
+          `대피소와 야영장, 버스, 붐비는 탐방로 입구와 정상에서는 방울을 꺼 주세요. ${APP_NAME}의 '조용히'는 덜 울리게 하는 설정이라 소리가 아예 안 나는 건 아니니 앱을 꺼야 해요. 한적한 길로 들어서기 전에 다시 켜는 것도 잊지 마세요.`,
+          '진짜 방울의 소리를 막는 법은 <a href="../bear-bell-manners/">곰방울을 끄는 곳과 울리는 곳</a>에 적었어요.',
+        ],
+      },
+    ],
+    factsTitle: '한눈에 보기',
+    facts: [
+      '가격: 앱은 무료로 받고, 평생 이용권은 한 번만 결제해요. 구독과 광고는 없고, 가격은 스토어에 표시돼요.',
+      '무료 체험: 앱 화면을 켜 둔 동안 한 번에 2분',
+      '평생 이용권: 시간 제한 없이 울리기, 화면을 꺼도 울리기, 잠금화면이나 알림에서 끄고 켜기',
+      `울림 정도: ${TRY.ko.levels.join(', ')} 3단계`,
+      '지원 기기: iPhone(iOS 16.4 이상), Android 7 이상. 평생 이용권의 잠금화면 버튼은 iOS 17부터 쓸 수 있어요.',
+      '데이터 수집: 없음. 위치 권한도 계정도 필요 없어요.',
+    ],
+    storesLabel: '받을 곳: ',
+    tryLabel: '설치 없이 들어 보기: ',
+  },
+  en: {
+    headline: 'Bear bell app: questions and answers',
+    desc: 'Can a phone replace a bear bell? Short answers on that, loudness, battery, using it with no signal, what is free, and what data the app collects.',
+    sources: ['nps', 'jope'],
+    questions: [
+      {
+        question: 'Can a phone replace a bear bell?',
+        answers: [
+          `No, ${APP_NAME} does not guarantee your safety, and it does not replace a real bell or bear spray. Use it only as a second sound alongside a real bell, which has no battery to run out, and put the park’s own guidance first. The app and a real bell only let others know a person is there, and neither repels bears.`,
+          'We compared the two in <a href="../bear-bell-app/">Bear bell app vs. real bear bell</a>.',
+        ],
+      },
+      {
+        question: 'Do bear bells work?',
+        answers: [
+          `Not well enough to rely on. The U.S. National Park Service says ${cite('nps', 'bear bells do not effectively warn bears')}, because a bear won’t hear them until you are already too close, and it recommends yelling, clapping and talking instead. ${cite('jope', 'One observational study')} did find that bears moved away more often from hikers with bells, but it can’t show that the bells were the reason.`,
+          'We have not found any study that tested whether a bell app works, and there is more on the evidence in <a href="../do-bear-bells-work/">Do bear bells work?</a>',
+        ],
+      },
+      {
+        question: 'How loud is it?',
+        answers: [
+          `We haven’t measured how loud ${APP_NAME} is, so we can’t give you a number. Your phone model, the volume and the fabric of your pocket all change how it sounds. Put the phone where you plan to carry it, start walking, and ask a friend a little way off whether they can hear it.`,
+          'The three ringing levels, Jingle, Ding and Quiet, change how easily it rings.',
+        ],
+      },
+      {
+        question: 'Does it drain the battery?',
+        answers: [
+          `${APP_NAME} uses your phone’s battery, but we haven’t measured how much. It will vary with your phone and how you use it, so try it on a walk near home and watch the battery level.`,
+          'When your phone dies, the bell stops too. For a long day out, bring a power bank, and keep enough charge for maps or an emergency call.',
+        ],
+      },
+      {
+        question: 'Does it work without a signal?',
+        answers: [
+          `Yes. ${APP_NAME} makes its sound on the phone itself, so it keeps ringing with no service. Downloading the app and buying the lifetime unlock do need a connection. Do both at home, then switch to airplane mode and check that it still rings.`,
+        ],
+      },
+      {
+        question: 'What is free and what is paid?',
+        answers: [
+          `The free version of ${APP_NAME} rings while the app is on screen, for up to 2 minutes at a time. The lifetime unlock removes the time limit, rings with the screen off, and lets you turn the bell on and off from the Lock Screen on iPhone or the notification on Android.`,
+          'The lifetime unlock is a one-time purchase. There is no subscription and there are no ads, and the store shows the price before you buy.',
+        ],
+      },
+      {
+        question: 'Does it collect location or personal data?',
+        answers: [
+          `No, ${APP_NAME} doesn’t collect personal data or use your location. There is no account to create. Motion sensor readings are used only on your phone to ring the bell, and they are never saved or sent. The <a href="../../privacy/#en">privacy policy</a> has the details.`,
+        ],
+      },
+      {
+        question: 'What about huts and crowded trails?',
+        answers: [
+          'Turn the bell off at huts and campgrounds, on shuttles, and at crowded trailheads and summits. The ringing level called Quiet is not a mute, so turn the app off when you need silence. Remember to turn it back on before you head onto a quieter stretch of trail.',
+          'For silencing a real bell, see <a href="../bear-bell-etiquette/">Bear bell etiquette</a>.',
+        ],
+      },
+    ],
+    factsTitle: 'At a glance',
+    facts: [
+      'Price: free to download, with a one-time lifetime unlock. No subscription and no ads. The store shows the price.',
+      'Free trial: 2 minutes at a time while the app is on screen',
+      'Lifetime unlock: no time limit, ringing with the screen off, and Lock Screen or notification controls',
+      `Ringing levels: ${TRY.en.levels.join(', ')}`,
+      'Devices: iPhone (iOS 16.4 or later) and Android 7 or later. The Lock Screen button in the lifetime unlock needs iOS 17 or later.',
+      'Data collected: none. No location access and no account.',
+    ],
+    storesLabel: 'Get it on: ',
+    tryLabel: 'Hear it without installing: ',
+  },
+  ja: {
+    headline: '熊鈴アプリのよくある質問',
+    desc: 'スマホは熊鈴の代わりになるのか。音の大きさ、電池、圏外での動作、無料で使える範囲、個人情報の扱いについて、短く答えます。',
+    sources: ['env', 'nps'],
+    questions: [
+      {
+        question: 'スマホは熊鈴の代わりになりますか？',
+        answers: [
+          `いいえ、${APP_NAME} は補助手段で、安全を保証するものではなく、本物の熊鈴やクマ撃退スプレーの代わりにはなりません。まず電池のいらない本物の熊鈴を用意し、公園や自治体の案内に従ってください。アプリも本物の鈴も人がいることを知らせるもので、クマを追い払う道具ではありません。`,
+          '詳しい違いは<a href="../kumasuzu-app/">熊鈴アプリと本物の熊鈴の違い</a>にまとめています。',
+        ],
+      },
+      {
+        question: '熊鈴に効果はありますか？',
+        answers: [
+          `役に立つ可能性はありますが、鈴だけに頼れるほどの根拠は十分ではありません。${cite('env', '環境省の中部地方環境事務所')}は、国立公園で活動する人に、鈴やラジオなど音の鳴るものを持つよう呼びかけています。一方、米国の国立公園局は、鈴の音がクマに届くころには距離が近すぎるとして、${cite('nps', '大きな声、手拍子、会話')}のほうが有効だと案内しています。`,
+          'アプリの鈴の効果を検証した研究は見つからず、観察研究の結果は<a href="../kumasuzu-effect/">熊鈴の効果を調べた記事</a>で紹介しています。',
+        ],
+      },
+      {
+        question: '音はどのくらい大きいですか？',
+        answers: [
+          `${APP_NAME} の音の大きさは測定していないため、数字ではお答えできません。スマホの機種や音量設定、ポケットの布などで聞こえ方は変わります。実際に使う場所に入れて歩き、少し離れた人に聞こえるか確かめてください。`,
+          '鳴りやすさは「チリンチリン」「チリン」「静か」の3段階から選べます。',
+        ],
+      },
+      {
+        question: '電池はどのくらい減りますか？',
+        answers: [
+          `${APP_NAME} を使ったときの電池の減り方は測定していません。機種や使い方でも変わるので、近所の散歩などで一度試し、どのくらい減るか確かめてください。`,
+          '電池が切れると音も止まります。長い山行ではモバイルバッテリーを用意し、緊急時の連絡に使う分は残しておいてください。',
+        ],
+      },
+      {
+        question: '圏外でも鳴りますか？',
+        answers: [
+          `はい、${APP_NAME} はスマホの中で音を作るので、圏外でも鳴ります。ただし、アプリのダウンロードと買い切り版の購入には通信が必要です。家で済ませ、機内モードにして鳴るかどうか確かめてから出発してください。`,
+        ],
+      },
+      {
+        question: '無料でどこまで使えますか？',
+        answers: [
+          `無料の ${APP_NAME} は、アプリの画面を表示している間だけ、1回2分まで鳴ります。買い切り版なら時間制限がなくなり、画面を消しても鳴って、iPhone はロック画面、Android は通知からオン・オフできます。`,
+          '買い切り版の支払いは一度だけで、サブスクも広告もありません。価格は購入前にストアに表示されます。',
+        ],
+      },
+      {
+        question: '位置情報や個人情報を集めますか？',
+        answers: [
+          `いいえ、${APP_NAME} は個人情報を集めず、位置情報も使いません。アカウントも不要です。モーションセンサーの値は鈴を鳴らすためにスマホの中だけで使い、保存も送信もしません。詳しくは<a href="../../privacy/#ja">プライバシーポリシー</a>をご覧ください。`,
+        ],
+      },
+      {
+        question: '山小屋や人の多い場所ではどうしますか？',
+        answers: [
+          `山小屋やテント場、電車やバスの中、人の多い登山口や山頂では鈴を止めましょう。${APP_NAME} の「静か」は鳴りにくくする設定で、消音ではないため、アプリをオフにしてください。人の少ない山道に入る前に、オンに戻すのも忘れないようにしましょう。`,
+          '本物の鈴を消音する方法は<a href="../kumasuzu-urusai/">熊鈴の消音方法とマナー</a>にまとめています。',
+        ],
+      },
+    ],
+    factsTitle: 'ひと目でわかるまとめ',
+    facts: [
+      '価格：アプリは無料でダウンロードでき、買い切り版の支払いは一度だけです。サブスクも広告もなく、価格はストアに表示されます。',
+      '無料体験：アプリの画面を表示している間、1回2分まで',
+      '買い切り版：時間制限なし、画面を消しても鳴る、ロック画面や通知からオン・オフ',
+      `鳴りやすさ：${TRY.ja.levels.join('、')}の3段階`,
+      '対応機種：iPhone（iOS 16.4 以降）、Android 7 以降。買い切り版のロック画面のボタンは iOS 17 以降で使えます。',
+      'データの収集：なし。位置情報もアカウントも不要です。',
+    ],
+    storesLabel: 'ダウンロード：',
+    tryLabel: 'インストールせずに聞く：',
+  },
+};
+
+// AI 검색이 읽는 요약(llms.txt). 페이지 목록은 renderLlmsTxt 가 붙인다.
+const LLMS_SUMMARY = `${APP_NAME} is a bear bell app for iPhone and Android. It plays a bell sound timed to the phone’s motion, to let others know a person is there. It is an aid only: it doesn’t repel bears, it does not guarantee safety, and it does not replace a real bell or bear spray. Follow the guidance of the park or local authority.`;
+
+const LLMS_LANG_NAMES = { ko: 'Korean', en: 'English', ja: 'Japanese' };
+
+const LLMS_FACTS = [
+  ...FAQS.en.facts,
+  'Signal: rings without a connection. Downloading the app and buying the lifetime unlock need one.',
+  'Not measured: how far the sound carries and how much battery it uses.',
+  'Evidence: we have not found any study that tested whether a bell app works.',
 ];
 
 const SOURCE_LABELS = {
@@ -851,6 +1092,7 @@ const esc = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').re
 
 const homeUrl = (lang) => `${SITE_URL}${lang}/`;
 const tryUrl = (lang) => `${homeUrl(lang)}try/`;
+const faqUrl = (lang) => `${homeUrl(lang)}faq/`;
 const articleUrl = (article) => `${homeUrl(article.lang)}${article.slug}/`;
 
 const appStoreUrl = (campaign) => {
@@ -944,12 +1186,12 @@ const renderAlternates = (lang, getUrl) => [
 ].join('\n');
 
 // pairedPath: 언어를 바꿔도 같은 페이지로 가는 경로. 짝이 없는 글은 비워서 홈으로 보낸다.
-// 큰 안내판이 없는 글에서는 사이트 이름을 작은 판에 적는다.
-const renderHeader = ({ lang, base, isHome = false, pairedPath = '' }) => {
-  const hasSign = isHome || Boolean(pairedPath);
+// 큰 안내판이 없는 글과 질문 페이지에서는 사이트 이름을 작은 판에 적는다.
+const renderHeader = ({ lang, base, isHome = false, pairedPath = '', hasSign = true }) => {
+  const isPaired = isHome || Boolean(pairedPath);
 
   const items = LANGS.map((code) => {
-    const current = code === lang ? ` aria-current="${hasSign ? 'page' : 'true'}"` : '';
+    const current = code === lang ? ` aria-current="${isPaired ? 'page' : 'true'}"` : '';
 
     return `      <li><a href="${base}${code}/${pairedPath}" hreflang="${code}" lang="${code}"${current}>${LANG_NAMES[code]}</a></li>`;
   });
@@ -968,8 +1210,10 @@ ${items.join('\n')}
 </header>`;
 };
 
+// 질문 페이지는 언어 폴더 안에 있어서, 체험 페이지처럼 같은 언어 폴더를 기준으로 잇는다
 const renderFooter = ({ lang, base }) => `<footer>
   <div>
+    <a href="${base.slice('../'.length)}faq/">${HOME[lang].faq}</a>
     <a href="${base}privacy/#${lang}">${HOME[lang].privacy}</a>
     <a href="${base}terms/#${lang}">${HOME[lang].terms}</a>
     <a href="${SUPPORT_URL}">${HOME[lang].support}</a>
@@ -1196,27 +1440,12 @@ const renderDates = ({ lang, published, modified }) => {
   return dates.join(', ');
 };
 
-const renderArticle = (article) => {
+// 글과 질문 페이지가 함께 쓰는 뼈대. pairedPath 는 세 언어가 짝을 이루는 페이지에만 준다.
+const renderReading = ({ page, url, extra, pairedPath = '', facts = '' }) => {
   // h1 은 줄바꿈을 다듬을 때만 따로 둔다
-  const { lang, slug, published, modified, headline, h1 = headline, desc, sources, body } = article;
+  const { lang, slug, published, modified, headline, h1 = headline, desc, sources, body } = page;
   const ui = ARTICLE_UI[lang];
   const base = '../../';
-  const url = articleUrl(article);
-
-  const jsonLd = renderJsonLd({
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline,
-    description: desc,
-    inLanguage: lang,
-    datePublished: published,
-    dateModified: modified,
-    mainEntityOfPage: url,
-    image: `${SITE_URL}assets/og.png`,
-    author: PUBLISHER,
-    publisher: PUBLISHER,
-    citation: sources.map((key) => SOURCES[key]),
-  });
 
   const reads = [
     { href: '../', label: ui.about, text: ui.aboutText },
@@ -1228,9 +1457,9 @@ const renderArticle = (article) => {
     })),
   ];
 
-  return `${renderHead({ lang, base, title: `${headline} | ${APP_NAME}`, desc, url, canonical: url, ogType: 'article', ogAlt: HOME[lang].ogAlt, extra: jsonLd })}
+  return `${renderHead({ lang, base, title: `${headline} | ${APP_NAME}`, desc, url, canonical: url, ogType: 'article', ogAlt: HOME[lang].ogAlt, extra })}
 <body class="reading">
-${renderHeader({ lang, base })}
+${renderHeader({ lang, base, pairedPath, hasSign: false })}
 
 <main>
   <article>
@@ -1243,7 +1472,7 @@ ${body}
 ${sources.map((key) => `        <li>${cite(key, SOURCE_LABELS[lang][key])}</li>`).join('\n')}
       </ul>
   </article>
-
+${facts}
   <section aria-labelledby="cta-title">
     <h2 id="cta-title">${ui.ctaTitle}</h2>
     <p>${ui.ctaText}</p>
@@ -1260,6 +1489,80 @@ ${renderFooter({ lang, base })}
 </body>
 </html>
 `;
+};
+
+// 글과 질문 페이지의 구조화 데이터가 함께 갖는 값. mainEntityOfPage 는 글에만 있고, 비어 있으면 결과에서 빠진다.
+const getReadingData = ({ lang, desc, published, modified, sources, mainEntityOfPage }) => ({
+  description: desc,
+  inLanguage: lang,
+  datePublished: published,
+  dateModified: modified,
+  mainEntityOfPage,
+  image: `${SITE_URL}assets/og.png`,
+  author: PUBLISHER,
+  publisher: PUBLISHER,
+  citation: sources.map((key) => SOURCES[key]),
+});
+
+const renderArticle = (article) => {
+  const url = articleUrl(article);
+
+  const jsonLd = renderJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.headline,
+    ...getReadingData({ ...article, mainEntityOfPage: url }),
+  });
+
+  return renderReading({ page: article, url, extra: jsonLd });
+};
+
+// ── 질문과 답 페이지 ───────────────────────────────────────────
+
+const stripTags = (html) => html.replace(/<[^>]+>/g, '');
+
+const renderFaq = (lang) => {
+  const faq = FAQS[lang];
+  const url = faqUrl(lang);
+  const campaign = `${lang}-faq`;
+
+  const body = faq.questions
+    .map(({ question, answers }) => `
+      <h2>${question}</h2>
+${answers.map((answer) => `      <p>${answer}</p>`).join('\n')}`)
+    .join('\n');
+
+  const page = { ...faq, lang, slug: 'faq', published: FAQ_PUBLISHED, modified: FAQ_MODIFIED, body };
+
+  const jsonLd = renderJsonLd({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    name: faq.headline,
+    url,
+    ...getReadingData(page),
+    mainEntity: faq.questions.map(({ question, answers }) => ({
+      '@type': 'Question',
+      name: question,
+      acceptedAnswer: { '@type': 'Answer', text: joinTitle(lang, answers.map(stripTags)) },
+    })),
+  });
+
+  const items = [
+    ...faq.facts,
+    `${faq.storesLabel}<a href="${esc(appStoreUrl(campaign))}">App Store</a>, <a href="${esc(playUrl(campaign))}">Google Play</a>`,
+    `${faq.tryLabel}<a href="../try/">${TRY[lang].readLabel}</a>`,
+  ];
+
+  const facts = `
+  <section aria-labelledby="facts-title">
+    <h2 id="facts-title">${faq.factsTitle}</h2>
+    <ul>
+${items.map((item) => `      <li>${item}</li>`).join('\n')}
+    </ul>
+  </section>
+`;
+
+  return renderReading({ page, url, extra: `${renderAlternates(lang, faqUrl)}\n${jsonLd}`, pairedPath: 'faq/', facts });
 };
 
 // ── 루트: 언어 페이지로 보낸다 ─────────────────────────────────
@@ -1308,6 +1611,7 @@ const renderSitemap = () => {
     ...LANGS.map((lang) => ({ url: homeUrl(lang), modified: HOME_MODIFIED })),
     ...LANGS.map((lang) => ({ url: tryUrl(lang), modified: TRY_MODIFIED })),
     ...ARTICLES.map((article) => ({ url: articleUrl(article), modified: article.modified })),
+    ...LANGS.map((lang) => ({ url: faqUrl(lang), modified: FAQ_MODIFIED })),
   ];
 
   const dated = pages.map(({ url, modified }) => `  <url><loc>${url}</loc><lastmod>${modified}</lastmod></url>`);
@@ -1318,6 +1622,49 @@ ${dated.join('\n')}
   <url><loc>${SITE_URL}privacy/</loc></url>
   <url><loc>${SITE_URL}terms/</loc></url>
 </urlset>
+`;
+};
+
+// ── llms.txt ───────────────────────────────────────────────────
+
+const renderLlmsTxt = () => {
+  const renderLink = ({ title, url, desc }) => `- [${title}](${url})${desc ? `: ${desc}` : ''}`;
+
+  const sections = LANGS.map((lang) => {
+    const links = [
+      { title: HOME[lang].title, url: homeUrl(lang), desc: HOME[lang].desc },
+      { title: TRY[lang].title, url: tryUrl(lang), desc: TRY[lang].desc },
+      { title: FAQS[lang].headline, url: faqUrl(lang), desc: FAQS[lang].desc },
+      ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
+        title: article.headline,
+        url: articleUrl(article),
+        desc: article.desc,
+      })),
+    ];
+
+    return `## Pages in ${LLMS_LANG_NAMES[lang]}
+
+${links.map(renderLink).join('\n')}
+`;
+  });
+
+  const policies = [
+    { title: HOME.en.privacy, url: `${SITE_URL}privacy/` },
+    { title: HOME.en.terms, url: `${SITE_URL}terms/` },
+  ];
+
+  return `# ${APP_NAME}
+
+> ${LLMS_SUMMARY}
+
+## Facts
+
+${[...LLMS_FACTS.map((fact) => `- ${fact}`), `- Download: [App Store](${appStoreUrl('llms')}), [Google Play](${playUrl('llms')})`].join('\n')}
+
+${sections.join('\n')}
+## Policies (English, Korean, Japanese)
+
+${policies.map(renderLink).join('\n')}
 `;
 };
 
@@ -1349,5 +1696,7 @@ write('index.html', renderRoot());
 LANGS.forEach((lang) => write(`${lang}/index.html`, renderHome(lang)));
 LANGS.forEach((lang) => write(`${lang}/try/index.html`, renderTry(lang)));
 ARTICLES.forEach((article) => write(`${article.lang}/${article.slug}/index.html`, renderArticle(article)));
+LANGS.forEach((lang) => write(`${lang}/faq/index.html`, renderFaq(lang)));
 write('sitemap.xml', renderSitemap());
+write('llms.txt', renderLlmsTxt());
 write('assets/BellWorklet.js', renderWorklet());
