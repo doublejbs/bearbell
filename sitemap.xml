@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://doublejbs.github.io/bearbell/ko/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/en/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/ja/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/ko/try/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/en/try/</loc><lastmod>2026-12-22</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/ja/try/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/ko/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/en/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/ja/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/ko/try/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/en/try/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/ja/try/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://doublejbs.github.io/bearbell/ko/bear-bell-effect/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://doublejbs.github.io/bearbell/ko/bear-bell-app/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://doublejbs.github.io/bearbell/ko/bear-bell-manners/</loc><lastmod>2026-12-23</lastmod></url>
@@ -22,6 +22,6 @@
   <url><loc>https://doublejbs.github.io/bearbell/ko/faq/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://doublejbs.github.io/bearbell/en/faq/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://doublejbs.github.io/bearbell/ja/faq/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://doublejbs.github.io/bearbell/privacy/</loc></url>
-  <url><loc>https://doublejbs.github.io/bearbell/terms/</loc></url>
+  <url><loc>https://doublejbs.github.io/bearbell/privacy/</loc><lastmod>2026-09-28</lastmod></url>
+  <url><loc>https://doublejbs.github.io/bearbell/terms/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

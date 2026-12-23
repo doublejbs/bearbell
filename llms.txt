@@ -4,12 +4,14 @@
 
 ## Facts
 
+- App: bearbell (store name: Bear Bell - Rings as You Walk)
 - Price: free to download, with a one-time lifetime unlock. No subscription and no ads. The store shows the price.
 - Free trial: 2 minutes at a time while the app is on screen
 - Lifetime unlock: no time limit, ringing with the screen off, and Lock Screen or notification controls
 - Ringing levels: Jingle, Ding, Quiet
 - Devices: iPhone (iOS 16.4 or later) and Android 7 or later. The Lock Screen button in the lifetime unlock needs iOS 17 or later.
 - Data collected: none. No location access and no account.
+- Store name in other languages: 곰방울 베어벨 bearbell - 등산 방울 (Korean), 熊鈴 bearbell - 振ると鳴る熊よけ鈴 (Japanese)
 - Signal: rings without a connection. Downloading the app and buying the lifetime unlock need one.
 - Not measured: how far the sound carries and how much battery it uses.
 - Evidence: we have not found any study that tested whether a bell app works.
@@ -17,7 +19,7 @@
 
 ## Pages in Korean
 
-- [곰방울 앱 bearbell | 걸으면 울리는 등산용 방울](https://doublejbs.github.io/bearbell/ko/): 폰을 흔들거나 걸으면 울리는 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.
+- [곰방울 앱 bearbell | 걸으면 울리는 등산용 방울](https://doublejbs.github.io/bearbell/ko/): 폰을 흔들거나 걸으면 울리는 iPhone·Android용 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.
 - [브라우저에서 울려 보는 곰방울 | bearbell](https://doublejbs.github.io/bearbell/ko/try/): 설치 없이 울려 보는 곰방울이에요. 방울을 누르거나 끌거나 폰을 흔들면 속의 추가 벽에 부딪히고, 그 순간을 계산해 소리를 만들어요.
 - [곰방울 앱, 자주 묻는 질문](https://doublejbs.github.io/bearbell/ko/faq/): 스마트폰으로 곰방울을 대신할 수 있는지, 배터리와 소리 크기는 어떤지, 전파가 안 터져도 울리는지, 무료로 어디까지 쓸 수 있는지 답했어요.
 - [곰방울 효과, 정말 있을까](https://doublejbs.github.io/bearbell/ko/bear-bell-effect/): 곰방울이 정말 도움이 되는지 일본 환경성, 미국 국립공원관리청, 관찰 연구, 지리산의 곰 주의 종을 근거로 살펴봤어요. 앱 방울의 한계도 함께 적었어요.
@@ -27,7 +29,7 @@
 
 ## Pages in English
 
-- [Bear bell app bearbell | Rings as you walk](https://doublejbs.github.io/bearbell/en/): A bear bell app for your phone. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.
+- [Bear bell app bearbell | Rings as you walk](https://doublejbs.github.io/bearbell/en/): A bear bell app for iPhone and Android. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.
 - [Ring a bear bell in your browser | bearbell](https://doublejbs.github.io/bearbell/en/try/): A bear bell you can ring without installing anything. Tap it, drag it or shake your phone. The page works out when the clapper hits the wall and makes the sound right then.
 - [Bear bell app: questions and answers](https://doublejbs.github.io/bearbell/en/faq/): Can a phone replace a bear bell? Short answers on that, loudness, battery, using it with no signal, what is free, and what data the app collects.
 - [Do bear bells work?](https://doublejbs.github.io/bearbell/en/do-bear-bells-work/): The U.S. National Park Service says bear bells don’t effectively warn bears. See what it advises instead, what one study found, and where bells fall short.
@@ -37,7 +39,7 @@
 
 ## Pages in Japanese
 
-- [熊鈴アプリ bearbell｜歩くと鳴る、振ると鳴る](https://doublejbs.github.io/bearbell/ja/): スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。
+- [熊鈴アプリ bearbell｜歩くと鳴る、振ると鳴る](https://doublejbs.github.io/bearbell/ja/): スマホを振ったり、持って歩いたりすると鳴る、iPhone・Android 対応の熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。
 - [ブラウザで鳴らせる熊鈴｜bearbell](https://doublejbs.github.io/bearbell/ja/try/): インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。
 - [熊鈴アプリのよくある質問](https://doublejbs.github.io/bearbell/ja/faq/): スマホは熊鈴の代わりになるのか。音の大きさ、電池、圏外での動作、無料で使える範囲、個人情報の扱いについて、短く答えます。
 - [熊鈴アプリと本物の熊鈴の違い](https://doublejbs.github.io/bearbell/ja/kumasuzu-app/): 熊鈴アプリと本物の熊鈴は何が違うのか。電池、圏外での動作、オン・オフのしやすさ、山小屋でのマナーに分けて、アプリの弱点も含めて整理しました。

@@ -76,6 +76,7 @@ const SEARCH_ARTICLES = [
 // 질문은 세 언어가 같은 내용을 같은 순서로 둔다
 const FAQ_QUESTIONS = {
   ko: [
+    'iPhone과 Android에서 쓸 수 있는 곰방울 앱이 있나요?',
     '스마트폰으로 곰방울을 대신할 수 있나요?',
     '곰방울은 효과가 있나요?',
     '소리는 얼마나 큰가요?',
@@ -86,6 +87,7 @@ const FAQ_QUESTIONS = {
     '산장이나 사람 많은 곳에서는 어떻게 하나요?',
   ],
   en: [
+    'Is there a bear bell app for iPhone and Android?',
     'Can a phone replace a bear bell?',
     'Do bear bells work?',
     'How loud is it?',
@@ -96,6 +98,7 @@ const FAQ_QUESTIONS = {
     'What about huts and crowded trails?',
   ],
   ja: [
+    'iPhone と Android で使える熊鈴アプリはありますか？',
     'スマホは熊鈴の代わりになりますか？',
     '熊鈴に効果はありますか？',
     '音はどのくらい大きいですか？',
@@ -120,7 +123,39 @@ const RULED_PAGES = [...SEARCH_ARTICLES, ...FAQ_PAGES];
 // 홈 3 + 체험 3 + 글 13 + 질문과 답 3 + 개인정보 1 + 약관 1
 const SITEMAP_COUNT = 24;
 
+// 스토어에 등록된 이름 (앱 저장소의 docs/StoreListing.md)
+const STORE_NAMES = {
+  ko: '곰방울 베어벨 bearbell - 등산 방울',
+  en: 'Bear Bell - Rings as You Walk',
+  ja: '熊鈴 bearbell - 振ると鳴る熊よけ鈴',
+};
+
+// 날짜 줄의 발행자 표기. 개인정보처리방침의 운영자 표기와 같다
+const BYLINE_NAMES = { ko: '마그마', en: 'Magma (마그마)', ja: 'マグマ（Magma）' };
+const BYLINE_GAPS = { ko: ', ', en: ', ', ja: '、' };
+
+const OG_LOCALES = { ko: 'ko_KR', en: 'en_US', ja: 'ja_JP' };
+
+const APP_ID = `${SITE_URL}#app`;
+
+const APP_LINKS = [
+  'https://apps.apple.com/app/id6819491691',
+  'https://play.google.com/store/apps/details?id=com.doublejbs.bearbell',
+  'https://x.com/bearbell_app',
+  'https://www.youtube.com/@bearbellapp',
+];
+
+// 세 언어가 같은 내용을 다루는 글
+const PAIRED_ARTICLES = [
+  { ko: 'bear-bell-effect', en: 'do-bear-bells-work', ja: 'kumasuzu-effect' },
+  { ko: 'bear-bell-app', en: 'bear-bell-app', ja: 'kumasuzu-app' },
+  { ko: 'bear-bell-manners', en: 'bear-bell-etiquette', ja: 'kumasuzu-urusai' },
+];
+
+const UNPAIRED_ARTICLE_COUNT = 4;
+
 const TERMS_PATH = 'terms/index.html';
+const NOT_FOUND_PATH = '404.html';
 const TERMS_LABELS = { ko: '이용약관', en: 'Terms of use', ja: '利用規約' };
 
 // 세 언어의 항목은 같은 내용을 같은 순서로 둔다
@@ -456,7 +491,168 @@ const getAnswers = (path) =>
 
 const getJsonLd = (path) => JSON.parse(read(path).match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 
-test('질문 페이지에 질문 8개가 정한 순서로 있고 답은 문단 1~2개다', () => {
+test('홈의 첫 문단에 앱 이름과 기종이 있다', () => {
+  LANGS.forEach((lang) => {
+    const [first] = getParagraphs(`${lang}/index.html`);
+
+    ['bearbell', 'iPhone', 'Android'].forEach((word) => assert.ok(first.includes(word), `${lang} → ${word}`));
+    ['iPhone', 'Android'].forEach((word) => assert.ok(getDescription(`${lang}/index.html`).includes(word), `${lang} → ${word}`));
+  });
+});
+
+const homeFiles = LANGS.map((lang) => `${lang}/index.html`);
+const tryFiles = LANGS.map((lang) => `${lang}/try/index.html`);
+
+test('모든 페이지의 구조화 데이터가 올바른 JSON 이고 가격·평점이 없다', () => {
+  siteFiles
+    .filter((path) => path.endsWith('.html'))
+    .forEach((path) => {
+      const blocks = [...read(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+
+      blocks.forEach(([, text]) => {
+        assert.doesNotThrow(() => JSON.parse(text), path);
+        assert.doesNotMatch(text, /"(?:offers|aggregateRating|review)"/, path);
+      });
+    });
+
+  [...homeFiles, ...tryFiles, ...articleFiles].forEach((path) => assert.ok(getJsonLd(path)['@type'], path));
+});
+
+test('홈의 구조화 데이터가 앱을 하나로 묶고 나머지 페이지가 그 앱을 가리킨다', () => {
+  homeFiles.forEach((path) => {
+    const jsonLd = getJsonLd(path);
+
+    assert.equal(jsonLd['@type'], 'MobileApplication', path);
+    assert.equal(jsonLd['@id'], APP_ID, path);
+    assert.equal(jsonLd.name, 'bearbell', path);
+    assert.deepEqual([...jsonLd.alternateName].sort(), Object.values(STORE_NAMES).sort(), path);
+    assert.deepEqual(jsonLd.sameAs, APP_LINKS, path);
+  });
+
+  [...tryFiles, ...articleFiles].forEach((path) => assert.deepEqual(getJsonLd(path).about, { '@id': APP_ID }, path));
+  tryFiles.forEach((path) => assert.ok(getJsonLd(path).name.includes('bearbell'), path));
+});
+
+test('발행자에 로고와 다른 이름이 있고 글·질문 페이지의 날짜 줄에 언어별 이름이 나온다', () => {
+  [...homeFiles, ...tryFiles, ...articleFiles].forEach((path) => {
+    const { publisher } = getJsonLd(path);
+
+    assert.equal(publisher.logo, `${SITE_URL}assets/icon-512.png`, path);
+    assert.equal(publisher.name, '마그마', path);
+    assert.deepEqual(publisher.alternateName, ['Magma', 'magmacorp'], path);
+  });
+
+  articleFiles.forEach((path) => {
+    const [, byline] = getArticle(path).match(/<p class="small">([\s\S]*?)<\/p>/);
+
+    const lang = path.split('/')[0];
+
+    assert.ok(stripTags(byline).startsWith(`${BYLINE_NAMES[lang]}${BYLINE_GAPS[lang]}`), path);
+  });
+});
+
+test('질문 페이지와 llms.txt 에 스토어 이름이 있다', () => {
+  const text = read('llms.txt');
+
+  FAQ_PAGES.forEach(({ path, lang }) => {
+    const [first] = getAnswers(`${path}index.html`);
+
+    assert.ok(first.paragraphs.join(' ').includes(STORE_NAMES[lang]), path);
+    assert.ok(getSection(`${path}index.html`, 'facts-title').includes(STORE_NAMES[lang]), path);
+    assert.ok(text.includes(STORE_NAMES[lang]), lang);
+  });
+});
+
+test('홈·체험·글의 더 읽기에 같은 언어의 질문 페이지가 있고 질문 페이지에는 없다', () => {
+  [...homeFiles, ...tryFiles, ...articleFiles].forEach((path) => {
+    const lang = path.split('/')[0];
+    const faqPath = `${lang}/faq/index.html`;
+    const [, list] = read(path).match(/<ul class="reads">([\s\S]*?)<\/ul>/);
+    const targets = [...list.matchAll(/href="([^"]+)"/g)].map(([, href]) => join(dirname(path), href, 'index.html'));
+
+    assert.equal(targets.filter((target) => target === faqPath).length, path === faqPath ? 0 : 1, path);
+  });
+});
+
+const getAlternates = (path) =>
+  Object.fromEntries([...read(path).matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, code, url]) => [code, url]));
+
+const getLocaleAlternates = (path) =>
+  [...read(path).matchAll(/<meta property="og:locale:alternate" content="([^"]+)">/g)].map(([, locale]) => locale);
+
+test('짝을 이루는 글은 서로를 가리키고 언어 메뉴도 짝 글로 간다', () => {
+  PAIRED_ARTICLES.forEach((slugs) => {
+    const urls = Object.fromEntries(LANGS.map((lang) => [lang, `${SITE_URL}${lang}/${slugs[lang]}/`]));
+
+    LANGS.forEach((lang) => {
+      const path = `${lang}/${slugs[lang]}/index.html`;
+      const [menu] = read(path).match(/<ul class="langs">[\s\S]*?<\/ul>/);
+
+      assert.deepEqual(getAlternates(path), { ...urls, 'x-default': urls[DEFAULT_LANG] }, path);
+      assert.deepEqual(getLocaleAlternates(path), LANGS.filter((code) => code !== lang).map((code) => OG_LOCALES[code]), path);
+      LANGS.forEach((code) => assert.ok(menu.includes(`<a href="../../${code}/${slugs[code]}/" hreflang="${code}"`), `${path} → ${code}`));
+    });
+  });
+});
+
+test('짝이 없는 글에는 hreflang 이 없고 언어 메뉴가 홈으로 간다', () => {
+  const paired = PAIRED_ARTICLES.flatMap((slugs) => LANGS.map((lang) => `${lang}/${slugs[lang]}/index.html`));
+  const unpaired = articleFiles.filter((path) => !paired.includes(path) && !path.includes('/faq/'));
+
+  assert.equal(unpaired.length, UNPAIRED_ARTICLE_COUNT);
+  unpaired.forEach((path) => {
+    assert.deepEqual(getAlternates(path), {}, path);
+    assert.deepEqual(getLocaleAlternates(path), [], path);
+    LANGS.forEach((code) => assert.ok(read(path).includes(`<a href="../../${code}/" hreflang="${code}"`), path));
+  });
+});
+
+test('개인정보·약관 페이지에 설명·canonical·아이콘·og 태그가 있다', () => {
+  ['privacy/', 'terms/'].forEach((path) => {
+    const html = read(`${path}index.html`);
+    const description = getDescription(`${path}index.html`);
+    const [, title] = html.match(/<title>([^<]+)<\/title>/);
+
+    assert.match(description, /^[^.]+\.$/, path);
+    assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)">/g)].map(([, url]) => url), [`${SITE_URL}${path}`], path);
+    assert.ok(html.includes('<meta name="twitter:site" content="@bearbell_app">'), path);
+    assert.ok(html.includes('href="../favicon.png"'), path);
+    assert.ok(html.includes(`<meta property="og:title" content="${title}">`), path);
+    assert.ok(html.includes(`<meta property="og:description" content="${description}">`), path);
+    assert.ok(html.includes(`<meta property="og:url" content="${SITE_URL}${path}">`), path);
+    assert.ok(html.includes(`<meta property="og:image" content="${SITE_URL}assets/og.png">`), path);
+  });
+});
+
+test('404 페이지는 색인하지 않고 세 언어 홈으로 가며 주소가 모두 절대주소다', () => {
+  const html = read(NOT_FOUND_PATH);
+  const links = [...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(([, link]) => link);
+
+  assert.ok(html.includes('<meta name="robots" content="noindex">'));
+  assert.doesNotMatch(html, /rel="canonical"/);
+  // 없는 주소의 깊이를 알 수 없어서 상대주소를 쓰면 깨진다
+  links.forEach((link) => assert.match(link, /^https:\/\//));
+  LANGS.forEach((lang) => assert.ok(links.includes(`${SITE_URL}${lang}/`), lang));
+  assert.equal(getParagraphs(NOT_FOUND_PATH).length, 1);
+});
+
+test('사이트맵의 모든 주소에 수정일이 있고 404 페이지가 없다', () => {
+  const sitemap = read('sitemap.xml');
+  const dates = Object.fromEntries([...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>(\d{4}-\d{2}-\d{2})<\/lastmod><\/url>/g)].map(([, url, date]) => [url, date]));
+
+  assert.equal(Object.keys(dates).length, SITEMAP_COUNT);
+  assert.doesNotMatch(sitemap, /404/);
+  LANGS.forEach((lang) => ['', 'try/'].forEach((path) => assert.equal(dates[`${SITE_URL}${lang}/${path}`], '2026-12-23', `${lang}/${path}`)));
+  assert.equal(dates[`${SITE_URL}privacy/`], '2026-09-28');
+  assert.equal(dates[`${SITE_URL}terms/`], '2026-12-23');
+  articleFiles.forEach((path) => assert.equal(dates[`${SITE_URL}${path.replace('index.html', '')}`], getJsonLd(path).dateModified, path));
+});
+
+test('생성한 페이지에 X 계정이 적혀 있다', () => {
+  [...homeFiles, ...tryFiles, ...articleFiles].forEach((path) => assert.ok(read(path).includes('<meta name="twitter:site" content="@bearbell_app">'), path));
+});
+
+test('질문 페이지에 질문 9개가 정한 순서로 있고 답은 문단 1~2개다', () => {
   FAQ_PAGES.forEach(({ path, lang }) => {
     const answers = getAnswers(`${path}index.html`);
 

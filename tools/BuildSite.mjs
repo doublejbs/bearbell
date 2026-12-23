@@ -1,7 +1,7 @@
 // 소개 사이트 생성기 (의존성 없음)
 //   실행: node tools/BuildSite.mjs [출력 폴더]   (출력 폴더를 빼면 사이트를 덮어쓴다)
 //   테스트: node --test tools/__tests__/
-// index.html, ko/, en/, ja/, sitemap.xml, llms.txt, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
+// index.html, 404.html, ko/, en/, ja/, sitemap.xml, llms.txt, assets/BellWorklet.js 를 덮어쓴다. 결과물도 함께 커밋하고 직접 고치지 않는다.
 // privacy/, terms/ 와 나머지 assets/ 는 건드리지 않는다.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -16,17 +16,34 @@ const APP_NAME = 'bearbell';
 const APP_STORE_PT = '';
 // Search Console 소유 확인 값. 확인이 끝난 뒤에도 지우면 등록이 풀린다.
 const GOOGLE_SITE_VERIFICATION = 'B004SkHgWppILkoPpboh837JbWhfPByRypk8U227iPw';
-// 소개 페이지를 고친 날 (사이트맵). 글의 날짜는 ARTICLES 의 published·modified 에 둔다.
-const HOME_MODIFIED = '2026-12-22';
-const TRY_MODIFIED = '2026-12-22';
+// 페이지를 고친 날 (사이트맵). 글의 날짜는 ARTICLES 의 published·modified 에 둔다.
+const HOME_MODIFIED = '2026-12-23';
+const TRY_MODIFIED = '2026-12-23';
+const FAQ_SLUG = 'faq';
 const FAQ_PUBLISHED = '2026-12-23';
 const FAQ_MODIFIED = '2026-12-23';
+// 손으로 쓴 두 페이지는 시행일을 적는다
+const PRIVACY_MODIFIED = '2026-09-28';
+const TERMS_MODIFIED = '2026-12-23';
 
 const SITE_URL = 'https://doublejbs.github.io/bearbell/';
 const APP_STORE_ID = '6819491691';
 const PLAY_PACKAGE = 'com.doublejbs.bearbell';
+const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
+const PLAY_URL = `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}`;
+const X_ACCOUNT = 'bearbell_app';
+const YOUTUBE_URL = 'https://www.youtube.com/@bearbellapp';
+// 스토어에 등록된 이름 그대로 둔다 (앱 저장소의 docs/StoreListing.md). ja 이름 속의 말은 고유명으로만 쓰고 풀어 쓰지 않는다.
+const STORE_NAMES = {
+  ko: '곰방울 베어벨 bearbell - 등산 방울',
+  en: 'Bear Bell - Rings as You Walk',
+  ja: '熊鈴 bearbell - 振ると鳴る熊よけ鈴',
+};
 const SUPPORT_URL = 'https://github.com/doublejbs/bearbell/issues';
 const OPERATOR = '마그마';
+const OPERATOR_ALIASES = ['Magma', 'magmacorp'];
+// 글의 날짜 줄에 쓰는 표기. privacy/index.html 의 운영자 표기와 같게 둔다.
+const OPERATOR_LABELS = { ko: OPERATOR, en: `Magma (<span lang="ko">${OPERATOR}</span>)`, ja: 'マグマ（Magma）' };
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUTPUT = process.argv[2] ? resolve(process.argv[2]) : ROOT;
@@ -54,10 +71,10 @@ const cite = (key, label) => `<a href="${SOURCES[key]}">${label}</a>`;
 const HOME = {
   ko: {
     title: `곰방울 앱 ${APP_NAME} | 걸으면 울리는 등산용 방울`,
-    desc: '폰을 흔들거나 걸으면 울리는 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.',
+    desc: '폰을 흔들거나 걸으면 울리는 iPhone·Android용 곰방울 앱이에요. 산에서 사람이 있다는 걸 소리로 알려요. 무료로 받아 2분씩 체험할 수 있고, 광고와 구독이 없어요.',
     h1: ['걸으면 울리는', '곰방울 앱'],
     signWidth: 6.15,
-    lede: '폰을 들고 걸으면 울리는 방울로, 산에서 사람이 있다는 걸 알리려고 만들었어요.',
+    lede: `${APP_NAME}은 폰을 들고 걸으면 울리는 iPhone·Android용 곰방울 앱으로, 산에서 사람이 있다는 걸 알리려고 만들었어요.`,
     langLabel: '언어',
     bellLabel: '방울 울리기',
     shake: '흔들어 보기',
@@ -90,10 +107,10 @@ const HOME = {
   },
   en: {
     title: `Bear bell app ${APP_NAME} | Rings as you walk`,
-    desc: 'A bear bell app for your phone. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.',
+    desc: 'A bear bell app for iPhone and Android. It rings when you walk or shake it, letting others on the trail know you are there. Free to try, with no ads or subscription.',
     h1: ['A bear bell app', 'for your phone'],
     signWidth: 6.6,
-    lede: 'It rings as you walk with your phone, and I made it to let others on the trail know someone is there.',
+    lede: `${APP_NAME} is a bear bell app for iPhone and Android that rings as you walk with your phone, and I made it to let others on the trail know someone is there.`,
     langLabel: 'Language',
     bellLabel: 'Ring the bell',
     shake: 'Try shaking',
@@ -125,10 +142,10 @@ const HOME = {
   },
   ja: {
     title: `熊鈴アプリ ${APP_NAME}｜歩くと鳴る、振ると鳴る`,
-    desc: 'スマホを振ったり、持って歩いたりすると鳴る熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。',
+    desc: 'スマホを振ったり、持って歩いたりすると鳴る、iPhone・Android 対応の熊鈴アプリです。山で人がいることを音で知らせます。無料で2分ずつ試せて、広告もサブスクもありません。',
     h1: ['歩くと鳴る', '熊鈴アプリ'],
     signWidth: 4.95,
-    lede: 'スマホを持って歩くと鳴る鈴で、山で人がいることを知らせるために作りました。',
+    lede: `${APP_NAME} は、山で人がいることを知らせるために作った、スマホを持って歩くと鳴る iPhone・Android 対応の熊鈴アプリです。`,
     langLabel: '言語',
     bellLabel: '鈴を鳴らす',
     shake: '振ってみる',
@@ -162,10 +179,12 @@ const HOME = {
 
 // ── 체험 페이지 문구 ───────────────────────────────────────────
 
+// appName 은 구조화 데이터에만 쓴다.
 // levels 는 앱 문구(src/i18n/Translations.ts 의 sensitivity.labels)와 같게 둔다. 순서는 LEVELS(high, mid, low)와 같다.
 const TRY = {
   ko: {
     title: `브라우저에서 울려 보는 곰방울 | ${APP_NAME}`,
+    appName: `${APP_NAME}: 브라우저에서 울려 보는 곰방울`,
     desc: '설치 없이 울려 보는 곰방울이에요. 방울을 누르거나 끌거나 폰을 흔들면 속의 추가 벽에 부딪히고, 그 순간을 계산해 소리를 만들어요.',
     h1: ['흔들면 울려요'],
     signWidth: 6.15,
@@ -180,6 +199,7 @@ const TRY = {
   },
   en: {
     title: `Ring a bear bell in your browser | ${APP_NAME}`,
+    appName: `${APP_NAME}: ring a bear bell in your browser`,
     desc: 'A bear bell you can ring without installing anything. Tap it, drag it or shake your phone. The page works out when the clapper hits the wall and makes the sound right then.',
     h1: ['Shake to ring'],
     signWidth: 5.95,
@@ -194,6 +214,7 @@ const TRY = {
   },
   ja: {
     title: `ブラウザで鳴らせる熊鈴｜${APP_NAME}`,
+    appName: `${APP_NAME}：ブラウザで鳴らせる熊鈴`,
     desc: 'インストールなしで鳴らせる熊鈴です。鈴をタップしても、つかんで動かしても、スマホを振っても鳴ります。振り子が壁に当たる瞬間を計算して、その場で音を作ります。',
     h1: ['振ると鳴ります'],
     signWidth: 6.8,
@@ -240,10 +261,12 @@ const ARTICLE_UI = {
   },
 };
 
+// pair 가 같은 글은 언어만 다른 짝이다. 세 언어가 모두 있어야 하고, 짝이 없는 글에는 두지 않는다.
 const ARTICLES = [
   {
     lang: 'ko',
     slug: 'bear-bell-effect',
+    pair: 'effect',
     published: '2026-12-22',
     modified: '2026-12-23',
     headline: '곰방울 효과, 정말 있을까',
@@ -289,6 +312,7 @@ const ARTICLES = [
   {
     lang: 'ko',
     slug: 'bear-bell-app',
+    pair: 'compare',
     published: '2026-12-23',
     modified: '2026-12-23',
     headline: '곰방울 앱과 진짜 곰방울, 무엇이 다를까',
@@ -339,6 +363,7 @@ const ARTICLES = [
   {
     lang: 'ko',
     slug: 'bear-bell-manners',
+    pair: 'etiquette',
     published: '2026-12-23',
     modified: '2026-12-23',
     headline: '곰방울, 언제 끄고 언제 울릴까',
@@ -415,6 +440,7 @@ const ARTICLES = [
   {
     lang: 'ja',
     slug: 'kumasuzu-app',
+    pair: 'compare',
     published: '2026-12-22',
     modified: '2026-12-22',
     headline: '熊鈴アプリと本物の熊鈴の違い',
@@ -466,6 +492,7 @@ const ARTICLES = [
   {
     lang: 'ja',
     slug: 'kumasuzu-effect',
+    pair: 'effect',
     published: '2026-12-22',
     modified: '2026-12-23',
     headline: '熊鈴に効果はある？分かっていることと限界',
@@ -520,6 +547,7 @@ const ARTICLES = [
   {
     lang: 'ja',
     slug: 'kumasuzu-urusai',
+    pair: 'etiquette',
     published: '2026-12-23',
     modified: '2026-12-23',
     headline: '熊鈴がうるさいと言われない消音方法とマナー',
@@ -645,6 +673,7 @@ const ARTICLES = [
   {
     lang: 'en',
     slug: 'do-bear-bells-work',
+    pair: 'effect',
     published: '2026-12-22',
     modified: '2026-12-23',
     headline: 'Do bear bells work?',
@@ -696,6 +725,7 @@ const ARTICLES = [
   {
     lang: 'en',
     slug: 'bear-bell-app',
+    pair: 'compare',
     published: '2026-12-23',
     modified: '2026-12-23',
     headline: 'Bear bell app vs. real bear bell',
@@ -747,6 +777,7 @@ const ARTICLES = [
   {
     lang: 'en',
     slug: 'bear-bell-etiquette',
+    pair: 'etiquette',
     published: '2026-12-23',
     modified: '2026-12-23',
     headline: 'Bear bell etiquette: when to ring it and silence it',
@@ -835,6 +866,12 @@ const FAQS = {
     sources: ['env', 'nps'],
     questions: [
       {
+        question: 'iPhone과 Android에서 쓸 수 있는 곰방울 앱이 있나요?',
+        answers: [
+          `네, ${APP_NAME}이 있어요. App Store와 Google Play에 '${STORE_NAMES.ko}'이라는 이름으로 올라와 있어요. 폰이 움직이면 울려서 사람이 있다는 걸 알리지만, 곰을 쫓지는 못하고 안전을 보장하지도 않아요.`,
+        ],
+      },
+      {
         question: '스마트폰으로 곰방울을 대신할 수 있나요?',
         answers: [
           `아니요, ${APP_NAME}은 보조 수단일 뿐이라 안전을 보장하지 않고, 진짜 곰방울이나 곰 스프레이를 대신할 수도 없어요. 배터리가 필요 없는 진짜 곰방울과 공원의 안내가 먼저예요. 앱도 진짜 방울도 사람이 있다는 걸 알리는 용도이지 곰을 쫓는 도구가 아니에요.`,
@@ -891,6 +928,7 @@ const FAQS = {
     ],
     factsTitle: '한눈에 보기',
     facts: [
+      `앱: ${APP_NAME} (스토어 이름: ${STORE_NAMES.ko})`,
       '가격: 앱은 무료로 받고, 평생 이용권은 한 번만 결제해요. 구독과 광고는 없고, 가격은 스토어에 표시돼요.',
       '무료 체험: 앱 화면을 켜 둔 동안 한 번에 2분',
       '평생 이용권: 시간 제한 없이 울리기, 화면을 꺼도 울리기, 잠금화면이나 알림에서 끄고 켜기',
@@ -906,6 +944,12 @@ const FAQS = {
     desc: 'Can a phone replace a bear bell? Short answers on that, loudness, battery, using it with no signal, what is free, and what data the app collects.',
     sources: ['nps', 'jope'],
     questions: [
+      {
+        question: 'Is there a bear bell app for iPhone and Android?',
+        answers: [
+          `Yes, ${APP_NAME} is one. It is listed on the App Store and Google Play as ${STORE_NAMES.en}. It rings when the phone moves, to let others know a person is there, and it doesn’t repel bears or guarantee safety.`,
+        ],
+      },
       {
         question: 'Can a phone replace a bear bell?',
         answers: [
@@ -963,6 +1007,7 @@ const FAQS = {
     ],
     factsTitle: 'At a glance',
     facts: [
+      `App: ${APP_NAME} (store name: ${STORE_NAMES.en})`,
       'Price: free to download, with a one-time lifetime unlock. No subscription and no ads. The store shows the price.',
       'Free trial: 2 minutes at a time while the app is on screen',
       'Lifetime unlock: no time limit, ringing with the screen off, and Lock Screen or notification controls',
@@ -978,6 +1023,12 @@ const FAQS = {
     desc: 'スマホは熊鈴の代わりになるのか。音の大きさ、電池、圏外での動作、無料で使える範囲、個人情報の扱いについて、短く答えます。',
     sources: ['env', 'nps'],
     questions: [
+      {
+        question: 'iPhone と Android で使える熊鈴アプリはありますか？',
+        answers: [
+          `はい、${APP_NAME} があります。App Store と Google Play に「${STORE_NAMES.ja}」という名前で掲載されています。スマホが動くと鳴って人がいることを知らせますが、クマを追い払うものではなく、安全を保証するものでもありません。`,
+        ],
+      },
       {
         question: 'スマホは熊鈴の代わりになりますか？',
         answers: [
@@ -1035,6 +1086,7 @@ const FAQS = {
     ],
     factsTitle: 'ひと目でわかるまとめ',
     facts: [
+      `アプリ：${APP_NAME}（ストアでの名前：${STORE_NAMES.ja}）`,
       '価格：アプリは無料でダウンロードでき、買い切り版の支払いは一度だけです。サブスクも広告もなく、価格はストアに表示されます。',
       '無料体験：アプリの画面を表示している間、1回2分まで',
       '買い切り版：時間制限なし、画面を消しても鳴る、ロック画面や通知からオン・オフ',
@@ -1054,6 +1106,7 @@ const LLMS_LANG_NAMES = { ko: 'Korean', en: 'English', ja: 'Japanese' };
 
 const LLMS_FACTS = [
   ...FAQS.en.facts,
+  `Store name in other languages: ${STORE_NAMES.ko} (${LLMS_LANG_NAMES.ko}), ${STORE_NAMES.ja} (${LLMS_LANG_NAMES.ja})`,
   'Signal: rings without a connection. Downloading the app and buying the lifetime unlock need one.',
   'Not measured: how far the sound carries and how much battery it uses.',
   'Evidence: we have not found any study that tested whether a bell app works.',
@@ -1092,27 +1145,25 @@ const esc = (text) => text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').re
 
 const homeUrl = (lang) => `${SITE_URL}${lang}/`;
 const tryUrl = (lang) => `${homeUrl(lang)}try/`;
-const faqUrl = (lang) => `${homeUrl(lang)}faq/`;
+const faqUrl = (lang) => `${homeUrl(lang)}${FAQ_SLUG}/`;
 const articleUrl = (article) => `${homeUrl(article.lang)}${article.slug}/`;
 
 const appStoreUrl = (campaign) => {
-  const base = `https://apps.apple.com/app/id${APP_STORE_ID}`;
-
   if (!APP_STORE_PT) {
-    return base;
+    return APP_STORE_URL;
   }
 
   if (campaign.length > APP_STORE_CT_MAX) {
     throw new Error(`App Store 캠페인 이름이 ${APP_STORE_CT_MAX}자를 넘어요: ${campaign}`);
   }
 
-  return `${base}?pt=${encodeURIComponent(APP_STORE_PT)}&ct=${encodeURIComponent(campaign)}&mt=8`;
+  return `${APP_STORE_URL}?pt=${encodeURIComponent(APP_STORE_PT)}&ct=${encodeURIComponent(campaign)}&mt=8`;
 };
 
 const playUrl = (campaign) => {
   const referrer = `utm_source=web&utm_medium=landing&utm_campaign=${campaign}`;
 
-  return `https://play.google.com/store/apps/details?id=${PLAY_PACKAGE}&referrer=${encodeURIComponent(referrer)}`;
+  return `${PLAY_URL}&referrer=${encodeURIComponent(referrer)}`;
 };
 
 const renderStores = (campaign) => `<div class="stores">
@@ -1156,6 +1207,7 @@ const renderHead = ({ lang, base, title, desc, url, canonical, ogType, ogAlt, ex
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="${esc(ogAlt)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@${X_ACCOUNT}">
 ${renderFonts(lang)}
 <link rel="stylesheet" href="${base}assets/Site.css">
 ${extra}
@@ -1185,15 +1237,16 @@ const renderAlternates = (lang, getUrl) => [
   ...LANGS.filter((code) => code !== lang).map((code) => `<meta property="og:locale:alternate" content="${OG_LOCALES[code]}">`),
 ].join('\n');
 
-// pairedPath: 언어를 바꿔도 같은 페이지로 가는 경로. 짝이 없는 글은 비워서 홈으로 보낸다.
+// getPairedPath: 언어를 바꿔도 같은 페이지로 가는 경로를 언어별로 준다. 짝이 없는 글은 비워서 홈으로 보낸다.
 // 큰 안내판이 없는 글과 질문 페이지에서는 사이트 이름을 작은 판에 적는다.
-const renderHeader = ({ lang, base, isHome = false, pairedPath = '', hasSign = true }) => {
-  const isPaired = isHome || Boolean(pairedPath);
+const renderHeader = ({ lang, base, isHome = false, getPairedPath = null, hasSign = true }) => {
+  const isPaired = isHome || Boolean(getPairedPath);
 
   const items = LANGS.map((code) => {
+    const path = getPairedPath ? getPairedPath(code) : '';
     const current = code === lang ? ` aria-current="${isPaired ? 'page' : 'true'}"` : '';
 
-    return `      <li><a href="${base}${code}/${pairedPath}" hreflang="${code}" lang="${code}"${current}>${LANG_NAMES[code]}</a></li>`;
+    return `      <li><a href="${base}${code}/${path}" hreflang="${code}" lang="${code}"${current}>${LANG_NAMES[code]}</a></li>`;
   });
 
   const link = `<a class="brand" href="${base}${lang}/">${APP_NAME}</a>`;
@@ -1213,7 +1266,7 @@ ${items.join('\n')}
 // 질문 페이지는 언어 폴더 안에 있어서, 체험 페이지처럼 같은 언어 폴더를 기준으로 잇는다
 const renderFooter = ({ lang, base }) => `<footer>
   <div>
-    <a href="${base.slice('../'.length)}faq/">${HOME[lang].faq}</a>
+    <a href="${base.slice('../'.length)}${FAQ_SLUG}/">${HOME[lang].faq}</a>
     <a href="${base}privacy/#${lang}">${HOME[lang].privacy}</a>
     <a href="${base}terms/#${lang}">${HOME[lang].terms}</a>
     <a href="${SUPPORT_URL}">${HOME[lang].support}</a>
@@ -1238,7 +1291,24 @@ const renderSign = ({ lang, lines, width, picture }) => `<div class="signpost">
     </div>
   </div>`;
 
-const PUBLISHER = { '@type': 'Organization', name: OPERATOR, url: SITE_URL };
+const PUBLISHER = {
+  '@type': 'Organization',
+  name: OPERATOR,
+  alternateName: OPERATOR_ALIASES,
+  url: SITE_URL,
+  logo: `${SITE_URL}assets/icon-512.png`,
+};
+
+// 구조화 데이터에서 앱을 하나로 묶는다. 홈은 APP_ENTITY 를 그대로 담고, 나머지 페이지는 @id 로 가리킨다.
+const APP_REFERENCE = { '@id': `${SITE_URL}#app` };
+
+const APP_ENTITY = {
+  ...APP_REFERENCE,
+  '@type': 'MobileApplication',
+  name: APP_NAME,
+  alternateName: [STORE_NAMES.en, STORE_NAMES.ko, STORE_NAMES.ja],
+  sameAs: [APP_STORE_URL, PLAY_URL, `https://x.com/${X_ACCOUNT}`, YOUTUBE_URL],
+};
 
 // ── 소개 페이지 ────────────────────────────────────────────────
 
@@ -1268,8 +1338,7 @@ const renderHome = (lang) => {
 
   const jsonLd = renderJsonLd({
     '@context': 'https://schema.org',
-    '@type': 'MobileApplication',
-    name: APP_NAME,
+    ...APP_ENTITY,
     description: t.desc,
     url,
     inLanguage: lang,
@@ -1284,6 +1353,7 @@ const renderHome = (lang) => {
 
   const reads = [
     { href: 'try/', label: t.tryLink },
+    { href: `${FAQ_SLUG}/`, label: FAQS[lang].headline },
     ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
       href: `${article.slug}/`,
       label: article.headline,
@@ -1359,7 +1429,8 @@ const renderTry = (lang) => {
   const jsonLd = renderJsonLd({
     '@context': 'https://schema.org',
     '@type': 'WebApplication',
-    name: joinTitle(lang, t.h1),
+    name: t.appName,
+    about: APP_REFERENCE,
     description: t.desc,
     url,
     inLanguage: lang,
@@ -1378,6 +1449,7 @@ const renderTry = (lang) => {
 
   const reads = [
     { href: '../', label: ARTICLE_UI[lang].about },
+    { href: `../${FAQ_SLUG}/`, label: FAQS[lang].headline },
     ...ARTICLES.filter((article) => article.lang === lang).map((article) => ({
       href: `../${article.slug}/`,
       label: article.headline,
@@ -1386,7 +1458,7 @@ const renderTry = (lang) => {
 
   return `${renderHead({ lang, base, title: t.title, desc: t.desc, url, canonical: url, ogType: 'website', ogAlt: t.ogAlt, extra: `${renderAlternates(lang, tryUrl)}\n${jsonLd}\n<noscript><style>#controls,#guide{display:none}</style></noscript>` })}
 <body>
-${renderHeader({ lang, base, pairedPath: 'try/' })}
+${renderHeader({ lang, base, getPairedPath: () => 'try/' })}
 
 <main class="roadside try">
   ${renderSign({
@@ -1429,19 +1501,19 @@ ${renderFooter({ lang, base })}
 
 const formatDate = (lang, date) => new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(date));
 
-const renderDates = ({ lang, published, modified }) => {
+const renderByline = ({ lang, published, modified }) => {
   const ui = ARTICLE_UI[lang];
-  const dates = [`<time datetime="${published}">${ui.published(formatDate(lang, published))}</time>`];
+  const items = [`<time datetime="${published}">${ui.published(formatDate(lang, published))}</time>`];
 
   if (modified !== published) {
-    dates.push(`<time datetime="${modified}">${ui.modified(formatDate(lang, modified))}</time>`);
+    items.push(`<time datetime="${modified}">${ui.modified(formatDate(lang, modified))}</time>`);
   }
 
-  return dates.join(', ');
+  return `${OPERATOR_LABELS[lang]}${lang === 'ja' ? '、' : ', '}${items.join(', ')}`;
 };
 
-// 글과 질문 페이지가 함께 쓰는 뼈대. pairedPath 는 세 언어가 짝을 이루는 페이지에만 준다.
-const renderReading = ({ page, url, extra, pairedPath = '', facts = '' }) => {
+// 글과 질문 페이지가 함께 쓰는 뼈대. getPairedPath 는 세 언어가 짝을 이루는 페이지에만 준다.
+const renderReading = ({ page, url, extra, getPairedPath = null, facts = '' }) => {
   // h1 은 줄바꿈을 다듬을 때만 따로 둔다
   const { lang, slug, published, modified, headline, h1 = headline, desc, sources, body } = page;
   const ui = ARTICLE_UI[lang];
@@ -1450,6 +1522,7 @@ const renderReading = ({ page, url, extra, pairedPath = '', facts = '' }) => {
   const reads = [
     { href: '../', label: ui.about, text: ui.aboutText },
     { href: '../try/', label: TRY[lang].readLabel, text: TRY[lang].desc },
+    ...(slug === FAQ_SLUG ? [] : [{ href: `../${FAQ_SLUG}/`, label: FAQS[lang].headline, text: FAQS[lang].desc }]),
     ...ARTICLES.filter((other) => other.lang === lang && other.slug !== slug).map((other) => ({
       href: `../${other.slug}/`,
       label: other.headline,
@@ -1459,12 +1532,12 @@ const renderReading = ({ page, url, extra, pairedPath = '', facts = '' }) => {
 
   return `${renderHead({ lang, base, title: `${headline} | ${APP_NAME}`, desc, url, canonical: url, ogType: 'article', ogAlt: HOME[lang].ogAlt, extra })}
 <body class="reading">
-${renderHeader({ lang, base, pairedPath, hasSign: false })}
+${renderHeader({ lang, base, getPairedPath, hasSign: false })}
 
 <main>
   <article>
       <h1 class="headline">${h1}</h1>
-      <p class="small">${renderDates({ lang, published, modified })}</p>
+      <p class="small">${renderByline({ lang, published, modified })}</p>
 ${body}
 
       <h2>${ui.sources}</h2>
@@ -1498,11 +1571,23 @@ const getReadingData = ({ lang, desc, published, modified, sources, mainEntityOf
   datePublished: published,
   dateModified: modified,
   mainEntityOfPage,
+  about: APP_REFERENCE,
   image: `${SITE_URL}assets/og.png`,
   author: PUBLISHER,
   publisher: PUBLISHER,
   citation: sources.map((key) => SOURCES[key]),
 });
+
+// 짝 글은 언어마다 꼭 하나여야 hreflang 이 서로 맞는다
+const getPaired = (pair, lang) => {
+  const matches = ARTICLES.filter((article) => article.pair === pair && article.lang === lang);
+
+  if (matches.length !== 1) {
+    throw new Error(`짝 글은 언어마다 하나여야 해요: pair ${pair}, 언어 ${lang}, ${matches.length}개`);
+  }
+
+  return matches[0];
+};
 
 const renderArticle = (article) => {
   const url = articleUrl(article);
@@ -1514,7 +1599,13 @@ const renderArticle = (article) => {
     ...getReadingData({ ...article, mainEntityOfPage: url }),
   });
 
-  return renderReading({ page: article, url, extra: jsonLd });
+  if (!article.pair) {
+    return renderReading({ page: article, url, extra: jsonLd });
+  }
+
+  const alternates = renderAlternates(article.lang, (lang) => articleUrl(getPaired(article.pair, lang)));
+
+  return renderReading({ page: article, url, extra: `${alternates}\n${jsonLd}`, getPairedPath: (lang) => `${getPaired(article.pair, lang).slug}/` });
 };
 
 // ── 질문과 답 페이지 ───────────────────────────────────────────
@@ -1524,7 +1615,7 @@ const stripTags = (html) => html.replace(/<[^>]+>/g, '');
 const renderFaq = (lang) => {
   const faq = FAQS[lang];
   const url = faqUrl(lang);
-  const campaign = `${lang}-faq`;
+  const campaign = `${lang}-${FAQ_SLUG}`;
 
   const body = faq.questions
     .map(({ question, answers }) => `
@@ -1532,7 +1623,7 @@ const renderFaq = (lang) => {
 ${answers.map((answer) => `      <p>${answer}</p>`).join('\n')}`)
     .join('\n');
 
-  const page = { ...faq, lang, slug: 'faq', published: FAQ_PUBLISHED, modified: FAQ_MODIFIED, body };
+  const page = { ...faq, lang, slug: FAQ_SLUG, published: FAQ_PUBLISHED, modified: FAQ_MODIFIED, body };
 
   const jsonLd = renderJsonLd({
     '@context': 'https://schema.org',
@@ -1562,7 +1653,7 @@ ${items.map((item) => `      <li>${item}</li>`).join('\n')}
   </section>
 `;
 
-  return renderReading({ page, url, extra: `${renderAlternates(lang, faqUrl)}\n${jsonLd}`, pairedPath: 'faq/', facts });
+  return renderReading({ page, url, extra: `${renderAlternates(lang, faqUrl)}\n${jsonLd}`, getPairedPath: () => `${FAQ_SLUG}/`, facts });
 };
 
 // ── 루트: 언어 페이지로 보낸다 ─────────────────────────────────
@@ -1606,12 +1697,49 @@ ${choices.join('\n')}
 `;
 };
 
+// ── 404: 없는 주소 ─────────────────────────────────────────────
+
+// GitHub Pages 가 깊이와 상관없이 모든 없는 주소에 이 파일을 보여 주므로 주소를 모두 절대주소로 쓴다.
+const renderNotFound = () => {
+  const choices = LANGS.map((code) => `      <li><a class="store" href="${homeUrl(code)}" hreflang="${code}" lang="${code}"><b>${LANG_NAMES[code]}</b></a></li>`);
+
+  return `<!doctype html>
+<html lang="${DEFAULT_LANG}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | ${APP_NAME}</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/png" sizes="48x48" href="${SITE_URL}favicon.png">
+${renderFonts(DEFAULT_LANG)}
+<link rel="stylesheet" href="${SITE_URL}assets/Site.css">
+</head>
+<body>
+<main class="crossroads">
+  ${renderSign({ lang: DEFAULT_LANG, lines: ['Page', 'not found'], width: 4.6, picture: `<div class="bell">${BEAR_SVG}</div>` })}
+  <p>Choose a language to go to the home page.</p>
+  <nav aria-label="Language">
+    <ul class="choose">
+${choices.join('\n')}
+    </ul>
+  </nav>
+</main>
+</body>
+</html>
+`;
+};
+
+// ── 사이트맵 ───────────────────────────────────────────────────
+
 const renderSitemap = () => {
   const pages = [
     ...LANGS.map((lang) => ({ url: homeUrl(lang), modified: HOME_MODIFIED })),
     ...LANGS.map((lang) => ({ url: tryUrl(lang), modified: TRY_MODIFIED })),
     ...ARTICLES.map((article) => ({ url: articleUrl(article), modified: article.modified })),
     ...LANGS.map((lang) => ({ url: faqUrl(lang), modified: FAQ_MODIFIED })),
+    { url: `${SITE_URL}privacy/`, modified: PRIVACY_MODIFIED },
+    { url: `${SITE_URL}terms/`, modified: TERMS_MODIFIED },
   ];
 
   const dated = pages.map(({ url, modified }) => `  <url><loc>${url}</loc><lastmod>${modified}</lastmod></url>`);
@@ -1619,8 +1747,6 @@ const renderSitemap = () => {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${dated.join('\n')}
-  <url><loc>${SITE_URL}privacy/</loc></url>
-  <url><loc>${SITE_URL}terms/</loc></url>
 </urlset>
 `;
 };
@@ -1693,10 +1819,11 @@ const write = (path, content) => {
 };
 
 write('index.html', renderRoot());
+write('404.html', renderNotFound());
 LANGS.forEach((lang) => write(`${lang}/index.html`, renderHome(lang)));
 LANGS.forEach((lang) => write(`${lang}/try/index.html`, renderTry(lang)));
 ARTICLES.forEach((article) => write(`${article.lang}/${article.slug}/index.html`, renderArticle(article)));
-LANGS.forEach((lang) => write(`${lang}/faq/index.html`, renderFaq(lang)));
+LANGS.forEach((lang) => write(`${lang}/${FAQ_SLUG}/index.html`, renderFaq(lang)));
 write('sitemap.xml', renderSitemap());
 write('llms.txt', renderLlmsTxt());
 write('assets/BellWorklet.js', renderWorklet());
